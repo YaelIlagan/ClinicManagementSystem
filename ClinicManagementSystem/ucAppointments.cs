@@ -14,5 +14,10 @@ namespace ClinicManagementSystem
         {
             InitializeComponent();
         }
+
+        private void ucAppointments_Load(object sender, EventArgs e)
+        {
+
+        }
     }
 }

@@ -31,46 +31,46 @@
             panel1 = new Panel();
             label20 = new Label();
             label21 = new Label();
-            txtGuardianLandlineNumber = new TextBox();
+            txtPatientGuardianLandlineNumber = new TextBox();
             label22 = new Label();
-            txtGuardianMobileNumber = new TextBox();
+            txtPatientGuardianMobileNumber = new TextBox();
             label23 = new Label();
-            txtCompleteAddress = new TextBox();
+            txtPatientGuardianCompleteAddress = new TextBox();
             label24 = new Label();
             label25 = new Label();
-            txtGuardianName = new TextBox();
+            txtPatientGuardianName = new TextBox();
             label19 = new Label();
-            textBox11 = new TextBox();
-            cbGender = new ComboBox();
-            dateTimePickerDateOfBirth = new DateTimePicker();
+            txtPatientEmail = new TextBox();
+            cbPatientGender = new ComboBox();
+            dateTimePickerPatientDateOfBirth = new DateTimePicker();
             label13 = new Label();
             label14 = new Label();
-            txtPersonalLandlineNumber = new TextBox();
+            txtPatientPersonalLandlineNumber = new TextBox();
             label15 = new Label();
-            txtPersonalMobileNumber = new TextBox();
+            txtPatientPersonalMobileNumber = new TextBox();
             label16 = new Label();
             label17 = new Label();
             label18 = new Label();
             label7 = new Label();
             label8 = new Label();
-            txtZipCode = new TextBox();
+            txtPatientZipCode = new TextBox();
             label9 = new Label();
-            txtCityProvince = new TextBox();
+            txtPatientCityProvince = new TextBox();
             label10 = new Label();
-            txtMunicipality = new TextBox();
+            txtPatientMunicipality = new TextBox();
             label11 = new Label();
             label12 = new Label();
-            txtHouseNo = new TextBox();
+            txtPatientHouseNo = new TextBox();
             label6 = new Label();
             label5 = new Label();
-            txtLastName = new TextBox();
+            txtPatientLastName = new TextBox();
             label4 = new Label();
-            txtMiddleName = new TextBox();
+            txtPatientMiddleName = new TextBox();
             label3 = new Label();
-            txtFirstName = new TextBox();
+            txtPatientFirstName = new TextBox();
             label1 = new Label();
             label2 = new Label();
-            textBox1 = new TextBox();
+            txtboxPatientIDNo = new TextBox();
             panel2 = new Panel();
             dataGridViewPatientList = new DataGridView();
             label26 = new Label();
@@ -81,13 +81,14 @@
             btnSavePatient = new Button();
             panel3 = new Panel();
             label30 = new Label();
-            button2 = new Button();
-            button1 = new Button();
+            btnPatientClear = new Button();
+            btnPatientSearch = new Button();
             label29 = new Label();
-            comboBox1 = new ComboBox();
+            cbPatientSearchby = new ComboBox();
             label27 = new Label();
-            textBox2 = new TextBox();
+            txtPatientSearchKeyword = new TextBox();
             label28 = new Label();
+            btnDeletePatient = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPatientList).BeginInit();
@@ -102,46 +103,46 @@
             panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(label20);
             panel1.Controls.Add(label21);
-            panel1.Controls.Add(txtGuardianLandlineNumber);
+            panel1.Controls.Add(txtPatientGuardianLandlineNumber);
             panel1.Controls.Add(label22);
-            panel1.Controls.Add(txtGuardianMobileNumber);
+            panel1.Controls.Add(txtPatientGuardianMobileNumber);
             panel1.Controls.Add(label23);
-            panel1.Controls.Add(txtCompleteAddress);
+            panel1.Controls.Add(txtPatientGuardianCompleteAddress);
             panel1.Controls.Add(label24);
             panel1.Controls.Add(label25);
-            panel1.Controls.Add(txtGuardianName);
+            panel1.Controls.Add(txtPatientGuardianName);
             panel1.Controls.Add(label19);
-            panel1.Controls.Add(textBox11);
-            panel1.Controls.Add(cbGender);
-            panel1.Controls.Add(dateTimePickerDateOfBirth);
+            panel1.Controls.Add(txtPatientEmail);
+            panel1.Controls.Add(cbPatientGender);
+            panel1.Controls.Add(dateTimePickerPatientDateOfBirth);
             panel1.Controls.Add(label13);
             panel1.Controls.Add(label14);
-            panel1.Controls.Add(txtPersonalLandlineNumber);
+            panel1.Controls.Add(txtPatientPersonalLandlineNumber);
             panel1.Controls.Add(label15);
-            panel1.Controls.Add(txtPersonalMobileNumber);
+            panel1.Controls.Add(txtPatientPersonalMobileNumber);
             panel1.Controls.Add(label16);
             panel1.Controls.Add(label17);
             panel1.Controls.Add(label18);
             panel1.Controls.Add(label7);
             panel1.Controls.Add(label8);
-            panel1.Controls.Add(txtZipCode);
+            panel1.Controls.Add(txtPatientZipCode);
             panel1.Controls.Add(label9);
-            panel1.Controls.Add(txtCityProvince);
+            panel1.Controls.Add(txtPatientCityProvince);
             panel1.Controls.Add(label10);
-            panel1.Controls.Add(txtMunicipality);
+            panel1.Controls.Add(txtPatientMunicipality);
             panel1.Controls.Add(label11);
             panel1.Controls.Add(label12);
-            panel1.Controls.Add(txtHouseNo);
+            panel1.Controls.Add(txtPatientHouseNo);
             panel1.Controls.Add(label6);
             panel1.Controls.Add(label5);
-            panel1.Controls.Add(txtLastName);
+            panel1.Controls.Add(txtPatientLastName);
             panel1.Controls.Add(label4);
-            panel1.Controls.Add(txtMiddleName);
+            panel1.Controls.Add(txtPatientMiddleName);
             panel1.Controls.Add(label3);
-            panel1.Controls.Add(txtFirstName);
+            panel1.Controls.Add(txtPatientFirstName);
             panel1.Controls.Add(label1);
             panel1.Controls.Add(label2);
-            panel1.Controls.Add(textBox1);
+            panel1.Controls.Add(txtboxPatientIDNo);
             panel1.Location = new Point(8, 346);
             panel1.Name = "panel1";
             panel1.Padding = new Padding(5);
@@ -166,13 +167,13 @@
             label21.TabIndex = 44;
             label21.Text = "Landline Number";
             // 
-            // txtGuardianLandlineNumber
+            // txtPatientGuardianLandlineNumber
             // 
-            txtGuardianLandlineNumber.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtGuardianLandlineNumber.Location = new Point(625, 439);
-            txtGuardianLandlineNumber.Name = "txtGuardianLandlineNumber";
-            txtGuardianLandlineNumber.Size = new Size(200, 29);
-            txtGuardianLandlineNumber.TabIndex = 43;
+            txtPatientGuardianLandlineNumber.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientGuardianLandlineNumber.Location = new Point(625, 439);
+            txtPatientGuardianLandlineNumber.Name = "txtPatientGuardianLandlineNumber";
+            txtPatientGuardianLandlineNumber.Size = new Size(200, 29);
+            txtPatientGuardianLandlineNumber.TabIndex = 43;
             // 
             // label22
             // 
@@ -184,13 +185,13 @@
             label22.TabIndex = 42;
             label22.Text = "Mobile Number";
             // 
-            // txtGuardianMobileNumber
+            // txtPatientGuardianMobileNumber
             // 
-            txtGuardianMobileNumber.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtGuardianMobileNumber.Location = new Point(420, 439);
-            txtGuardianMobileNumber.Name = "txtGuardianMobileNumber";
-            txtGuardianMobileNumber.Size = new Size(200, 29);
-            txtGuardianMobileNumber.TabIndex = 41;
+            txtPatientGuardianMobileNumber.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientGuardianMobileNumber.Location = new Point(420, 439);
+            txtPatientGuardianMobileNumber.Name = "txtPatientGuardianMobileNumber";
+            txtPatientGuardianMobileNumber.Size = new Size(200, 29);
+            txtPatientGuardianMobileNumber.TabIndex = 41;
             // 
             // label23
             // 
@@ -202,13 +203,13 @@
             label23.TabIndex = 40;
             label23.Text = "Complete Address";
             // 
-            // txtCompleteAddress
+            // txtPatientGuardianCompleteAddress
             // 
-            txtCompleteAddress.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtCompleteAddress.Location = new Point(214, 439);
-            txtCompleteAddress.Name = "txtCompleteAddress";
-            txtCompleteAddress.Size = new Size(200, 29);
-            txtCompleteAddress.TabIndex = 39;
+            txtPatientGuardianCompleteAddress.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientGuardianCompleteAddress.Location = new Point(214, 439);
+            txtPatientGuardianCompleteAddress.Name = "txtPatientGuardianCompleteAddress";
+            txtPatientGuardianCompleteAddress.Size = new Size(200, 29);
+            txtPatientGuardianCompleteAddress.TabIndex = 39;
             // 
             // label24
             // 
@@ -230,13 +231,13 @@
             label25.TabIndex = 38;
             label25.Text = "Guardian Name";
             // 
-            // txtGuardianName
+            // txtPatientGuardianName
             // 
-            txtGuardianName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtGuardianName.Location = new Point(8, 439);
-            txtGuardianName.Name = "txtGuardianName";
-            txtGuardianName.Size = new Size(200, 29);
-            txtGuardianName.TabIndex = 37;
+            txtPatientGuardianName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientGuardianName.Location = new Point(8, 439);
+            txtPatientGuardianName.Name = "txtPatientGuardianName";
+            txtPatientGuardianName.Size = new Size(200, 29);
+            txtPatientGuardianName.TabIndex = 37;
             // 
             // label19
             // 
@@ -248,31 +249,31 @@
             label19.TabIndex = 35;
             label19.Text = "Email Address";
             // 
-            // textBox11
+            // txtPatientEmail
             // 
-            textBox11.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox11.Location = new Point(8, 335);
-            textBox11.Name = "textBox11";
-            textBox11.Size = new Size(814, 29);
-            textBox11.TabIndex = 34;
+            txtPatientEmail.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientEmail.Location = new Point(8, 335);
+            txtPatientEmail.Name = "txtPatientEmail";
+            txtPatientEmail.Size = new Size(814, 29);
+            txtPatientEmail.TabIndex = 34;
             // 
-            // cbGender
+            // cbPatientGender
             // 
-            cbGender.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cbGender.FormattingEnabled = true;
-            cbGender.Location = new Point(262, 279);
-            cbGender.Name = "cbGender";
-            cbGender.Size = new Size(152, 29);
-            cbGender.TabIndex = 3;
+            cbPatientGender.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbPatientGender.FormattingEnabled = true;
+            cbPatientGender.Location = new Point(262, 279);
+            cbPatientGender.Name = "cbPatientGender";
+            cbPatientGender.Size = new Size(152, 29);
+            cbPatientGender.TabIndex = 3;
             // 
-            // dateTimePickerDateOfBirth
+            // dateTimePickerPatientDateOfBirth
             // 
-            dateTimePickerDateOfBirth.CalendarFont = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePickerDateOfBirth.Font = new Font("Segoe UI Semilight", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePickerDateOfBirth.Location = new Point(8, 279);
-            dateTimePickerDateOfBirth.Name = "dateTimePickerDateOfBirth";
-            dateTimePickerDateOfBirth.Size = new Size(248, 29);
-            dateTimePickerDateOfBirth.TabIndex = 33;
+            dateTimePickerPatientDateOfBirth.CalendarFont = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerPatientDateOfBirth.Font = new Font("Segoe UI Semilight", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerPatientDateOfBirth.Location = new Point(8, 279);
+            dateTimePickerPatientDateOfBirth.Name = "dateTimePickerPatientDateOfBirth";
+            dateTimePickerPatientDateOfBirth.Size = new Size(248, 29);
+            dateTimePickerPatientDateOfBirth.TabIndex = 33;
             // 
             // label13
             // 
@@ -292,13 +293,13 @@
             label14.TabIndex = 31;
             label14.Text = "Landline Number";
             // 
-            // txtPersonalLandlineNumber
+            // txtPatientPersonalLandlineNumber
             // 
-            txtPersonalLandlineNumber.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPersonalLandlineNumber.Location = new Point(625, 279);
-            txtPersonalLandlineNumber.Name = "txtPersonalLandlineNumber";
-            txtPersonalLandlineNumber.Size = new Size(200, 29);
-            txtPersonalLandlineNumber.TabIndex = 30;
+            txtPatientPersonalLandlineNumber.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientPersonalLandlineNumber.Location = new Point(625, 279);
+            txtPatientPersonalLandlineNumber.Name = "txtPatientPersonalLandlineNumber";
+            txtPatientPersonalLandlineNumber.Size = new Size(200, 29);
+            txtPatientPersonalLandlineNumber.TabIndex = 30;
             // 
             // label15
             // 
@@ -310,13 +311,13 @@
             label15.TabIndex = 29;
             label15.Text = "Mobile Number";
             // 
-            // txtPersonalMobileNumber
+            // txtPatientPersonalMobileNumber
             // 
-            txtPersonalMobileNumber.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPersonalMobileNumber.Location = new Point(420, 279);
-            txtPersonalMobileNumber.Name = "txtPersonalMobileNumber";
-            txtPersonalMobileNumber.Size = new Size(200, 29);
-            txtPersonalMobileNumber.TabIndex = 28;
+            txtPatientPersonalMobileNumber.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientPersonalMobileNumber.Location = new Point(420, 279);
+            txtPatientPersonalMobileNumber.Name = "txtPatientPersonalMobileNumber";
+            txtPatientPersonalMobileNumber.Size = new Size(200, 29);
+            txtPatientPersonalMobileNumber.TabIndex = 28;
             // 
             // label16
             // 
@@ -366,13 +367,13 @@
             label8.TabIndex = 21;
             label8.Text = "Zip Code";
             // 
-            // txtZipCode
+            // txtPatientZipCode
             // 
-            txtZipCode.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtZipCode.Location = new Point(625, 176);
-            txtZipCode.Name = "txtZipCode";
-            txtZipCode.Size = new Size(200, 29);
-            txtZipCode.TabIndex = 20;
+            txtPatientZipCode.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientZipCode.Location = new Point(625, 176);
+            txtPatientZipCode.Name = "txtPatientZipCode";
+            txtPatientZipCode.Size = new Size(200, 29);
+            txtPatientZipCode.TabIndex = 20;
             // 
             // label9
             // 
@@ -384,13 +385,13 @@
             label9.TabIndex = 19;
             label9.Text = "City / Province";
             // 
-            // txtCityProvince
+            // txtPatientCityProvince
             // 
-            txtCityProvince.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtCityProvince.Location = new Point(420, 176);
-            txtCityProvince.Name = "txtCityProvince";
-            txtCityProvince.Size = new Size(200, 29);
-            txtCityProvince.TabIndex = 18;
+            txtPatientCityProvince.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientCityProvince.Location = new Point(420, 176);
+            txtPatientCityProvince.Name = "txtPatientCityProvince";
+            txtPatientCityProvince.Size = new Size(200, 29);
+            txtPatientCityProvince.TabIndex = 18;
             // 
             // label10
             // 
@@ -402,13 +403,13 @@
             label10.TabIndex = 17;
             label10.Text = "Municipality";
             // 
-            // txtMunicipality
+            // txtPatientMunicipality
             // 
-            txtMunicipality.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtMunicipality.Location = new Point(214, 176);
-            txtMunicipality.Name = "txtMunicipality";
-            txtMunicipality.Size = new Size(200, 29);
-            txtMunicipality.TabIndex = 16;
+            txtPatientMunicipality.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientMunicipality.Location = new Point(214, 176);
+            txtPatientMunicipality.Name = "txtPatientMunicipality";
+            txtPatientMunicipality.Size = new Size(200, 29);
+            txtPatientMunicipality.TabIndex = 16;
             // 
             // label11
             // 
@@ -430,13 +431,13 @@
             label12.TabIndex = 15;
             label12.Text = "House No. / Street";
             // 
-            // txtHouseNo
+            // txtPatientHouseNo
             // 
-            txtHouseNo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtHouseNo.Location = new Point(8, 176);
-            txtHouseNo.Name = "txtHouseNo";
-            txtHouseNo.Size = new Size(200, 29);
-            txtHouseNo.TabIndex = 14;
+            txtPatientHouseNo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientHouseNo.Location = new Point(8, 176);
+            txtPatientHouseNo.Name = "txtPatientHouseNo";
+            txtPatientHouseNo.Size = new Size(200, 29);
+            txtPatientHouseNo.TabIndex = 14;
             // 
             // label6
             // 
@@ -456,13 +457,13 @@
             label5.TabIndex = 10;
             label5.Text = "Last Name";
             // 
-            // txtLastName
+            // txtPatientLastName
             // 
-            txtLastName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtLastName.Location = new Point(625, 73);
-            txtLastName.Name = "txtLastName";
-            txtLastName.Size = new Size(200, 29);
-            txtLastName.TabIndex = 9;
+            txtPatientLastName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientLastName.Location = new Point(625, 73);
+            txtPatientLastName.Name = "txtPatientLastName";
+            txtPatientLastName.Size = new Size(200, 29);
+            txtPatientLastName.TabIndex = 9;
             // 
             // label4
             // 
@@ -474,13 +475,13 @@
             label4.TabIndex = 8;
             label4.Text = "Middle Name";
             // 
-            // txtMiddleName
+            // txtPatientMiddleName
             // 
-            txtMiddleName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtMiddleName.Location = new Point(420, 73);
-            txtMiddleName.Name = "txtMiddleName";
-            txtMiddleName.Size = new Size(200, 29);
-            txtMiddleName.TabIndex = 7;
+            txtPatientMiddleName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientMiddleName.Location = new Point(420, 73);
+            txtPatientMiddleName.Name = "txtPatientMiddleName";
+            txtPatientMiddleName.Size = new Size(200, 29);
+            txtPatientMiddleName.TabIndex = 7;
             // 
             // label3
             // 
@@ -492,13 +493,13 @@
             label3.TabIndex = 6;
             label3.Text = "First Name";
             // 
-            // txtFirstName
+            // txtPatientFirstName
             // 
-            txtFirstName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtFirstName.Location = new Point(214, 73);
-            txtFirstName.Name = "txtFirstName";
-            txtFirstName.Size = new Size(200, 29);
-            txtFirstName.TabIndex = 5;
+            txtPatientFirstName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientFirstName.Location = new Point(214, 73);
+            txtPatientFirstName.Name = "txtPatientFirstName";
+            txtPatientFirstName.Size = new Size(200, 29);
+            txtPatientFirstName.TabIndex = 5;
             // 
             // label1
             // 
@@ -520,20 +521,21 @@
             label2.TabIndex = 4;
             label2.Text = "Patient ID No.";
             // 
-            // textBox1
+            // txtboxPatientIDNo
             // 
-            textBox1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox1.Location = new Point(8, 73);
-            textBox1.Name = "textBox1";
-            textBox1.ReadOnly = true;
-            textBox1.Size = new Size(200, 29);
-            textBox1.TabIndex = 2;
+            txtboxPatientIDNo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtboxPatientIDNo.Location = new Point(8, 73);
+            txtboxPatientIDNo.Name = "txtboxPatientIDNo";
+            txtboxPatientIDNo.ReadOnly = true;
+            txtboxPatientIDNo.Size = new Size(200, 29);
+            txtboxPatientIDNo.TabIndex = 2;
             // 
             // panel2
             // 
             panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel2.BackColor = Color.FromArgb(234, 249, 235);
             panel2.BorderStyle = BorderStyle.FixedSingle;
+            panel2.Controls.Add(btnDeletePatient);
             panel2.Controls.Add(dataGridViewPatientList);
             panel2.Controls.Add(label26);
             panel2.Location = new Point(8, 121);
@@ -648,12 +650,12 @@
             panel3.BackColor = Color.FromArgb(248, 245, 239);
             panel3.BorderStyle = BorderStyle.FixedSingle;
             panel3.Controls.Add(label30);
-            panel3.Controls.Add(button2);
-            panel3.Controls.Add(button1);
+            panel3.Controls.Add(btnPatientClear);
+            panel3.Controls.Add(btnPatientSearch);
             panel3.Controls.Add(label29);
-            panel3.Controls.Add(comboBox1);
+            panel3.Controls.Add(cbPatientSearchby);
             panel3.Controls.Add(label27);
-            panel3.Controls.Add(textBox2);
+            panel3.Controls.Add(txtPatientSearchKeyword);
             panel3.Controls.Add(label28);
             panel3.Location = new Point(8, 8);
             panel3.Name = "panel3";
@@ -669,33 +671,33 @@
             label30.Size = new Size(818, 2);
             label30.TabIndex = 37;
             // 
-            // button2
+            // btnPatientClear
             // 
-            button2.BackColor = Color.FromArgb(170, 70, 60);
-            button2.FlatAppearance.BorderSize = 0;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(724, 66);
-            button2.Name = "button2";
-            button2.Size = new Size(100, 29);
-            button2.TabIndex = 36;
-            button2.Text = "Clear";
-            button2.UseVisualStyleBackColor = false;
+            btnPatientClear.BackColor = Color.FromArgb(170, 70, 60);
+            btnPatientClear.FlatAppearance.BorderSize = 0;
+            btnPatientClear.FlatStyle = FlatStyle.Flat;
+            btnPatientClear.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPatientClear.ForeColor = Color.White;
+            btnPatientClear.Location = new Point(724, 66);
+            btnPatientClear.Name = "btnPatientClear";
+            btnPatientClear.Size = new Size(102, 29);
+            btnPatientClear.TabIndex = 36;
+            btnPatientClear.Text = "Clear";
+            btnPatientClear.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // btnPatientSearch
             // 
-            button1.BackColor = Color.FromArgb(82, 115, 140);
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.White;
-            button1.Location = new Point(620, 66);
-            button1.Name = "button1";
-            button1.Size = new Size(100, 29);
-            button1.TabIndex = 35;
-            button1.Text = "Search";
-            button1.UseVisualStyleBackColor = false;
+            btnPatientSearch.BackColor = Color.FromArgb(82, 115, 140);
+            btnPatientSearch.FlatAppearance.BorderSize = 0;
+            btnPatientSearch.FlatStyle = FlatStyle.Flat;
+            btnPatientSearch.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnPatientSearch.ForeColor = Color.White;
+            btnPatientSearch.Location = new Point(620, 66);
+            btnPatientSearch.Name = "btnPatientSearch";
+            btnPatientSearch.Size = new Size(100, 29);
+            btnPatientSearch.TabIndex = 35;
+            btnPatientSearch.Text = "Search";
+            btnPatientSearch.UseVisualStyleBackColor = false;
             // 
             // label29
             // 
@@ -707,14 +709,14 @@
             label29.TabIndex = 34;
             label29.Text = "SEARCH";
             // 
-            // comboBox1
+            // cbPatientSearchby
             // 
-            comboBox1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(11, 66);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(198, 29);
-            comboBox1.TabIndex = 30;
+            cbPatientSearchby.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbPatientSearchby.FormattingEnabled = true;
+            cbPatientSearchby.Location = new Point(11, 66);
+            cbPatientSearchby.Name = "cbPatientSearchby";
+            cbPatientSearchby.Size = new Size(198, 29);
+            cbPatientSearchby.TabIndex = 30;
             // 
             // label27
             // 
@@ -726,13 +728,13 @@
             label27.TabIndex = 33;
             label27.Text = "Keyword (e.g. P-0001 or Santos)";
             // 
-            // textBox2
+            // txtPatientSearchKeyword
             // 
-            textBox2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox2.Location = new Point(215, 66);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(399, 29);
-            textBox2.TabIndex = 32;
+            txtPatientSearchKeyword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtPatientSearchKeyword.Location = new Point(215, 66);
+            txtPatientSearchKeyword.Name = "txtPatientSearchKeyword";
+            txtPatientSearchKeyword.Size = new Size(399, 29);
+            txtPatientSearchKeyword.TabIndex = 32;
             // 
             // label28
             // 
@@ -743,6 +745,20 @@
             label28.Size = new Size(80, 20);
             label28.TabIndex = 31;
             label28.Text = "Search by:";
+            // 
+            // btnDeletePatient
+            // 
+            btnDeletePatient.BackColor = Color.FromArgb(170, 70, 60);
+            btnDeletePatient.FlatAppearance.BorderSize = 0;
+            btnDeletePatient.FlatStyle = FlatStyle.Flat;
+            btnDeletePatient.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDeletePatient.ForeColor = Color.White;
+            btnDeletePatient.Location = new Point(726, 8);
+            btnDeletePatient.Name = "btnDeletePatient";
+            btnDeletePatient.Size = new Size(100, 25);
+            btnDeletePatient.TabIndex = 37;
+            btnDeletePatient.Text = "Delete";
+            btnDeletePatient.UseVisualStyleBackColor = false;
             // 
             // ucPatients
             // 
@@ -773,47 +789,47 @@
 
         private Panel panel1;
         private Label label2;
-        private TextBox textBox1;
+        private TextBox txtboxPatientIDNo;
         private Label label1;
-        private ComboBox cbGender;
+        private ComboBox cbPatientGender;
         private Label label5;
-        private TextBox txtLastName;
+        private TextBox txtPatientLastName;
         private Label label4;
-        private TextBox txtMiddleName;
+        private TextBox txtPatientMiddleName;
         private Label label3;
-        private TextBox txtFirstName;
+        private TextBox txtPatientFirstName;
         private Label label6;
-        private DateTimePicker dateTimePickerDateOfBirth;
+        private DateTimePicker dateTimePickerPatientDateOfBirth;
         private Label label13;
         private Label label14;
-        private TextBox txtPersonalLandlineNumber;
+        private TextBox txtPatientPersonalLandlineNumber;
         private Label label15;
-        private TextBox txtPersonalMobileNumber;
+        private TextBox txtPatientPersonalMobileNumber;
         private Label label16;
         private Label label17;
         private Label label18;
         private Label label7;
         private Label label8;
-        private TextBox txtZipCode;
+        private TextBox txtPatientZipCode;
         private Label label9;
-        private TextBox txtCityProvince;
+        private TextBox txtPatientCityProvince;
         private Label label10;
-        private TextBox txtMunicipality;
+        private TextBox txtPatientMunicipality;
         private Label label11;
         private Label label12;
-        private TextBox txtHouseNo;
+        private TextBox txtPatientHouseNo;
         private Label label20;
         private Label label21;
-        private TextBox txtGuardianLandlineNumber;
+        private TextBox txtPatientGuardianLandlineNumber;
         private Label label22;
-        private TextBox txtGuardianMobileNumber;
+        private TextBox txtPatientGuardianMobileNumber;
         private Label label23;
-        private TextBox txtCompleteAddress;
+        private TextBox txtPatientGuardianCompleteAddress;
         private Label label24;
         private Label label25;
-        private TextBox txtGuardianName;
+        private TextBox txtPatientGuardianName;
         private Label label19;
-        private TextBox textBox11;
+        private TextBox txtPatientEmail;
         private Panel panel2;
         private DataGridView dataGridViewPatientList;
         private Label label26;
@@ -823,13 +839,14 @@
         private Button btnNewPatient;
         private Button btnSavePatient;
         private Panel panel3;
-        private Button button1;
+        private Button btnPatientSearch;
         private Label label29;
-        private ComboBox comboBox1;
+        private ComboBox cbPatientSearchby;
         private Label label27;
-        private TextBox textBox2;
+        private TextBox txtPatientSearchKeyword;
         private Label label28;
         private Label label30;
-        private Button button2;
+        private Button btnPatientClear;
+        private Button btnDeletePatient;
     }
 }

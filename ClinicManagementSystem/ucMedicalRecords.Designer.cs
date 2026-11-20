@@ -28,42 +28,43 @@
         /// </summary>
         private void InitializeComponent()
         {
-            btnClearPatient = new Button();
-            btnNewPatient = new Button();
-            btnSavePatient = new Button();
+            btnClearMedicalRecord = new Button();
+            btnNewMedicalRecord = new Button();
+            btnSaveMedicalRecord = new Button();
             panel3 = new Panel();
             label30 = new Label();
-            button2 = new Button();
-            button1 = new Button();
+            btnMedicalRecordClear = new Button();
+            btnMedicalRecordSearch = new Button();
             label29 = new Label();
-            comboBox1 = new ComboBox();
+            cbMedicalRecordSearchby = new ComboBox();
             label27 = new Label();
-            textBox2 = new TextBox();
+            txtMedicalRecordSearchKeyword = new TextBox();
             label28 = new Label();
-            btnUpdatePatient = new Button();
+            btnUpdateMedicalRecord = new Button();
             tableLayoutPanel1 = new TableLayoutPanel();
             dataGridViewPatientList = new DataGridView();
             label26 = new Label();
             label6 = new Label();
             label5 = new Label();
-            txtLastName = new TextBox();
+            txtMedicalRecordDoctorName = new TextBox();
             label4 = new Label();
-            txtMiddleName = new TextBox();
+            txtMedicalRecordDoctorIDNo = new TextBox();
             label3 = new Label();
-            txtFirstName = new TextBox();
+            txtMedicalRecordPatientName = new TextBox();
             label1 = new Label();
             label2 = new Label();
-            textBox1 = new TextBox();
+            txtMedicalRecordPatientIDNo = new TextBox();
             panel2 = new Panel();
             panel1 = new Panel();
-            dateTimePickerDateOfBirth = new DateTimePicker();
-            label18 = new Label();
-            label7 = new Label();
-            textBox3 = new TextBox();
-            label8 = new Label();
-            textBox4 = new TextBox();
             label9 = new Label();
-            textBox5 = new TextBox();
+            txtMedicalRecordPrescription = new TextBox();
+            label8 = new Label();
+            txtMedicalRecordTreatment = new TextBox();
+            label7 = new Label();
+            txtMedicalRecordDiagnosis = new TextBox();
+            dateTimePickerMedicalRecordDateOfBirth = new DateTimePicker();
+            label18 = new Label();
+            btnDeleteMedicalRecord = new Button();
             panel3.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPatientList).BeginInit();
@@ -71,49 +72,49 @@
             panel1.SuspendLayout();
             SuspendLayout();
             // 
-            // btnClearPatient
+            // btnClearMedicalRecord
             // 
-            btnClearPatient.BackColor = Color.FromArgb(170, 70, 60);
-            btnClearPatient.Dock = DockStyle.Fill;
-            btnClearPatient.FlatAppearance.BorderColor = Color.Black;
-            btnClearPatient.FlatStyle = FlatStyle.Flat;
-            btnClearPatient.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClearPatient.ForeColor = Color.White;
-            btnClearPatient.Location = new Point(625, 4);
-            btnClearPatient.Name = "btnClearPatient";
-            btnClearPatient.Size = new Size(203, 32);
-            btnClearPatient.TabIndex = 3;
-            btnClearPatient.Text = "Clear";
-            btnClearPatient.UseVisualStyleBackColor = false;
+            btnClearMedicalRecord.BackColor = Color.FromArgb(170, 70, 60);
+            btnClearMedicalRecord.Dock = DockStyle.Fill;
+            btnClearMedicalRecord.FlatAppearance.BorderColor = Color.Black;
+            btnClearMedicalRecord.FlatStyle = FlatStyle.Flat;
+            btnClearMedicalRecord.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClearMedicalRecord.ForeColor = Color.White;
+            btnClearMedicalRecord.Location = new Point(625, 4);
+            btnClearMedicalRecord.Name = "btnClearMedicalRecord";
+            btnClearMedicalRecord.Size = new Size(203, 32);
+            btnClearMedicalRecord.TabIndex = 3;
+            btnClearMedicalRecord.Text = "Clear";
+            btnClearMedicalRecord.UseVisualStyleBackColor = false;
             // 
-            // btnNewPatient
+            // btnNewMedicalRecord
             // 
-            btnNewPatient.BackColor = Color.FromArgb(243, 239, 227);
-            btnNewPatient.Dock = DockStyle.Fill;
-            btnNewPatient.FlatAppearance.BorderColor = Color.Black;
-            btnNewPatient.FlatStyle = FlatStyle.Flat;
-            btnNewPatient.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnNewPatient.Location = new Point(211, 4);
-            btnNewPatient.Name = "btnNewPatient";
-            btnNewPatient.Size = new Size(200, 32);
-            btnNewPatient.TabIndex = 1;
-            btnNewPatient.Text = "New";
-            btnNewPatient.UseVisualStyleBackColor = false;
+            btnNewMedicalRecord.BackColor = Color.FromArgb(243, 239, 227);
+            btnNewMedicalRecord.Dock = DockStyle.Fill;
+            btnNewMedicalRecord.FlatAppearance.BorderColor = Color.Black;
+            btnNewMedicalRecord.FlatStyle = FlatStyle.Flat;
+            btnNewMedicalRecord.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnNewMedicalRecord.Location = new Point(211, 4);
+            btnNewMedicalRecord.Name = "btnNewMedicalRecord";
+            btnNewMedicalRecord.Size = new Size(200, 32);
+            btnNewMedicalRecord.TabIndex = 1;
+            btnNewMedicalRecord.Text = "New";
+            btnNewMedicalRecord.UseVisualStyleBackColor = false;
             // 
-            // btnSavePatient
+            // btnSaveMedicalRecord
             // 
-            btnSavePatient.BackColor = Color.FromArgb(74, 112, 91);
-            btnSavePatient.Dock = DockStyle.Fill;
-            btnSavePatient.FlatAppearance.BorderColor = Color.Black;
-            btnSavePatient.FlatStyle = FlatStyle.Flat;
-            btnSavePatient.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSavePatient.ForeColor = Color.White;
-            btnSavePatient.Location = new Point(4, 4);
-            btnSavePatient.Name = "btnSavePatient";
-            btnSavePatient.Size = new Size(200, 32);
-            btnSavePatient.TabIndex = 0;
-            btnSavePatient.Text = "Save";
-            btnSavePatient.UseVisualStyleBackColor = false;
+            btnSaveMedicalRecord.BackColor = Color.FromArgb(74, 112, 91);
+            btnSaveMedicalRecord.Dock = DockStyle.Fill;
+            btnSaveMedicalRecord.FlatAppearance.BorderColor = Color.Black;
+            btnSaveMedicalRecord.FlatStyle = FlatStyle.Flat;
+            btnSaveMedicalRecord.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSaveMedicalRecord.ForeColor = Color.White;
+            btnSaveMedicalRecord.Location = new Point(4, 4);
+            btnSaveMedicalRecord.Name = "btnSaveMedicalRecord";
+            btnSaveMedicalRecord.Size = new Size(200, 32);
+            btnSaveMedicalRecord.TabIndex = 0;
+            btnSaveMedicalRecord.Text = "Save";
+            btnSaveMedicalRecord.UseVisualStyleBackColor = false;
             // 
             // panel3
             // 
@@ -121,12 +122,12 @@
             panel3.BackColor = Color.FromArgb(248, 245, 239);
             panel3.BorderStyle = BorderStyle.FixedSingle;
             panel3.Controls.Add(label30);
-            panel3.Controls.Add(button2);
-            panel3.Controls.Add(button1);
+            panel3.Controls.Add(btnMedicalRecordClear);
+            panel3.Controls.Add(btnMedicalRecordSearch);
             panel3.Controls.Add(label29);
-            panel3.Controls.Add(comboBox1);
+            panel3.Controls.Add(cbMedicalRecordSearchby);
             panel3.Controls.Add(label27);
-            panel3.Controls.Add(textBox2);
+            panel3.Controls.Add(txtMedicalRecordSearchKeyword);
             panel3.Controls.Add(label28);
             panel3.Location = new Point(8, 8);
             panel3.Name = "panel3";
@@ -142,33 +143,33 @@
             label30.Size = new Size(818, 2);
             label30.TabIndex = 37;
             // 
-            // button2
+            // btnMedicalRecordClear
             // 
-            button2.BackColor = Color.FromArgb(170, 70, 60);
-            button2.FlatAppearance.BorderSize = 0;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button2.ForeColor = Color.White;
-            button2.Location = new Point(724, 66);
-            button2.Name = "button2";
-            button2.Size = new Size(100, 29);
-            button2.TabIndex = 36;
-            button2.Text = "Clear";
-            button2.UseVisualStyleBackColor = false;
+            btnMedicalRecordClear.BackColor = Color.FromArgb(170, 70, 60);
+            btnMedicalRecordClear.FlatAppearance.BorderSize = 0;
+            btnMedicalRecordClear.FlatStyle = FlatStyle.Flat;
+            btnMedicalRecordClear.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnMedicalRecordClear.ForeColor = Color.White;
+            btnMedicalRecordClear.Location = new Point(724, 66);
+            btnMedicalRecordClear.Name = "btnMedicalRecordClear";
+            btnMedicalRecordClear.Size = new Size(100, 29);
+            btnMedicalRecordClear.TabIndex = 36;
+            btnMedicalRecordClear.Text = "Clear";
+            btnMedicalRecordClear.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // btnMedicalRecordSearch
             // 
-            button1.BackColor = Color.FromArgb(82, 115, 140);
-            button1.FlatAppearance.BorderSize = 0;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.White;
-            button1.Location = new Point(620, 66);
-            button1.Name = "button1";
-            button1.Size = new Size(100, 29);
-            button1.TabIndex = 35;
-            button1.Text = "Search";
-            button1.UseVisualStyleBackColor = false;
+            btnMedicalRecordSearch.BackColor = Color.FromArgb(82, 115, 140);
+            btnMedicalRecordSearch.FlatAppearance.BorderSize = 0;
+            btnMedicalRecordSearch.FlatStyle = FlatStyle.Flat;
+            btnMedicalRecordSearch.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnMedicalRecordSearch.ForeColor = Color.White;
+            btnMedicalRecordSearch.Location = new Point(620, 66);
+            btnMedicalRecordSearch.Name = "btnMedicalRecordSearch";
+            btnMedicalRecordSearch.Size = new Size(100, 29);
+            btnMedicalRecordSearch.TabIndex = 35;
+            btnMedicalRecordSearch.Text = "Search";
+            btnMedicalRecordSearch.UseVisualStyleBackColor = false;
             // 
             // label29
             // 
@@ -180,14 +181,14 @@
             label29.TabIndex = 34;
             label29.Text = "SEARCH";
             // 
-            // comboBox1
+            // cbMedicalRecordSearchby
             // 
-            comboBox1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(11, 66);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(198, 29);
-            comboBox1.TabIndex = 30;
+            cbMedicalRecordSearchby.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbMedicalRecordSearchby.FormattingEnabled = true;
+            cbMedicalRecordSearchby.Location = new Point(11, 66);
+            cbMedicalRecordSearchby.Name = "cbMedicalRecordSearchby";
+            cbMedicalRecordSearchby.Size = new Size(198, 29);
+            cbMedicalRecordSearchby.TabIndex = 30;
             // 
             // label27
             // 
@@ -199,13 +200,13 @@
             label27.TabIndex = 33;
             label27.Text = "Keyword (e.g. P-0001 or Santos)";
             // 
-            // textBox2
+            // txtMedicalRecordSearchKeyword
             // 
-            textBox2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox2.Location = new Point(215, 66);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(399, 29);
-            textBox2.TabIndex = 32;
+            txtMedicalRecordSearchKeyword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMedicalRecordSearchKeyword.Location = new Point(215, 66);
+            txtMedicalRecordSearchKeyword.Name = "txtMedicalRecordSearchKeyword";
+            txtMedicalRecordSearchKeyword.Size = new Size(399, 29);
+            txtMedicalRecordSearchKeyword.TabIndex = 32;
             // 
             // label28
             // 
@@ -217,20 +218,20 @@
             label28.TabIndex = 31;
             label28.Text = "Search by:";
             // 
-            // btnUpdatePatient
+            // btnUpdateMedicalRecord
             // 
-            btnUpdatePatient.BackColor = Color.FromArgb(82, 115, 140);
-            btnUpdatePatient.Dock = DockStyle.Fill;
-            btnUpdatePatient.FlatAppearance.BorderColor = Color.Black;
-            btnUpdatePatient.FlatStyle = FlatStyle.Flat;
-            btnUpdatePatient.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUpdatePatient.ForeColor = Color.White;
-            btnUpdatePatient.Location = new Point(418, 4);
-            btnUpdatePatient.Name = "btnUpdatePatient";
-            btnUpdatePatient.Size = new Size(200, 32);
-            btnUpdatePatient.TabIndex = 2;
-            btnUpdatePatient.Text = "Update";
-            btnUpdatePatient.UseVisualStyleBackColor = false;
+            btnUpdateMedicalRecord.BackColor = Color.FromArgb(82, 115, 140);
+            btnUpdateMedicalRecord.Dock = DockStyle.Fill;
+            btnUpdateMedicalRecord.FlatAppearance.BorderColor = Color.Black;
+            btnUpdateMedicalRecord.FlatStyle = FlatStyle.Flat;
+            btnUpdateMedicalRecord.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUpdateMedicalRecord.ForeColor = Color.White;
+            btnUpdateMedicalRecord.Location = new Point(418, 4);
+            btnUpdateMedicalRecord.Name = "btnUpdateMedicalRecord";
+            btnUpdateMedicalRecord.Size = new Size(200, 32);
+            btnUpdateMedicalRecord.TabIndex = 2;
+            btnUpdateMedicalRecord.Text = "Update";
+            btnUpdateMedicalRecord.UseVisualStyleBackColor = false;
             // 
             // tableLayoutPanel1
             // 
@@ -242,10 +243,10 @@
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tableLayoutPanel1.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel1.Controls.Add(btnClearPatient, 3, 0);
-            tableLayoutPanel1.Controls.Add(btnUpdatePatient, 2, 0);
-            tableLayoutPanel1.Controls.Add(btnNewPatient, 1, 0);
-            tableLayoutPanel1.Controls.Add(btnSavePatient, 0, 0);
+            tableLayoutPanel1.Controls.Add(btnClearMedicalRecord, 3, 0);
+            tableLayoutPanel1.Controls.Add(btnUpdateMedicalRecord, 2, 0);
+            tableLayoutPanel1.Controls.Add(btnNewMedicalRecord, 1, 0);
+            tableLayoutPanel1.Controls.Add(btnSaveMedicalRecord, 0, 0);
             tableLayoutPanel1.Location = new Point(8, 719);
             tableLayoutPanel1.Name = "tableLayoutPanel1";
             tableLayoutPanel1.RowCount = 1;
@@ -291,14 +292,14 @@
             label5.TabIndex = 10;
             label5.Text = "Doctor Name";
             // 
-            // txtLastName
+            // txtMedicalRecordDoctorName
             // 
-            txtLastName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtLastName.Location = new Point(268, 121);
-            txtLastName.Name = "txtLastName";
-            txtLastName.ReadOnly = true;
-            txtLastName.Size = new Size(299, 29);
-            txtLastName.TabIndex = 9;
+            txtMedicalRecordDoctorName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMedicalRecordDoctorName.Location = new Point(268, 121);
+            txtMedicalRecordDoctorName.Name = "txtMedicalRecordDoctorName";
+            txtMedicalRecordDoctorName.ReadOnly = true;
+            txtMedicalRecordDoctorName.Size = new Size(299, 29);
+            txtMedicalRecordDoctorName.TabIndex = 9;
             // 
             // label4
             // 
@@ -310,13 +311,13 @@
             label4.TabIndex = 8;
             label4.Text = "Doctor ID No.";
             // 
-            // txtMiddleName
+            // txtMedicalRecordDoctorIDNo
             // 
-            txtMiddleName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtMiddleName.Location = new Point(8, 121);
-            txtMiddleName.Name = "txtMiddleName";
-            txtMiddleName.Size = new Size(255, 29);
-            txtMiddleName.TabIndex = 7;
+            txtMedicalRecordDoctorIDNo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMedicalRecordDoctorIDNo.Location = new Point(8, 121);
+            txtMedicalRecordDoctorIDNo.Name = "txtMedicalRecordDoctorIDNo";
+            txtMedicalRecordDoctorIDNo.Size = new Size(255, 29);
+            txtMedicalRecordDoctorIDNo.TabIndex = 7;
             // 
             // label3
             // 
@@ -328,14 +329,14 @@
             label3.TabIndex = 6;
             label3.Text = "Patient Name";
             // 
-            // txtFirstName
+            // txtMedicalRecordPatientName
             // 
-            txtFirstName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtFirstName.Location = new Point(269, 61);
-            txtFirstName.Name = "txtFirstName";
-            txtFirstName.ReadOnly = true;
-            txtFirstName.Size = new Size(299, 29);
-            txtFirstName.TabIndex = 5;
+            txtMedicalRecordPatientName.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMedicalRecordPatientName.Location = new Point(269, 61);
+            txtMedicalRecordPatientName.Name = "txtMedicalRecordPatientName";
+            txtMedicalRecordPatientName.ReadOnly = true;
+            txtMedicalRecordPatientName.Size = new Size(299, 29);
+            txtMedicalRecordPatientName.TabIndex = 5;
             // 
             // label1
             // 
@@ -357,19 +358,20 @@
             label2.TabIndex = 4;
             label2.Text = "Patient ID No.";
             // 
-            // textBox1
+            // txtMedicalRecordPatientIDNo
             // 
-            textBox1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox1.Location = new Point(8, 61);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(255, 29);
-            textBox1.TabIndex = 2;
+            txtMedicalRecordPatientIDNo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMedicalRecordPatientIDNo.Location = new Point(8, 61);
+            txtMedicalRecordPatientIDNo.Name = "txtMedicalRecordPatientIDNo";
+            txtMedicalRecordPatientIDNo.Size = new Size(255, 29);
+            txtMedicalRecordPatientIDNo.TabIndex = 2;
             // 
             // panel2
             // 
             panel2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel2.BackColor = Color.FromArgb(234, 249, 235);
             panel2.BorderStyle = BorderStyle.FixedSingle;
+            panel2.Controls.Add(btnDeleteMedicalRecord);
             panel2.Controls.Add(dataGridViewPatientList);
             panel2.Controls.Add(label26);
             panel2.Location = new Point(8, 121);
@@ -384,66 +386,47 @@
             panel1.BackColor = Color.FromArgb(234, 249, 235);
             panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(label9);
-            panel1.Controls.Add(textBox5);
+            panel1.Controls.Add(txtMedicalRecordPrescription);
             panel1.Controls.Add(label8);
-            panel1.Controls.Add(textBox4);
+            panel1.Controls.Add(txtMedicalRecordTreatment);
             panel1.Controls.Add(label7);
-            panel1.Controls.Add(textBox3);
-            panel1.Controls.Add(dateTimePickerDateOfBirth);
+            panel1.Controls.Add(txtMedicalRecordDiagnosis);
+            panel1.Controls.Add(dateTimePickerMedicalRecordDateOfBirth);
             panel1.Controls.Add(label18);
             panel1.Controls.Add(label6);
             panel1.Controls.Add(label5);
-            panel1.Controls.Add(txtLastName);
+            panel1.Controls.Add(txtMedicalRecordDoctorName);
             panel1.Controls.Add(label4);
-            panel1.Controls.Add(txtMiddleName);
+            panel1.Controls.Add(txtMedicalRecordDoctorIDNo);
             panel1.Controls.Add(label3);
-            panel1.Controls.Add(txtFirstName);
+            panel1.Controls.Add(txtMedicalRecordPatientName);
             panel1.Controls.Add(label1);
             panel1.Controls.Add(label2);
-            panel1.Controls.Add(textBox1);
+            panel1.Controls.Add(txtMedicalRecordPatientIDNo);
             panel1.Location = new Point(8, 346);
             panel1.Name = "panel1";
             panel1.Padding = new Padding(5);
             panel1.Size = new Size(832, 367);
             panel1.TabIndex = 4;
             // 
-            // dateTimePickerDateOfBirth
+            // label9
             // 
-            dateTimePickerDateOfBirth.CalendarFont = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePickerDateOfBirth.Font = new Font("Segoe UI Semilight", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePickerDateOfBirth.Location = new Point(574, 61);
-            dateTimePickerDateOfBirth.Name = "dateTimePickerDateOfBirth";
-            dateTimePickerDateOfBirth.Size = new Size(248, 29);
-            dateTimePickerDateOfBirth.TabIndex = 35;
+            label9.AutoSize = true;
+            label9.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
+            label9.Location = new Point(554, 167);
+            label9.Name = "label9";
+            label9.Size = new Size(91, 20);
+            label9.TabIndex = 41;
+            label9.Text = "Prescription";
             // 
-            // label18
+            // txtMedicalRecordPrescription
             // 
-            label18.AutoSize = true;
-            label18.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
-            label18.Location = new Point(574, 38);
-            label18.Name = "label18";
-            label18.Size = new Size(96, 20);
-            label18.TabIndex = 34;
-            label18.Text = "Date of Birth";
-            // 
-            // label7
-            // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
-            label7.Location = new Point(9, 167);
-            label7.Name = "label7";
-            label7.Size = new Size(75, 20);
-            label7.TabIndex = 37;
-            label7.Text = "Diagnosis";
-            // 
-            // textBox3
-            // 
-            textBox3.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox3.Location = new Point(8, 190);
-            textBox3.Multiline = true;
-            textBox3.Name = "textBox3";
-            textBox3.Size = new Size(267, 161);
-            textBox3.TabIndex = 36;
+            txtMedicalRecordPrescription.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMedicalRecordPrescription.Location = new Point(554, 190);
+            txtMedicalRecordPrescription.Multiline = true;
+            txtMedicalRecordPrescription.Name = "txtMedicalRecordPrescription";
+            txtMedicalRecordPrescription.Size = new Size(268, 161);
+            txtMedicalRecordPrescription.TabIndex = 40;
             // 
             // label8
             // 
@@ -455,33 +438,67 @@
             label8.TabIndex = 39;
             label8.Text = "Treatment";
             // 
-            // textBox4
+            // txtMedicalRecordTreatment
             // 
-            textBox4.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox4.Location = new Point(281, 190);
-            textBox4.Multiline = true;
-            textBox4.Name = "textBox4";
-            textBox4.Size = new Size(267, 161);
-            textBox4.TabIndex = 38;
+            txtMedicalRecordTreatment.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMedicalRecordTreatment.Location = new Point(281, 190);
+            txtMedicalRecordTreatment.Multiline = true;
+            txtMedicalRecordTreatment.Name = "txtMedicalRecordTreatment";
+            txtMedicalRecordTreatment.Size = new Size(267, 161);
+            txtMedicalRecordTreatment.TabIndex = 38;
             // 
-            // label9
+            // label7
             // 
-            label9.AutoSize = true;
-            label9.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
-            label9.Location = new Point(554, 167);
-            label9.Name = "label9";
-            label9.Size = new Size(97, 20);
-            label9.TabIndex = 41;
-            label9.Text = "Prescriptions";
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
+            label7.Location = new Point(9, 167);
+            label7.Name = "label7";
+            label7.Size = new Size(75, 20);
+            label7.TabIndex = 37;
+            label7.Text = "Diagnosis";
             // 
-            // textBox5
+            // txtMedicalRecordDiagnosis
             // 
-            textBox5.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            textBox5.Location = new Point(554, 190);
-            textBox5.Multiline = true;
-            textBox5.Name = "textBox5";
-            textBox5.Size = new Size(268, 161);
-            textBox5.TabIndex = 40;
+            txtMedicalRecordDiagnosis.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtMedicalRecordDiagnosis.Location = new Point(8, 190);
+            txtMedicalRecordDiagnosis.Multiline = true;
+            txtMedicalRecordDiagnosis.Name = "txtMedicalRecordDiagnosis";
+            txtMedicalRecordDiagnosis.Size = new Size(267, 161);
+            txtMedicalRecordDiagnosis.TabIndex = 36;
+            // 
+            // dateTimePickerMedicalRecordDateOfBirth
+            // 
+            dateTimePickerMedicalRecordDateOfBirth.CalendarFont = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerMedicalRecordDateOfBirth.Font = new Font("Segoe UI Semilight", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerMedicalRecordDateOfBirth.Location = new Point(574, 61);
+            dateTimePickerMedicalRecordDateOfBirth.Name = "dateTimePickerMedicalRecordDateOfBirth";
+            dateTimePickerMedicalRecordDateOfBirth.Size = new Size(248, 29);
+            dateTimePickerMedicalRecordDateOfBirth.TabIndex = 35;
+            // 
+            // label18
+            // 
+            label18.AutoSize = true;
+            label18.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
+            label18.Location = new Point(574, 38);
+            label18.Name = "label18";
+            label18.Size = new Size(96, 20);
+            label18.TabIndex = 34;
+            label18.Text = "Date of Birth";
+            // 
+            // btnDeleteMedicalRecord
+            // 
+            btnDeleteMedicalRecord.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDeleteMedicalRecord.BackColor = Color.FromArgb(170, 70, 60);
+            btnDeleteMedicalRecord.FlatAppearance.BorderSize = 0;
+            btnDeleteMedicalRecord.FlatStyle = FlatStyle.Flat;
+            btnDeleteMedicalRecord.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDeleteMedicalRecord.ForeColor = Color.White;
+            btnDeleteMedicalRecord.Location = new Point(722, 8);
+            btnDeleteMedicalRecord.Name = "btnDeleteMedicalRecord";
+            btnDeleteMedicalRecord.Size = new Size(100, 25);
+            btnDeleteMedicalRecord.TabIndex = 39;
+            btnDeleteMedicalRecord.Text = "Delete";
+            btnDeleteMedicalRecord.UseVisualStyleBackColor = false;
             // 
             // ucMedicalRecords
             // 
@@ -510,41 +527,42 @@
 
         #endregion
 
-        private Button btnClearPatient;
-        private Button btnNewPatient;
-        private Button btnSavePatient;
+        private Button btnClearMedicalRecord;
+        private Button btnNewMedicalRecord;
+        private Button btnSaveMedicalRecord;
         private Panel panel3;
         private Label label30;
-        private Button button2;
-        private Button button1;
+        private Button btnMedicalRecordClear;
+        private Button btnMedicalRecordSearch;
         private Label label29;
-        private ComboBox comboBox1;
+        private ComboBox cbMedicalRecordSearchby;
         private Label label27;
-        private TextBox textBox2;
+        private TextBox txtMedicalRecordSearchKeyword;
         private Label label28;
-        private Button btnUpdatePatient;
+        private Button btnUpdateMedicalRecord;
         private TableLayoutPanel tableLayoutPanel1;
         private DataGridView dataGridViewPatientList;
         private Label label26;
         private Label label6;
         private Label label5;
-        private TextBox txtLastName;
+        private TextBox txtMedicalRecordDoctorName;
         private Label label4;
-        private TextBox txtMiddleName;
+        private TextBox txtMedicalRecordDoctorIDNo;
         private Label label3;
-        private TextBox txtFirstName;
+        private TextBox txtMedicalRecordPatientName;
         private Label label1;
         private Label label2;
-        private TextBox textBox1;
+        private TextBox txtMedicalRecordPatientIDNo;
         private Panel panel2;
         private Panel panel1;
-        private DateTimePicker dateTimePickerDateOfBirth;
+        private DateTimePicker dateTimePickerMedicalRecordDateOfBirth;
         private Label label18;
         private Label label9;
-        private TextBox textBox5;
+        private TextBox txtMedicalRecordPrescription;
         private Label label8;
-        private TextBox textBox4;
+        private TextBox txtMedicalRecordTreatment;
         private Label label7;
-        private TextBox textBox3;
+        private TextBox txtMedicalRecordDiagnosis;
+        private Button btnDeleteMedicalRecord;
     }
 }
