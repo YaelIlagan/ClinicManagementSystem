@@ -18,6 +18,8 @@ namespace ClinicManagementSystem
         }
         private void Form1_Load(object sender, EventArgs e)
         {
+            if (!ClinicManagementSystem.Data.DatabaseHelper.TestConnection(out string error))
+                MessageBox.Show(error);
             ShowPage(pnlTopbar, new ucDashboardTopbar());
             ShowPage(pnlMain, new ucDashboard());
         }

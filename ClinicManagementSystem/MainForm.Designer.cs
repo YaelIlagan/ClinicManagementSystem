@@ -260,7 +260,7 @@
             pnlMain.Size = new Size(868, 663);
             pnlMain.TabIndex = 2;
             // 
-            // Form1
+            // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -269,10 +269,10 @@
             Controls.Add(pnlMain);
             Controls.Add(pnlTopbar);
             Controls.Add(pnlSidebar);
-            Name = "Form1";
+            Name = "MainForm";
             Padding = new Padding(2);
             StartPosition = FormStartPosition.CenterScreen;
-            Text = "Clinic";
+            Text = "Simplus Clinic Management";
             Load += Form1_Load;
             pnlSidebar.ResumeLayout(false);
             panel3.ResumeLayout(false);

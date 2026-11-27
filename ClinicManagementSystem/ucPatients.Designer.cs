@@ -72,6 +72,7 @@
             label2 = new Label();
             txtboxPatientIDNo = new TextBox();
             panel2 = new Panel();
+            btnDeletePatient = new Button();
             dataGridViewPatientList = new DataGridView();
             label26 = new Label();
             tableLayoutPanel1 = new TableLayoutPanel();
@@ -82,13 +83,11 @@
             panel3 = new Panel();
             label30 = new Label();
             btnPatientClear = new Button();
-            btnPatientSearch = new Button();
             label29 = new Label();
             cbPatientSearchby = new ComboBox();
             label27 = new Label();
             txtPatientSearchKeyword = new TextBox();
             label28 = new Label();
-            btnDeletePatient = new Button();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPatientList).BeginInit();
@@ -544,6 +543,21 @@
             panel2.Size = new Size(832, 219);
             panel2.TabIndex = 1;
             // 
+            // btnDeletePatient
+            // 
+            btnDeletePatient.BackColor = Color.FromArgb(170, 70, 60);
+            btnDeletePatient.FlatAppearance.BorderSize = 0;
+            btnDeletePatient.FlatStyle = FlatStyle.Flat;
+            btnDeletePatient.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDeletePatient.ForeColor = Color.White;
+            btnDeletePatient.Location = new Point(726, 8);
+            btnDeletePatient.Name = "btnDeletePatient";
+            btnDeletePatient.Size = new Size(100, 25);
+            btnDeletePatient.TabIndex = 37;
+            btnDeletePatient.Text = "Delete";
+            btnDeletePatient.UseVisualStyleBackColor = false;
+            btnDeletePatient.Click += btnDeletePatient_Click;
+            // 
             // dataGridViewPatientList
             // 
             dataGridViewPatientList.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -553,6 +567,7 @@
             dataGridViewPatientList.Name = "dataGridViewPatientList";
             dataGridViewPatientList.Size = new Size(818, 171);
             dataGridViewPatientList.TabIndex = 3;
+            dataGridViewPatientList.CellClick += dataGridViewPatientList_CellClick;
             // 
             // label26
             // 
@@ -599,6 +614,7 @@
             btnClearPatient.TabIndex = 3;
             btnClearPatient.Text = "Clear";
             btnClearPatient.UseVisualStyleBackColor = false;
+            btnClearPatient.Click += btnClearPatient_Click;
             // 
             // btnUpdatePatient
             // 
@@ -614,6 +630,7 @@
             btnUpdatePatient.TabIndex = 2;
             btnUpdatePatient.Text = "Update";
             btnUpdatePatient.UseVisualStyleBackColor = false;
+            btnUpdatePatient.Click += btnUpdatePatient_Click;
             // 
             // btnNewPatient
             // 
@@ -643,6 +660,7 @@
             btnSavePatient.TabIndex = 0;
             btnSavePatient.Text = "Save";
             btnSavePatient.UseVisualStyleBackColor = false;
+            btnSavePatient.Click += btnSavePatient_Click;
             // 
             // panel3
             // 
@@ -651,7 +669,6 @@
             panel3.BorderStyle = BorderStyle.FixedSingle;
             panel3.Controls.Add(label30);
             panel3.Controls.Add(btnPatientClear);
-            panel3.Controls.Add(btnPatientSearch);
             panel3.Controls.Add(label29);
             panel3.Controls.Add(cbPatientSearchby);
             panel3.Controls.Add(label27);
@@ -684,20 +701,7 @@
             btnPatientClear.TabIndex = 36;
             btnPatientClear.Text = "Clear";
             btnPatientClear.UseVisualStyleBackColor = false;
-            // 
-            // btnPatientSearch
-            // 
-            btnPatientSearch.BackColor = Color.FromArgb(82, 115, 140);
-            btnPatientSearch.FlatAppearance.BorderSize = 0;
-            btnPatientSearch.FlatStyle = FlatStyle.Flat;
-            btnPatientSearch.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPatientSearch.ForeColor = Color.White;
-            btnPatientSearch.Location = new Point(620, 66);
-            btnPatientSearch.Name = "btnPatientSearch";
-            btnPatientSearch.Size = new Size(100, 29);
-            btnPatientSearch.TabIndex = 35;
-            btnPatientSearch.Text = "Search";
-            btnPatientSearch.UseVisualStyleBackColor = false;
+            btnPatientClear.Click += btnPatientClear_Click;
             // 
             // label29
             // 
@@ -717,6 +721,7 @@
             cbPatientSearchby.Name = "cbPatientSearchby";
             cbPatientSearchby.Size = new Size(198, 29);
             cbPatientSearchby.TabIndex = 30;
+            cbPatientSearchby.SelectedIndexChanged += cbPatientSearchby_SelectedIndexChanged;
             // 
             // label27
             // 
@@ -733,8 +738,10 @@
             txtPatientSearchKeyword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtPatientSearchKeyword.Location = new Point(215, 66);
             txtPatientSearchKeyword.Name = "txtPatientSearchKeyword";
-            txtPatientSearchKeyword.Size = new Size(399, 29);
+            txtPatientSearchKeyword.Size = new Size(503, 29);
             txtPatientSearchKeyword.TabIndex = 32;
+            txtPatientSearchKeyword.TextChanged += txtPatientSearchKeyword_TextChanged;
+            txtPatientSearchKeyword.KeyDown += txtPatientSearchKeyword_KeyDown;
             // 
             // label28
             // 
@@ -745,20 +752,6 @@
             label28.Size = new Size(80, 20);
             label28.TabIndex = 31;
             label28.Text = "Search by:";
-            // 
-            // btnDeletePatient
-            // 
-            btnDeletePatient.BackColor = Color.FromArgb(170, 70, 60);
-            btnDeletePatient.FlatAppearance.BorderSize = 0;
-            btnDeletePatient.FlatStyle = FlatStyle.Flat;
-            btnDeletePatient.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDeletePatient.ForeColor = Color.White;
-            btnDeletePatient.Location = new Point(726, 8);
-            btnDeletePatient.Name = "btnDeletePatient";
-            btnDeletePatient.Size = new Size(100, 25);
-            btnDeletePatient.TabIndex = 37;
-            btnDeletePatient.Text = "Delete";
-            btnDeletePatient.UseVisualStyleBackColor = false;
             // 
             // ucPatients
             // 
@@ -774,6 +767,7 @@
             Name = "ucPatients";
             Padding = new Padding(5);
             Size = new Size(848, 929);
+            Load += ucPatients_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
@@ -839,7 +833,6 @@
         private Button btnNewPatient;
         private Button btnSavePatient;
         private Panel panel3;
-        private Button btnPatientSearch;
         private Label label29;
         private ComboBox cbPatientSearchby;
         private Label label27;

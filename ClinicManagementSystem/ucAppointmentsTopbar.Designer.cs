@@ -37,9 +37,9 @@
             label1.Font = new Font("Segoe UI Black", 27.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.Location = new Point(3, 0);
             label1.Name = "label1";
-            label1.Size = new Size(170, 50);
+            label1.Size = new Size(282, 50);
             label1.TabIndex = 3;
-            label1.Text = "Patients";
+            label1.Text = "Appointments";
             // 
             // ucAppointmentsTopbar
             // 

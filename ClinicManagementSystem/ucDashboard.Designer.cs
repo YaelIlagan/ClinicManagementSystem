@@ -28,27 +28,27 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             panel1 = new Panel();
             tableLayoutPanel1 = new TableLayoutPanel();
             panel5 = new Panel();
-            label7 = new Label();
+            lblTotalMedicalRecords = new Label();
             label8 = new Label();
             panel4 = new Panel();
-            label3 = new Label();
+            lblTodayAppointments = new Label();
             label4 = new Label();
             panel3 = new Panel();
-            label5 = new Label();
+            lblTotalDoctors = new Label();
             label6 = new Label();
             panel2 = new Panel();
-            label2 = new Label();
+            lblTotalPatients = new Label();
             label1 = new Label();
             panel6 = new Panel();
-            button2 = new Button();
-            button1 = new Button();
-            dataGridViewPatientList = new DataGridView();
+            btnDashboardRegisterPatient = new Button();
+            btnDashboardNewAppointment = new Button();
+            dataGridViewDashboardPatientList = new DataGridView();
             Appointments = new DataGridViewTextBoxColumn();
             Patient = new DataGridViewTextBoxColumn();
             Doctor = new DataGridViewTextBoxColumn();
@@ -62,7 +62,7 @@
             panel3.SuspendLayout();
             panel2.SuspendLayout();
             panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewPatientList).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardPatientList).BeginInit();
             SuspendLayout();
             // 
             // panel1
@@ -95,7 +95,7 @@
             // panel5
             // 
             panel5.BackColor = Color.FromArgb(234, 247, 236);
-            panel5.Controls.Add(label7);
+            panel5.Controls.Add(lblTotalMedicalRecords);
             panel5.Controls.Add(label8);
             panel5.Dock = DockStyle.Fill;
             panel5.ForeColor = Color.FromArgb(75, 95, 84);
@@ -105,16 +105,16 @@
             panel5.Size = new Size(205, 117);
             panel5.TabIndex = 3;
             // 
-            // label7
+            // lblTotalMedicalRecords
             // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label7.ForeColor = Color.FromArgb(27, 94, 58);
-            label7.Location = new Point(6, 26);
-            label7.Name = "label7";
-            label7.Size = new Size(111, 86);
-            label7.TabIndex = 8;
-            label7.Text = "00";
+            lblTotalMedicalRecords.AutoSize = true;
+            lblTotalMedicalRecords.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalMedicalRecords.ForeColor = Color.FromArgb(27, 94, 58);
+            lblTotalMedicalRecords.Location = new Point(6, 26);
+            lblTotalMedicalRecords.Name = "lblTotalMedicalRecords";
+            lblTotalMedicalRecords.Size = new Size(111, 86);
+            lblTotalMedicalRecords.TabIndex = 8;
+            lblTotalMedicalRecords.Text = "00";
             // 
             // label8
             // 
@@ -130,7 +130,7 @@
             // panel4
             // 
             panel4.BackColor = Color.FromArgb(234, 247, 236);
-            panel4.Controls.Add(label3);
+            panel4.Controls.Add(lblTodayAppointments);
             panel4.Controls.Add(label4);
             panel4.Dock = DockStyle.Fill;
             panel4.Location = new Point(5, 128);
@@ -139,16 +139,16 @@
             panel4.Size = new Size(205, 117);
             panel4.TabIndex = 2;
             // 
-            // label3
+            // lblTodayAppointments
             // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.ForeColor = Color.FromArgb(27, 94, 58);
-            label3.Location = new Point(6, 26);
-            label3.Name = "label3";
-            label3.Size = new Size(111, 86);
-            label3.TabIndex = 6;
-            label3.Text = "00";
+            lblTodayAppointments.AutoSize = true;
+            lblTodayAppointments.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTodayAppointments.ForeColor = Color.FromArgb(27, 94, 58);
+            lblTodayAppointments.Location = new Point(6, 26);
+            lblTodayAppointments.Name = "lblTodayAppointments";
+            lblTodayAppointments.Size = new Size(111, 86);
+            lblTodayAppointments.TabIndex = 6;
+            lblTodayAppointments.Text = "00";
             // 
             // label4
             // 
@@ -164,7 +164,7 @@
             // panel3
             // 
             panel3.BackColor = Color.FromArgb(234, 247, 236);
-            panel3.Controls.Add(label5);
+            panel3.Controls.Add(lblTotalDoctors);
             panel3.Controls.Add(label6);
             panel3.Dock = DockStyle.Fill;
             panel3.Location = new Point(216, 5);
@@ -173,16 +173,16 @@
             panel3.Size = new Size(205, 117);
             panel3.TabIndex = 1;
             // 
-            // label5
+            // lblTotalDoctors
             // 
-            label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label5.ForeColor = Color.FromArgb(27, 94, 58);
-            label5.Location = new Point(6, 26);
-            label5.Name = "label5";
-            label5.Size = new Size(111, 86);
-            label5.TabIndex = 6;
-            label5.Text = "00";
+            lblTotalDoctors.AutoSize = true;
+            lblTotalDoctors.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalDoctors.ForeColor = Color.FromArgb(27, 94, 58);
+            lblTotalDoctors.Location = new Point(6, 26);
+            lblTotalDoctors.Name = "lblTotalDoctors";
+            lblTotalDoctors.Size = new Size(111, 86);
+            lblTotalDoctors.TabIndex = 6;
+            lblTotalDoctors.Text = "00";
             // 
             // label6
             // 
@@ -198,7 +198,7 @@
             // panel2
             // 
             panel2.BackColor = Color.FromArgb(234, 247, 236);
-            panel2.Controls.Add(label2);
+            panel2.Controls.Add(lblTotalPatients);
             panel2.Controls.Add(label1);
             panel2.Dock = DockStyle.Fill;
             panel2.ForeColor = Color.FromArgb(27, 94, 58);
@@ -208,16 +208,16 @@
             panel2.Size = new Size(205, 117);
             panel2.TabIndex = 0;
             // 
-            // label2
+            // lblTotalPatients
             // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.FromArgb(27, 94, 58);
-            label2.Location = new Point(6, 26);
-            label2.Name = "label2";
-            label2.Size = new Size(111, 86);
-            label2.TabIndex = 4;
-            label2.Text = "00";
+            lblTotalPatients.AutoSize = true;
+            lblTotalPatients.Font = new Font("Segoe UI", 48F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblTotalPatients.ForeColor = Color.FromArgb(27, 94, 58);
+            lblTotalPatients.Location = new Point(6, 26);
+            lblTotalPatients.Name = "lblTotalPatients";
+            lblTotalPatients.Size = new Size(111, 86);
+            lblTotalPatients.TabIndex = 4;
+            lblTotalPatients.Text = "00";
             // 
             // label1
             // 
@@ -234,9 +234,9 @@
             // 
             panel6.BackColor = Color.FromArgb(234, 249, 235);
             panel6.BorderStyle = BorderStyle.FixedSingle;
-            panel6.Controls.Add(button2);
-            panel6.Controls.Add(button1);
-            panel6.Controls.Add(dataGridViewPatientList);
+            panel6.Controls.Add(btnDashboardRegisterPatient);
+            panel6.Controls.Add(btnDashboardNewAppointment);
+            panel6.Controls.Add(dataGridViewDashboardPatientList);
             panel6.Controls.Add(label26);
             panel6.Location = new Point(8, 264);
             panel6.Name = "panel6";
@@ -244,69 +244,69 @@
             panel6.Size = new Size(852, 343);
             panel6.TabIndex = 2;
             // 
-            // button2
+            // btnDashboardRegisterPatient
             // 
-            button2.BackColor = Color.WhiteSmoke;
-            button2.FlatAppearance.BorderColor = Color.Black;
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button2.ForeColor = Color.Black;
-            button2.Location = new Point(150, 293);
-            button2.Name = "button2";
-            button2.Size = new Size(136, 40);
-            button2.TabIndex = 38;
-            button2.Text = "Register Patient";
-            button2.UseVisualStyleBackColor = false;
+            btnDashboardRegisterPatient.BackColor = Color.WhiteSmoke;
+            btnDashboardRegisterPatient.FlatAppearance.BorderColor = Color.Black;
+            btnDashboardRegisterPatient.FlatStyle = FlatStyle.Flat;
+            btnDashboardRegisterPatient.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDashboardRegisterPatient.ForeColor = Color.Black;
+            btnDashboardRegisterPatient.Location = new Point(150, 293);
+            btnDashboardRegisterPatient.Name = "btnDashboardRegisterPatient";
+            btnDashboardRegisterPatient.Size = new Size(136, 40);
+            btnDashboardRegisterPatient.TabIndex = 38;
+            btnDashboardRegisterPatient.Text = "Register Patient";
+            btnDashboardRegisterPatient.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // btnDashboardNewAppointment
             // 
-            button1.BackColor = Color.FromArgb(82, 115, 140);
-            button1.FlatAppearance.BorderColor = Color.Black;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.White;
-            button1.Location = new Point(8, 293);
-            button1.Name = "button1";
-            button1.Size = new Size(136, 40);
-            button1.TabIndex = 37;
-            button1.Text = " New Appointment";
-            button1.UseVisualStyleBackColor = false;
+            btnDashboardNewAppointment.BackColor = Color.FromArgb(82, 115, 140);
+            btnDashboardNewAppointment.FlatAppearance.BorderColor = Color.Black;
+            btnDashboardNewAppointment.FlatStyle = FlatStyle.Flat;
+            btnDashboardNewAppointment.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDashboardNewAppointment.ForeColor = Color.White;
+            btnDashboardNewAppointment.Location = new Point(8, 293);
+            btnDashboardNewAppointment.Name = "btnDashboardNewAppointment";
+            btnDashboardNewAppointment.Size = new Size(136, 40);
+            btnDashboardNewAppointment.TabIndex = 37;
+            btnDashboardNewAppointment.Text = " New Appointment";
+            btnDashboardNewAppointment.UseVisualStyleBackColor = false;
             // 
-            // dataGridViewPatientList
+            // dataGridViewDashboardPatientList
             // 
-            dataGridViewPatientList.BackgroundColor = Color.White;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridViewPatientList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewPatientList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewPatientList.Columns.AddRange(new DataGridViewColumn[] { Appointments, Patient, Doctor, Specialization, AppointMentTime, AppointMentStatus });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridViewPatientList.DefaultCellStyle = dataGridViewCellStyle2;
-            dataGridViewPatientList.EnableHeadersVisualStyles = false;
-            dataGridViewPatientList.GridColor = Color.Black;
-            dataGridViewPatientList.Location = new Point(7, 38);
-            dataGridViewPatientList.Name = "dataGridViewPatientList";
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dataGridViewPatientList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            dataGridViewPatientList.Size = new Size(835, 249);
-            dataGridViewPatientList.TabIndex = 3;
+            dataGridViewDashboardPatientList.BackgroundColor = Color.White;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            dataGridViewDashboardPatientList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewDashboardPatientList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewDashboardPatientList.Columns.AddRange(new DataGridViewColumn[] { Appointments, Patient, Doctor, Specialization, AppointMentTime, AppointMentStatus });
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.White;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
+            dataGridViewDashboardPatientList.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewDashboardPatientList.EnableHeadersVisualStyles = false;
+            dataGridViewDashboardPatientList.GridColor = Color.Black;
+            dataGridViewDashboardPatientList.Location = new Point(7, 38);
+            dataGridViewDashboardPatientList.Name = "dataGridViewDashboardPatientList";
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
+            dataGridViewDashboardPatientList.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewDashboardPatientList.Size = new Size(835, 249);
+            dataGridViewDashboardPatientList.TabIndex = 3;
             // 
             // Appointments
             // 
@@ -376,7 +376,7 @@
             panel2.PerformLayout();
             panel6.ResumeLayout(false);
             panel6.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewPatientList).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardPatientList).EndInit();
             ResumeLayout(false);
         }
 
@@ -389,17 +389,17 @@
         private Panel panel3;
         private Panel panel2;
         private Panel panel6;
-        private DataGridView dataGridViewPatientList;
+        private DataGridView dataGridViewDashboardPatientList;
         private Label label26;
-        private Button button2;
-        private Button button1;
-        private Label label2;
+        private Button btnDashboardRegisterPatient;
+        private Button btnDashboardNewAppointment;
+        private Label lblTotalPatients;
         private Label label1;
-        private Label label7;
+        private Label lblTotalMedicalRecords;
         private Label label8;
-        private Label label3;
+        private Label lblTodayAppointments;
         private Label label4;
-        private Label label5;
+        private Label lblTotalDoctors;
         private Label label6;
         private DataGridViewTextBoxColumn Appointments;
         private DataGridViewTextBoxColumn Patient;

@@ -34,7 +34,6 @@
             panel3 = new Panel();
             label30 = new Label();
             btnDoctorClear = new Button();
-            btnDoctorSearch = new Button();
             label29 = new Label();
             cbDoctorSearchby = new ComboBox();
             label27 = new Label();
@@ -77,12 +76,12 @@
             label2 = new Label();
             txtboxDoctorIDNo = new TextBox();
             panel2 = new Panel();
+            btnDeleteDoctor = new Button();
             panel1 = new Panel();
             label24 = new Label();
             label20 = new Label();
             txtDoctorLicenseNumber = new TextBox();
             txtDoctorSpecialization = new TextBox();
-            btnDeleteDoctor = new Button();
             panel3.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewDoctorList).BeginInit();
@@ -104,6 +103,7 @@
             btnClearDoctor.TabIndex = 3;
             btnClearDoctor.Text = "Clear";
             btnClearDoctor.UseVisualStyleBackColor = false;
+            btnClearDoctor.Click += btnClearDoctor_Click;
             // 
             // btnNewDoctor
             // 
@@ -133,6 +133,7 @@
             btnSaveDoctor.TabIndex = 0;
             btnSaveDoctor.Text = "Save";
             btnSaveDoctor.UseVisualStyleBackColor = false;
+            btnSaveDoctor.Click += btnSaveDoctor_Click;
             // 
             // panel3
             // 
@@ -141,7 +142,6 @@
             panel3.BorderStyle = BorderStyle.FixedSingle;
             panel3.Controls.Add(label30);
             panel3.Controls.Add(btnDoctorClear);
-            panel3.Controls.Add(btnDoctorSearch);
             panel3.Controls.Add(label29);
             panel3.Controls.Add(cbDoctorSearchby);
             panel3.Controls.Add(label27);
@@ -174,20 +174,7 @@
             btnDoctorClear.TabIndex = 36;
             btnDoctorClear.Text = "Clear";
             btnDoctorClear.UseVisualStyleBackColor = false;
-            // 
-            // btnDoctorSearch
-            // 
-            btnDoctorSearch.BackColor = Color.FromArgb(82, 115, 140);
-            btnDoctorSearch.FlatAppearance.BorderSize = 0;
-            btnDoctorSearch.FlatStyle = FlatStyle.Flat;
-            btnDoctorSearch.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDoctorSearch.ForeColor = Color.White;
-            btnDoctorSearch.Location = new Point(620, 66);
-            btnDoctorSearch.Name = "btnDoctorSearch";
-            btnDoctorSearch.Size = new Size(100, 29);
-            btnDoctorSearch.TabIndex = 35;
-            btnDoctorSearch.Text = "Search";
-            btnDoctorSearch.UseVisualStyleBackColor = false;
+            btnDoctorClear.Click += btnDoctorClear_Click;
             // 
             // label29
             // 
@@ -207,6 +194,7 @@
             cbDoctorSearchby.Name = "cbDoctorSearchby";
             cbDoctorSearchby.Size = new Size(198, 29);
             cbDoctorSearchby.TabIndex = 30;
+            cbDoctorSearchby.SelectedIndexChanged += cbDoctorSearchby_SelectedIndexChanged;
             // 
             // label27
             // 
@@ -223,8 +211,10 @@
             txtDoctorSearchKeyword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtDoctorSearchKeyword.Location = new Point(215, 66);
             txtDoctorSearchKeyword.Name = "txtDoctorSearchKeyword";
-            txtDoctorSearchKeyword.Size = new Size(399, 29);
+            txtDoctorSearchKeyword.Size = new Size(503, 29);
             txtDoctorSearchKeyword.TabIndex = 32;
+            txtDoctorSearchKeyword.TextChanged += txtDoctorSearchKeyword_TextChanged;
+            txtDoctorSearchKeyword.KeyDown += txtDoctorSearchKeyword_KeyDown;
             // 
             // label28
             // 
@@ -277,6 +267,7 @@
             btnUpdateDoctor.TabIndex = 2;
             btnUpdateDoctor.Text = "Update";
             btnUpdateDoctor.UseVisualStyleBackColor = false;
+            btnUpdateDoctor.Click += btnUpdateDoctor_Click;
             // 
             // dateTimePickerDoctorDateOfBirth
             // 
@@ -370,6 +361,7 @@
             dataGridViewDoctorList.Name = "dataGridViewDoctorList";
             dataGridViewDoctorList.Size = new Size(818, 171);
             dataGridViewDoctorList.TabIndex = 3;
+            dataGridViewDoctorList.CellClick += dataGridViewDoctorList_CellClick;
             // 
             // label17
             // 
@@ -596,6 +588,21 @@
             panel2.Size = new Size(832, 219);
             panel2.TabIndex = 5;
             // 
+            // btnDeleteDoctor
+            // 
+            btnDeleteDoctor.BackColor = Color.FromArgb(170, 70, 60);
+            btnDeleteDoctor.FlatAppearance.BorderSize = 0;
+            btnDeleteDoctor.FlatStyle = FlatStyle.Flat;
+            btnDeleteDoctor.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDeleteDoctor.ForeColor = Color.White;
+            btnDeleteDoctor.Location = new Point(725, 8);
+            btnDeleteDoctor.Name = "btnDeleteDoctor";
+            btnDeleteDoctor.Size = new Size(100, 25);
+            btnDeleteDoctor.TabIndex = 38;
+            btnDeleteDoctor.Text = "Delete";
+            btnDeleteDoctor.UseVisualStyleBackColor = false;
+            btnDeleteDoctor.Click += btnDeleteDoctor_Click;
+            // 
             // panel1
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -679,20 +686,6 @@
             txtDoctorSpecialization.Size = new Size(276, 29);
             txtDoctorSpecialization.TabIndex = 45;
             // 
-            // btnDeleteDoctor
-            // 
-            btnDeleteDoctor.BackColor = Color.FromArgb(170, 70, 60);
-            btnDeleteDoctor.FlatAppearance.BorderSize = 0;
-            btnDeleteDoctor.FlatStyle = FlatStyle.Flat;
-            btnDeleteDoctor.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDeleteDoctor.ForeColor = Color.White;
-            btnDeleteDoctor.Location = new Point(725, 8);
-            btnDeleteDoctor.Name = "btnDeleteDoctor";
-            btnDeleteDoctor.Size = new Size(100, 25);
-            btnDeleteDoctor.TabIndex = 38;
-            btnDeleteDoctor.Text = "Delete";
-            btnDeleteDoctor.UseVisualStyleBackColor = false;
-            // 
             // ucDoctors
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -706,6 +699,7 @@
             Name = "ucDoctors";
             Padding = new Padding(5);
             Size = new Size(848, 798);
+            Load += ucDoctors_Load;
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             tableLayoutPanel1.ResumeLayout(false);
@@ -725,7 +719,6 @@
         private Panel panel3;
         private Label label30;
         private Button btnDoctorClear;
-        private Button btnDoctorSearch;
         private Label label29;
         private ComboBox cbDoctorSearchby;
         private Label label27;
