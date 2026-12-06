@@ -55,6 +55,7 @@
             label2 = new Label();
             txtMedicalRecordPatientIDNo = new TextBox();
             panel2 = new Panel();
+            btnDeleteMedicalRecord = new Button();
             panel1 = new Panel();
             label9 = new Label();
             txtMedicalRecordPrescription = new TextBox();
@@ -64,7 +65,6 @@
             txtMedicalRecordDiagnosis = new TextBox();
             dateTimePickerMedicalRecordDateOfBirth = new DateTimePicker();
             label18 = new Label();
-            btnDeleteMedicalRecord = new Button();
             panel3.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPatientList).BeginInit();
@@ -380,6 +380,21 @@
             panel2.Size = new Size(832, 219);
             panel2.TabIndex = 5;
             // 
+            // btnDeleteMedicalRecord
+            // 
+            btnDeleteMedicalRecord.Anchor = AnchorStyles.Top | AnchorStyles.Right;
+            btnDeleteMedicalRecord.BackColor = Color.FromArgb(170, 70, 60);
+            btnDeleteMedicalRecord.FlatAppearance.BorderSize = 0;
+            btnDeleteMedicalRecord.FlatStyle = FlatStyle.Flat;
+            btnDeleteMedicalRecord.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDeleteMedicalRecord.ForeColor = Color.White;
+            btnDeleteMedicalRecord.Location = new Point(722, 8);
+            btnDeleteMedicalRecord.Name = "btnDeleteMedicalRecord";
+            btnDeleteMedicalRecord.Size = new Size(100, 25);
+            btnDeleteMedicalRecord.TabIndex = 39;
+            btnDeleteMedicalRecord.Text = "Delete";
+            btnDeleteMedicalRecord.UseVisualStyleBackColor = false;
+            // 
             // panel1
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
@@ -485,21 +500,6 @@
             label18.TabIndex = 34;
             label18.Text = "Date of Birth";
             // 
-            // btnDeleteMedicalRecord
-            // 
-            btnDeleteMedicalRecord.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-            btnDeleteMedicalRecord.BackColor = Color.FromArgb(170, 70, 60);
-            btnDeleteMedicalRecord.FlatAppearance.BorderSize = 0;
-            btnDeleteMedicalRecord.FlatStyle = FlatStyle.Flat;
-            btnDeleteMedicalRecord.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDeleteMedicalRecord.ForeColor = Color.White;
-            btnDeleteMedicalRecord.Location = new Point(722, 8);
-            btnDeleteMedicalRecord.Name = "btnDeleteMedicalRecord";
-            btnDeleteMedicalRecord.Size = new Size(100, 25);
-            btnDeleteMedicalRecord.TabIndex = 39;
-            btnDeleteMedicalRecord.Text = "Delete";
-            btnDeleteMedicalRecord.UseVisualStyleBackColor = false;
-            // 
             // ucMedicalRecords
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -513,7 +513,7 @@
             Controls.Add(panel1);
             Name = "ucMedicalRecords";
             Padding = new Padding(5);
-            Size = new Size(848, 783);
+            Size = new Size(848, 790);
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             tableLayoutPanel1.ResumeLayout(false);

@@ -34,13 +34,14 @@
             // label1
             // 
             label1.AutoSize = true;
+            label1.BackColor = Color.Transparent;
             label1.Font = new Font("Segoe UI Black", 27.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Black;
-            label1.Location = new Point(3, 0);
+            label1.Location = new Point(0, 0);
             label1.Name = "label1";
-            label1.Size = new Size(220, 50);
+            label1.Size = new Size(264, 50);
             label1.TabIndex = 2;
-            label1.Text = "Dashboard";
+            label1.Text = "DASHBOARD";
             // 
             // ucDashboardTopbar
             // 

@@ -73,6 +73,36 @@ namespace ClinicManagementSystem.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap DASHBOARD_DESIGN__1_ {
+            get {
+                object obj = ResourceManager.GetObject("DASHBOARD DESIGN (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Frame_36 {
+            get {
+                object obj = ResourceManager.GetObject("Frame 36", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Frame_361 {
+            get {
+                object obj = ResourceManager.GetObject("Frame 361", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap LOGO_CLINIC {
             get {
                 object obj = ResourceManager.GetObject("LOGO CLINIC", resourceCulture);

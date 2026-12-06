@@ -28,244 +28,435 @@
         /// </summary>
         private void InitializeComponent()
         {
-            pnlSidebar = new Panel();
-            label5 = new Label();
-            label1 = new Label();
-            panel4 = new Panel();
-            panel3 = new Panel();
-            label4 = new Label();
-            btnAppointments = new Button();
-            btnMedicalRecords = new Button();
-            panel2 = new Panel();
-            label3 = new Label();
-            btnDoctors = new Button();
-            btnPatients = new Button();
-            panel1 = new Panel();
-            label2 = new Label();
-            btnDashboard = new Button();
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             pnlTopbar = new Panel();
             pnlMain = new Panel();
+            rbtnReports = new RadioButton();
+            rbtnActivityLogs = new RadioButton();
+            rbtnUserManagement = new RadioButton();
+            rbtnMedicalRecords = new RadioButton();
+            rbtnPatients = new RadioButton();
+            rbtnDashboard = new RadioButton();
+            label2 = new Label();
+            pnlSidebar = new Panel();
+            panel1 = new Panel();
+            label14 = new Label();
+            label12 = new Label();
+            label10 = new Label();
+            rbtnDoctors = new RadioButton();
+            rbtnAppointments = new RadioButton();
+            label4 = new Label();
+            label3 = new Label();
+            panel7 = new Panel();
+            label15 = new Label();
+            label8 = new Label();
+            label7 = new Label();
+            pictureBox1 = new PictureBox();
+            btnLogOut = new Button();
+            label6 = new Label();
+            label5 = new Label();
+            label1 = new Label();
+            label9 = new Label();
+            label11 = new Label();
+            label13 = new Label();
             pnlSidebar.SuspendLayout();
-            panel3.SuspendLayout();
-            panel2.SuspendLayout();
-            panel1.SuspendLayout();
+            panel7.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
-            // 
-            // pnlSidebar
-            // 
-            pnlSidebar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
-            pnlSidebar.BackColor = Color.FromArgb(20, 83, 45);
-            pnlSidebar.Controls.Add(label5);
-            pnlSidebar.Controls.Add(label1);
-            pnlSidebar.Controls.Add(panel4);
-            pnlSidebar.Controls.Add(panel3);
-            pnlSidebar.Controls.Add(panel2);
-            pnlSidebar.Controls.Add(panel1);
-            pnlSidebar.Location = new Point(5, 5);
-            pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Padding = new Padding(2);
-            pnlSidebar.Size = new Size(200, 719);
-            pnlSidebar.TabIndex = 0;
-            // 
-            // label5
-            // 
-            label5.BackColor = Color.Honeydew;
-            label5.Location = new Point(25, 169);
-            label5.Name = "label5";
-            label5.Size = new Size(150, 1);
-            label5.TabIndex = 11;
-            // 
-            // label1
-            // 
-            label1.BackColor = Color.Honeydew;
-            label1.Location = new Point(25, 283);
-            label1.Name = "label1";
-            label1.Size = new Size(150, 1);
-            label1.TabIndex = 0;
-            // 
-            // panel4
-            // 
-            panel4.BackgroundImage = Properties.Resources.LOGO_CLINIC;
-            panel4.Location = new Point(1, 18);
-            panel4.Name = "panel4";
-            panel4.Size = new Size(198, 64);
-            panel4.TabIndex = 10;
-            // 
-            // panel3
-            // 
-            panel3.BackColor = Color.FromArgb(22, 163, 74);
-            panel3.BorderStyle = BorderStyle.FixedSingle;
-            panel3.Controls.Add(label4);
-            panel3.Controls.Add(btnAppointments);
-            panel3.Controls.Add(btnMedicalRecords);
-            panel3.Location = new Point(5, 289);
-            panel3.Name = "panel3";
-            panel3.Padding = new Padding(2, 5, 2, 2);
-            panel3.Size = new Size(190, 103);
-            panel3.TabIndex = 9;
-            // 
-            // label4
-            // 
-            label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label4.ForeColor = Color.Honeydew;
-            label4.Location = new Point(-1, 5);
-            label4.Name = "label4";
-            label4.Size = new Size(117, 21);
-            label4.TabIndex = 8;
-            label4.Text = "Clininc Activity";
-            // 
-            // btnAppointments
-            // 
-            btnAppointments.BackColor = Color.FromArgb(236, 253, 242);
-            btnAppointments.FlatAppearance.BorderColor = Color.FromArgb(187, 247, 208);
-            btnAppointments.FlatAppearance.MouseOverBackColor = Color.FromArgb(187, 247, 208);
-            btnAppointments.FlatStyle = FlatStyle.Flat;
-            btnAppointments.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnAppointments.ForeColor = Color.FromArgb(15, 59, 39);
-            btnAppointments.Location = new Point(2, 65);
-            btnAppointments.Name = "btnAppointments";
-            btnAppointments.Size = new Size(184, 30);
-            btnAppointments.TabIndex = 7;
-            btnAppointments.Text = "Appointments";
-            btnAppointments.UseVisualStyleBackColor = false;
-            btnAppointments.Click += btnAppointments_Click;
-            // 
-            // btnMedicalRecords
-            // 
-            btnMedicalRecords.BackColor = Color.FromArgb(236, 253, 242);
-            btnMedicalRecords.FlatAppearance.BorderColor = Color.FromArgb(187, 247, 208);
-            btnMedicalRecords.FlatAppearance.MouseOverBackColor = Color.FromArgb(187, 247, 208);
-            btnMedicalRecords.FlatStyle = FlatStyle.Flat;
-            btnMedicalRecords.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnMedicalRecords.ForeColor = Color.FromArgb(15, 59, 39);
-            btnMedicalRecords.Location = new Point(2, 29);
-            btnMedicalRecords.Name = "btnMedicalRecords";
-            btnMedicalRecords.Size = new Size(184, 30);
-            btnMedicalRecords.TabIndex = 6;
-            btnMedicalRecords.Text = "Medical Records";
-            btnMedicalRecords.UseVisualStyleBackColor = false;
-            btnMedicalRecords.Click += btnMedicalRecords_Click;
-            // 
-            // panel2
-            // 
-            panel2.BackColor = Color.FromArgb(22, 163, 74);
-            panel2.BorderStyle = BorderStyle.FixedSingle;
-            panel2.Controls.Add(label3);
-            panel2.Controls.Add(btnDoctors);
-            panel2.Controls.Add(btnPatients);
-            panel2.Location = new Point(5, 175);
-            panel2.Name = "panel2";
-            panel2.Padding = new Padding(2, 5, 2, 2);
-            panel2.Size = new Size(190, 103);
-            panel2.TabIndex = 8;
-            // 
-            // label3
-            // 
-            label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label3.ForeColor = Color.Honeydew;
-            label3.Location = new Point(-1, 5);
-            label3.Name = "label3";
-            label3.Size = new Size(60, 21);
-            label3.TabIndex = 8;
-            label3.Text = "People";
-            // 
-            // btnDoctors
-            // 
-            btnDoctors.BackColor = Color.FromArgb(236, 253, 242);
-            btnDoctors.FlatAppearance.BorderColor = Color.FromArgb(187, 247, 208);
-            btnDoctors.FlatAppearance.MouseOverBackColor = Color.FromArgb(187, 247, 208);
-            btnDoctors.FlatStyle = FlatStyle.Flat;
-            btnDoctors.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDoctors.ForeColor = Color.FromArgb(15, 59, 39);
-            btnDoctors.Location = new Point(2, 65);
-            btnDoctors.Name = "btnDoctors";
-            btnDoctors.Size = new Size(184, 30);
-            btnDoctors.TabIndex = 7;
-            btnDoctors.Text = "Doctors";
-            btnDoctors.UseVisualStyleBackColor = false;
-            btnDoctors.Click += btnDoctors_Click;
-            // 
-            // btnPatients
-            // 
-            btnPatients.BackColor = Color.FromArgb(236, 253, 242);
-            btnPatients.FlatAppearance.BorderColor = Color.FromArgb(187, 247, 208);
-            btnPatients.FlatAppearance.MouseOverBackColor = Color.FromArgb(187, 247, 208);
-            btnPatients.FlatStyle = FlatStyle.Flat;
-            btnPatients.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnPatients.ForeColor = Color.FromArgb(15, 59, 39);
-            btnPatients.Location = new Point(2, 29);
-            btnPatients.Name = "btnPatients";
-            btnPatients.Size = new Size(184, 30);
-            btnPatients.TabIndex = 6;
-            btnPatients.Text = "Patients";
-            btnPatients.UseVisualStyleBackColor = false;
-            btnPatients.Click += btnPatients_Click;
-            // 
-            // panel1
-            // 
-            panel1.BackColor = Color.FromArgb(22, 163, 74);
-            panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Controls.Add(label2);
-            panel1.Controls.Add(btnDashboard);
-            panel1.Location = new Point(5, 99);
-            panel1.Name = "panel1";
-            panel1.Padding = new Padding(2, 5, 2, 2);
-            panel1.Size = new Size(190, 65);
-            panel1.TabIndex = 7;
-            // 
-            // label2
-            // 
-            label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label2.ForeColor = Color.Honeydew;
-            label2.Location = new Point(-1, 5);
-            label2.Name = "label2";
-            label2.Size = new Size(79, 21);
-            label2.TabIndex = 1;
-            label2.Text = "Overview";
-            // 
-            // btnDashboard
-            // 
-            btnDashboard.BackColor = Color.FromArgb(236, 253, 242);
-            btnDashboard.FlatAppearance.BorderColor = Color.FromArgb(187, 247, 208);
-            btnDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(187, 247, 208);
-            btnDashboard.FlatStyle = FlatStyle.Flat;
-            btnDashboard.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDashboard.ForeColor = Color.FromArgb(15, 59, 39);
-            btnDashboard.Location = new Point(2, 29);
-            btnDashboard.Name = "btnDashboard";
-            btnDashboard.Size = new Size(184, 30);
-            btnDashboard.TabIndex = 0;
-            btnDashboard.Text = "Dashboard";
-            btnDashboard.UseVisualStyleBackColor = false;
-            btnDashboard.Click += btnDashboard_Click;
             // 
             // pnlTopbar
             // 
-            pnlTopbar.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlTopbar.BackColor = Color.WhiteSmoke;
-            pnlTopbar.Location = new Point(211, 5);
+            pnlTopbar.Location = new Point(261, 5);
             pnlTopbar.Name = "pnlTopbar";
             pnlTopbar.Size = new Size(868, 50);
             pnlTopbar.TabIndex = 1;
             // 
             // pnlMain
             // 
-            pnlMain.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlMain.BackColor = Color.WhiteSmoke;
-            pnlMain.Location = new Point(211, 61);
+            pnlMain.BorderStyle = BorderStyle.FixedSingle;
+            pnlMain.Location = new Point(261, 61);
             pnlMain.Name = "pnlMain";
             pnlMain.Size = new Size(868, 663);
             pnlMain.TabIndex = 2;
+            // 
+            // rbtnReports
+            // 
+            rbtnReports.Appearance = Appearance.Button;
+            rbtnReports.BackColor = Color.FromArgb(234, 249, 235);
+            rbtnReports.FlatAppearance.BorderColor = Color.FromArgb(170, 244, 197);
+            rbtnReports.FlatAppearance.CheckedBackColor = Color.FromArgb(192, 255, 192);
+            rbtnReports.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
+            rbtnReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            rbtnReports.FlatStyle = FlatStyle.Flat;
+            rbtnReports.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rbtnReports.Location = new Point(10, 530);
+            rbtnReports.Name = "rbtnReports";
+            rbtnReports.Size = new Size(228, 30);
+            rbtnReports.TabIndex = 25;
+            rbtnReports.Text = "Reports";
+            rbtnReports.TextAlign = ContentAlignment.MiddleCenter;
+            rbtnReports.UseVisualStyleBackColor = false;
+            rbtnReports.CheckedChanged += rbtnReports_CheckedChanged;
+            // 
+            // rbtnActivityLogs
+            // 
+            rbtnActivityLogs.Appearance = Appearance.Button;
+            rbtnActivityLogs.BackColor = Color.FromArgb(234, 249, 235);
+            rbtnActivityLogs.FlatAppearance.BorderColor = Color.FromArgb(170, 244, 197);
+            rbtnActivityLogs.FlatAppearance.CheckedBackColor = Color.FromArgb(192, 255, 192);
+            rbtnActivityLogs.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
+            rbtnActivityLogs.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            rbtnActivityLogs.FlatStyle = FlatStyle.Flat;
+            rbtnActivityLogs.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rbtnActivityLogs.Location = new Point(10, 494);
+            rbtnActivityLogs.Name = "rbtnActivityLogs";
+            rbtnActivityLogs.Size = new Size(228, 30);
+            rbtnActivityLogs.TabIndex = 24;
+            rbtnActivityLogs.Text = "Activity Logs";
+            rbtnActivityLogs.TextAlign = ContentAlignment.MiddleCenter;
+            rbtnActivityLogs.UseVisualStyleBackColor = false;
+            rbtnActivityLogs.CheckedChanged += rbtnActivityLogs_CheckedChanged;
+            // 
+            // rbtnUserManagement
+            // 
+            rbtnUserManagement.Appearance = Appearance.Button;
+            rbtnUserManagement.BackColor = Color.FromArgb(234, 249, 235);
+            rbtnUserManagement.FlatAppearance.BorderColor = Color.FromArgb(170, 244, 197);
+            rbtnUserManagement.FlatAppearance.CheckedBackColor = Color.FromArgb(192, 255, 192);
+            rbtnUserManagement.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
+            rbtnUserManagement.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            rbtnUserManagement.FlatStyle = FlatStyle.Flat;
+            rbtnUserManagement.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rbtnUserManagement.Location = new Point(10, 458);
+            rbtnUserManagement.Name = "rbtnUserManagement";
+            rbtnUserManagement.Size = new Size(228, 30);
+            rbtnUserManagement.TabIndex = 23;
+            rbtnUserManagement.Text = "User Management";
+            rbtnUserManagement.TextAlign = ContentAlignment.MiddleCenter;
+            rbtnUserManagement.UseVisualStyleBackColor = false;
+            rbtnUserManagement.CheckedChanged += rbtnUserManagement_CheckedChanged;
+            // 
+            // rbtnMedicalRecords
+            // 
+            rbtnMedicalRecords.Appearance = Appearance.Button;
+            rbtnMedicalRecords.BackColor = Color.FromArgb(234, 249, 235);
+            rbtnMedicalRecords.FlatAppearance.BorderColor = Color.FromArgb(170, 244, 197);
+            rbtnMedicalRecords.FlatAppearance.CheckedBackColor = Color.FromArgb(192, 255, 192);
+            rbtnMedicalRecords.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
+            rbtnMedicalRecords.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            rbtnMedicalRecords.FlatStyle = FlatStyle.Flat;
+            rbtnMedicalRecords.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rbtnMedicalRecords.Location = new Point(10, 386);
+            rbtnMedicalRecords.Name = "rbtnMedicalRecords";
+            rbtnMedicalRecords.Size = new Size(228, 30);
+            rbtnMedicalRecords.TabIndex = 22;
+            rbtnMedicalRecords.Text = "Medical Records";
+            rbtnMedicalRecords.TextAlign = ContentAlignment.MiddleCenter;
+            rbtnMedicalRecords.UseVisualStyleBackColor = false;
+            rbtnMedicalRecords.CheckedChanged += rbtnMedicalRecords_CheckedChanged;
+            // 
+            // rbtnPatients
+            // 
+            rbtnPatients.Appearance = Appearance.Button;
+            rbtnPatients.BackColor = Color.FromArgb(234, 249, 235);
+            rbtnPatients.FlatAppearance.BorderColor = Color.FromArgb(170, 244, 197);
+            rbtnPatients.FlatAppearance.CheckedBackColor = Color.FromArgb(192, 255, 192);
+            rbtnPatients.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
+            rbtnPatients.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            rbtnPatients.FlatStyle = FlatStyle.Flat;
+            rbtnPatients.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rbtnPatients.Location = new Point(10, 350);
+            rbtnPatients.Name = "rbtnPatients";
+            rbtnPatients.Size = new Size(228, 30);
+            rbtnPatients.TabIndex = 21;
+            rbtnPatients.Text = "Patients";
+            rbtnPatients.TextAlign = ContentAlignment.MiddleCenter;
+            rbtnPatients.UseVisualStyleBackColor = false;
+            rbtnPatients.CheckedChanged += rbtnPatients_CheckedChanged;
+            // 
+            // rbtnDashboard
+            // 
+            rbtnDashboard.Appearance = Appearance.Button;
+            rbtnDashboard.BackColor = Color.FromArgb(234, 249, 235);
+            rbtnDashboard.Checked = true;
+            rbtnDashboard.FlatAppearance.BorderColor = Color.FromArgb(170, 244, 197);
+            rbtnDashboard.FlatAppearance.CheckedBackColor = Color.FromArgb(192, 255, 192);
+            rbtnDashboard.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
+            rbtnDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            rbtnDashboard.FlatStyle = FlatStyle.Flat;
+            rbtnDashboard.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rbtnDashboard.Location = new Point(10, 172);
+            rbtnDashboard.Name = "rbtnDashboard";
+            rbtnDashboard.Size = new Size(228, 30);
+            rbtnDashboard.TabIndex = 0;
+            rbtnDashboard.TabStop = true;
+            rbtnDashboard.Text = "Dashboard";
+            rbtnDashboard.TextAlign = ContentAlignment.MiddleCenter;
+            rbtnDashboard.UseVisualStyleBackColor = false;
+            rbtnDashboard.CheckedChanged += rbtnDashboard_CheckedChanged;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.Black;
+            label2.Location = new Point(4, 147);
+            label2.Name = "label2";
+            label2.Size = new Size(79, 21);
+            label2.TabIndex = 1;
+            label2.Text = "Overview";
+            // 
+            // pnlSidebar
+            // 
+            pnlSidebar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
+            pnlSidebar.BackColor = Color.FromArgb(234, 249, 235);
+            pnlSidebar.Controls.Add(panel1);
+            pnlSidebar.Controls.Add(label14);
+            pnlSidebar.Controls.Add(rbtnReports);
+            pnlSidebar.Controls.Add(rbtnActivityLogs);
+            pnlSidebar.Controls.Add(label12);
+            pnlSidebar.Controls.Add(rbtnUserManagement);
+            pnlSidebar.Controls.Add(label10);
+            pnlSidebar.Controls.Add(rbtnDoctors);
+            pnlSidebar.Controls.Add(rbtnAppointments);
+            pnlSidebar.Controls.Add(rbtnMedicalRecords);
+            pnlSidebar.Controls.Add(rbtnDashboard);
+            pnlSidebar.Controls.Add(rbtnPatients);
+            pnlSidebar.Controls.Add(label4);
+            pnlSidebar.Controls.Add(label2);
+            pnlSidebar.Controls.Add(label3);
+            pnlSidebar.Controls.Add(panel7);
+            pnlSidebar.Controls.Add(btnLogOut);
+            pnlSidebar.Controls.Add(label6);
+            pnlSidebar.Controls.Add(label5);
+            pnlSidebar.Controls.Add(label1);
+            pnlSidebar.Controls.Add(label9);
+            pnlSidebar.Controls.Add(label11);
+            pnlSidebar.Controls.Add(label13);
+            pnlSidebar.Location = new Point(5, 5);
+            pnlSidebar.Name = "pnlSidebar";
+            pnlSidebar.Padding = new Padding(2, 3, 2, 3);
+            pnlSidebar.Size = new Size(250, 719);
+            pnlSidebar.TabIndex = 1;
+            // 
+            // panel1
+            // 
+            panel1.BackgroundImage = Properties.Resources.Frame_361;
+            panel1.Location = new Point(5, 6);
+            panel1.Name = "panel1";
+            panel1.Size = new Size(240, 138);
+            panel1.TabIndex = 0;
+            // 
+            // label14
+            // 
+            label14.BackColor = Color.DarkGray;
+            label14.Location = new Point(15, 567);
+            label14.Name = "label14";
+            label14.Size = new Size(220, 1);
+            label14.TabIndex = 33;
+            // 
+            // label12
+            // 
+            label12.BackColor = Color.DarkGray;
+            label12.Location = new Point(15, 424);
+            label12.Name = "label12";
+            label12.Size = new Size(220, 1);
+            label12.TabIndex = 31;
+            // 
+            // label10
+            // 
+            label10.BackColor = Color.DarkGray;
+            label10.Location = new Point(15, 316);
+            label10.Name = "label10";
+            label10.Size = new Size(220, 1);
+            label10.TabIndex = 29;
+            // 
+            // rbtnDoctors
+            // 
+            rbtnDoctors.Appearance = Appearance.Button;
+            rbtnDoctors.BackColor = Color.FromArgb(234, 249, 235);
+            rbtnDoctors.FlatAppearance.BorderColor = Color.FromArgb(170, 244, 197);
+            rbtnDoctors.FlatAppearance.CheckedBackColor = Color.FromArgb(192, 255, 192);
+            rbtnDoctors.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
+            rbtnDoctors.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            rbtnDoctors.FlatStyle = FlatStyle.Flat;
+            rbtnDoctors.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rbtnDoctors.Location = new Point(10, 278);
+            rbtnDoctors.Name = "rbtnDoctors";
+            rbtnDoctors.Size = new Size(228, 30);
+            rbtnDoctors.TabIndex = 20;
+            rbtnDoctors.Text = "Doctors";
+            rbtnDoctors.TextAlign = ContentAlignment.MiddleCenter;
+            rbtnDoctors.UseVisualStyleBackColor = false;
+            rbtnDoctors.CheckedChanged += rbtnDoctors_CheckedChanged;
+            // 
+            // rbtnAppointments
+            // 
+            rbtnAppointments.Appearance = Appearance.Button;
+            rbtnAppointments.BackColor = Color.FromArgb(234, 249, 235);
+            rbtnAppointments.FlatAppearance.BorderColor = Color.FromArgb(170, 244, 197);
+            rbtnAppointments.FlatAppearance.CheckedBackColor = Color.FromArgb(192, 255, 192);
+            rbtnAppointments.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
+            rbtnAppointments.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            rbtnAppointments.FlatStyle = FlatStyle.Flat;
+            rbtnAppointments.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rbtnAppointments.Location = new Point(10, 242);
+            rbtnAppointments.Name = "rbtnAppointments";
+            rbtnAppointments.Size = new Size(228, 30);
+            rbtnAppointments.TabIndex = 19;
+            rbtnAppointments.Text = "Appointments";
+            rbtnAppointments.TextAlign = ContentAlignment.MiddleCenter;
+            rbtnAppointments.UseVisualStyleBackColor = false;
+            rbtnAppointments.CheckedChanged += rbtnAppointments_CheckedChanged;
+            // 
+            // label4
+            // 
+            label4.BackColor = Color.DarkGray;
+            label4.Location = new Point(14, 209);
+            label4.Name = "label4";
+            label4.Size = new Size(220, 1);
+            label4.TabIndex = 27;
+            // 
+            // label3
+            // 
+            label3.BackColor = Color.Black;
+            label3.Location = new Point(5, 160);
+            label3.Name = "label3";
+            label3.Size = new Size(235, 1);
+            label3.TabIndex = 26;
+            // 
+            // panel7
+            // 
+            panel7.BackColor = Color.White;
+            panel7.Controls.Add(label15);
+            panel7.Controls.Add(label8);
+            panel7.Controls.Add(label7);
+            panel7.Controls.Add(pictureBox1);
+            panel7.Location = new Point(5, 617);
+            panel7.Name = "panel7";
+            panel7.Padding = new Padding(3, 5, 3, 5);
+            panel7.Size = new Size(240, 55);
+            panel7.TabIndex = 10;
+            // 
+            // label15
+            // 
+            label15.BackColor = Color.Black;
+            label15.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label15.Location = new Point(54, 8);
+            label15.Name = "label15";
+            label15.Size = new Size(1, 40);
+            label15.TabIndex = 27;
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label8.Location = new Point(57, 7);
+            label8.Name = "label8";
+            label8.Size = new Size(120, 25);
+            label8.TabIndex = 26;
+            label8.Text = "Rodd Rigue";
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            label7.Location = new Point(60, 30);
+            label7.Name = "label7";
+            label7.Size = new Size(34, 17);
+            label7.TabIndex = 25;
+            label7.Text = "Staff";
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
+            pictureBox1.BackgroundImageLayout = ImageLayout.Stretch;
+            pictureBox1.Location = new Point(7, 7);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new Size(40, 40);
+            pictureBox1.TabIndex = 10;
+            pictureBox1.TabStop = false;
+            // 
+            // btnLogOut
+            // 
+            btnLogOut.BackColor = Color.Red;
+            btnLogOut.FlatAppearance.BorderColor = Color.FromArgb(187, 247, 208);
+            btnLogOut.FlatAppearance.MouseOverBackColor = Color.FromArgb(187, 247, 208);
+            btnLogOut.FlatStyle = FlatStyle.Flat;
+            btnLogOut.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnLogOut.ForeColor = Color.White;
+            btnLogOut.Location = new Point(5, 678);
+            btnLogOut.Name = "btnLogOut";
+            btnLogOut.Size = new Size(240, 35);
+            btnLogOut.TabIndex = 10;
+            btnLogOut.Text = "Log Out";
+            btnLogOut.UseVisualStyleBackColor = false;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label6.ForeColor = Color.Black;
+            label6.Location = new Point(4, 433);
+            label6.Name = "label6";
+            label6.Size = new Size(118, 21);
+            label6.TabIndex = 23;
+            label6.Text = "Administration";
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label5.ForeColor = Color.Black;
+            label5.Location = new Point(4, 325);
+            label5.Name = "label5";
+            label5.Size = new Size(98, 21);
+            label5.TabIndex = 21;
+            label5.Text = "Patient Care";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.Black;
+            label1.Location = new Point(4, 217);
+            label1.Name = "label1";
+            label1.Size = new Size(134, 21);
+            label1.TabIndex = 19;
+            label1.Text = "Clinic Operations";
+            // 
+            // label9
+            // 
+            label9.BackColor = Color.Black;
+            label9.Location = new Point(5, 230);
+            label9.Name = "label9";
+            label9.Size = new Size(235, 1);
+            label9.TabIndex = 28;
+            // 
+            // label11
+            // 
+            label11.BackColor = Color.Black;
+            label11.Location = new Point(8, 338);
+            label11.Name = "label11";
+            label11.Size = new Size(235, 1);
+            label11.TabIndex = 30;
+            // 
+            // label13
+            // 
+            label13.BackColor = Color.Black;
+            label13.Location = new Point(8, 445);
+            label13.Name = "label13";
+            label13.Size = new Size(235, 1);
+            label13.TabIndex = 32;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(15, 59, 39);
-            ClientSize = new Size(1084, 729);
+            ClientSize = new Size(1134, 729);
             Controls.Add(pnlMain);
             Controls.Add(pnlTopbar);
             Controls.Add(pnlSidebar);
@@ -275,33 +466,44 @@
             Text = "Simplus Clinic Management";
             Load += Form1_Load;
             pnlSidebar.ResumeLayout(false);
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
-            panel2.ResumeLayout(false);
-            panel2.PerformLayout();
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            pnlSidebar.PerformLayout();
+            panel7.ResumeLayout(false);
+            panel7.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
-
-        private Panel pnlSidebar;
         private Panel pnlTopbar;
         private Panel pnlMain;
-        private Button btnDashboard;
-        private Button btnPatients;
-        private Panel panel1;
         private Label label2;
-        private Panel panel2;
-        private Button btnDoctors;
-        private Label label3;
-        private Panel panel3;
-        private Label label4;
-        private Button btnAppointments;
-        private Button btnMedicalRecords;
-        private Panel panel4;
-        private Label label5;
+        private Panel pnlSidebar;
         private Label label1;
+        private Label label5;
+        private Panel panel7;
+        private Button btnLogOut;
+        private Label label6;
+        private PictureBox pictureBox1;
+        private Label label8;
+        private Label label7;
+        private RadioButton radioButton5;
+        private RadioButton rbtnActivityLogs;
+        private RadioButton rbtnUserManagement;
+        private RadioButton rbtnMedicalRecords;
+        private RadioButton rbtnPatients;
+        private RadioButton rbtnDoctors;
+        private RadioButton rbtnAppointments;
+        private RadioButton rbtnDashboard;
+        private Label label3;
+        private Label label10;
+        private Label label9;
+        private Label label14;
+        private Label label12;
+        private Label label4;
+        private Label label11;
+        private Label label13;
+        private RadioButton rbtnReports;
+        private Panel panel1;
+        private Label label15;
     }
 }

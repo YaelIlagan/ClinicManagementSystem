@@ -24,34 +24,54 @@ namespace ClinicManagementSystem
             ShowPage(pnlMain, new ucDashboard());
         }
 
-        private void btnDashboard_Click(object sender, EventArgs e)
+        // Buttons
+
+        private void rbtnDashboard_CheckedChanged(object sender, EventArgs e)
         {
             ShowPage(pnlTopbar, new ucDashboardTopbar());
             ShowPage(pnlMain, new ucDashboard());
         }
 
-        private void btnPatients_Click(object sender, EventArgs e)
+        private void rbtnAppointments_CheckedChanged(object sender, EventArgs e)
         {
-            ShowPage(pnlTopbar, new ucPatientsTopbar());
-            ShowPage(pnlMain, new ucPatients());
+            ShowPage(pnlTopbar, new ucAppointmentsTopbar());
+            ShowPage(pnlMain, new ucAppointments());
         }
 
-        private void btnDoctors_Click(object sender, EventArgs e)
+        private void rbtnDoctors_CheckedChanged(object sender, EventArgs e)
         {
             ShowPage(pnlTopbar, new ucDoctorsTopbar());
             ShowPage(pnlMain, new ucDoctors());
         }
 
-        private void btnMedicalRecords_Click(object sender, EventArgs e)
+        private void rbtnPatients_CheckedChanged(object sender, EventArgs e)
+        {
+            ShowPage(pnlTopbar, new ucPatientsTopbar());
+            ShowPage(pnlMain, new ucPatients());
+        }
+
+        private void rbtnMedicalRecords_CheckedChanged(object sender, EventArgs e)
         {
             ShowPage(pnlTopbar, new ucMedicalRecordsTopbar());
             ShowPage(pnlMain, new ucMedicalRecords());
         }
 
-        private void btnAppointments_Click(object sender, EventArgs e)
+        private void rbtnUserManagement_CheckedChanged(object sender, EventArgs e)
         {
-            ShowPage(pnlTopbar, new ucAppointmentsTopbar());
-            ShowPage(pnlMain, new ucAppointments());
+            ShowPage(pnlTopbar, new ucUserManagementTopBar());
+            ShowPage(pnlMain, new ucUserManagement());
+        }
+
+        private void rbtnActivityLogs_CheckedChanged(object sender, EventArgs e)
+        {
+            ShowPage(pnlTopbar, new ucActivityLogsTopBar());
+            ShowPage(pnlMain, new ucActivityLogs());
+        }
+
+        private void rbtnReports_CheckedChanged(object sender, EventArgs e)
+        {
+            ShowPage(pnlTopbar, new ucReportsTopBar());
+            ShowPage(pnlMain, new ucReports());
         }
     }
 }
