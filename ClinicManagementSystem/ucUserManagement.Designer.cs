@@ -28,26 +28,26 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             panel3 = new Panel();
-            button2 = new Button();
-            button1 = new Button();
+            btnUserManagementDeactivateUser = new Button();
+            btnUserManagementEditUser = new Button();
             label26 = new Label();
             panel6 = new Panel();
-            dataGridViewDashboardPatientList = new DataGridView();
+            dataGridViewUserList = new DataGridView();
             Username = new DataGridViewTextBoxColumn();
             FullName = new DataGridViewTextBoxColumn();
             Role = new DataGridViewTextBoxColumn();
             Status = new DataGridViewTextBoxColumn();
-            btnMedicalRecordSearch = new Button();
-            txtMedicalRecordSearchKeyword = new TextBox();
+            btnUserManagementAddUser = new Button();
+            txtUserManagementSearch = new TextBox();
             label30 = new Label();
             label27 = new Label();
             panel3.SuspendLayout();
             panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardPatientList).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewUserList).BeginInit();
             SuspendLayout();
             // 
             // panel3
@@ -55,12 +55,12 @@
             panel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel3.BackColor = Color.FromArgb(234, 249, 235);
             panel3.BorderStyle = BorderStyle.FixedSingle;
-            panel3.Controls.Add(button2);
-            panel3.Controls.Add(button1);
+            panel3.Controls.Add(btnUserManagementDeactivateUser);
+            panel3.Controls.Add(btnUserManagementEditUser);
             panel3.Controls.Add(label26);
             panel3.Controls.Add(panel6);
-            panel3.Controls.Add(btnMedicalRecordSearch);
-            panel3.Controls.Add(txtMedicalRecordSearchKeyword);
+            panel3.Controls.Add(btnUserManagementAddUser);
+            panel3.Controls.Add(txtUserManagementSearch);
             panel3.Controls.Add(label30);
             panel3.Controls.Add(label27);
             panel3.Location = new Point(8, 8);
@@ -69,33 +69,33 @@
             panel3.Size = new Size(852, 647);
             panel3.TabIndex = 8;
             // 
-            // button2
+            // btnUserManagementDeactivateUser
             // 
-            button2.BackColor = Color.FromArgb(253, 236, 236);
-            button2.FlatAppearance.BorderColor = Color.FromArgb(201, 60, 60);
-            button2.FlatStyle = FlatStyle.Flat;
-            button2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button2.ForeColor = Color.FromArgb(153, 43, 43);
-            button2.Location = new Point(724, 30);
-            button2.Name = "button2";
-            button2.Size = new Size(118, 29);
-            button2.TabIndex = 41;
-            button2.Text = "Deactivate User";
-            button2.UseVisualStyleBackColor = false;
+            btnUserManagementDeactivateUser.BackColor = Color.FromArgb(253, 236, 236);
+            btnUserManagementDeactivateUser.FlatAppearance.BorderColor = Color.FromArgb(201, 60, 60);
+            btnUserManagementDeactivateUser.FlatStyle = FlatStyle.Flat;
+            btnUserManagementDeactivateUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUserManagementDeactivateUser.ForeColor = Color.FromArgb(153, 43, 43);
+            btnUserManagementDeactivateUser.Location = new Point(724, 30);
+            btnUserManagementDeactivateUser.Name = "btnUserManagementDeactivateUser";
+            btnUserManagementDeactivateUser.Size = new Size(118, 29);
+            btnUserManagementDeactivateUser.TabIndex = 41;
+            btnUserManagementDeactivateUser.Text = "Deactivate User";
+            btnUserManagementDeactivateUser.UseVisualStyleBackColor = false;
             // 
-            // button1
+            // btnUserManagementEditUser
             // 
-            button1.BackColor = Color.White;
-            button1.FlatAppearance.BorderColor = Color.Black;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.FromArgb(26, 43, 60);
-            button1.Location = new Point(618, 30);
-            button1.Name = "button1";
-            button1.Size = new Size(100, 29);
-            button1.TabIndex = 40;
-            button1.Text = "Edit User";
-            button1.UseVisualStyleBackColor = false;
+            btnUserManagementEditUser.BackColor = Color.White;
+            btnUserManagementEditUser.FlatAppearance.BorderColor = Color.Black;
+            btnUserManagementEditUser.FlatStyle = FlatStyle.Flat;
+            btnUserManagementEditUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUserManagementEditUser.ForeColor = Color.FromArgb(26, 43, 60);
+            btnUserManagementEditUser.Location = new Point(618, 30);
+            btnUserManagementEditUser.Name = "btnUserManagementEditUser";
+            btnUserManagementEditUser.Size = new Size(100, 29);
+            btnUserManagementEditUser.TabIndex = 40;
+            btnUserManagementEditUser.Text = "Edit User";
+            btnUserManagementEditUser.UseVisualStyleBackColor = false;
             // 
             // label26
             // 
@@ -111,51 +111,51 @@
             // 
             panel6.BackColor = Color.FromArgb(234, 249, 235);
             panel6.BorderStyle = BorderStyle.FixedSingle;
-            panel6.Controls.Add(dataGridViewDashboardPatientList);
+            panel6.Controls.Add(dataGridViewUserList);
             panel6.Location = new Point(8, 91);
             panel6.Name = "panel6";
             panel6.Padding = new Padding(5);
             panel6.Size = new Size(835, 546);
             panel6.TabIndex = 39;
             // 
-            // dataGridViewDashboardPatientList
+            // dataGridViewUserList
             // 
-            dataGridViewDashboardPatientList.BackgroundColor = Color.FromArgb(234, 249, 235);
-            dataGridViewDashboardPatientList.BorderStyle = BorderStyle.None;
-            dataGridViewDashboardPatientList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridViewDashboardPatientList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewDashboardPatientList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewDashboardPatientList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridViewDashboardPatientList.DefaultCellStyle = dataGridViewCellStyle2;
-            dataGridViewDashboardPatientList.EnableHeadersVisualStyles = false;
-            dataGridViewDashboardPatientList.GridColor = Color.Gainsboro;
-            dataGridViewDashboardPatientList.Location = new Point(8, 17);
-            dataGridViewDashboardPatientList.Name = "dataGridViewDashboardPatientList";
-            dataGridViewDashboardPatientList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dataGridViewDashboardPatientList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            dataGridViewDashboardPatientList.Size = new Size(817, 519);
-            dataGridViewDashboardPatientList.TabIndex = 3;
+            dataGridViewUserList.BackgroundColor = Color.FromArgb(234, 249, 235);
+            dataGridViewUserList.BorderStyle = BorderStyle.None;
+            dataGridViewUserList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            dataGridViewUserList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewUserList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewUserList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.White;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
+            dataGridViewUserList.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewUserList.EnableHeadersVisualStyles = false;
+            dataGridViewUserList.GridColor = Color.Gainsboro;
+            dataGridViewUserList.Location = new Point(8, 17);
+            dataGridViewUserList.Name = "dataGridViewUserList";
+            dataGridViewUserList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
+            dataGridViewUserList.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewUserList.Size = new Size(817, 519);
+            dataGridViewUserList.TabIndex = 3;
             // 
             // Username
             // 
@@ -181,27 +181,27 @@
             Status.HeaderText = "Status";
             Status.Name = "Status";
             // 
-            // btnMedicalRecordSearch
+            // btnUserManagementAddUser
             // 
-            btnMedicalRecordSearch.BackColor = Color.FromArgb(82, 115, 140);
-            btnMedicalRecordSearch.FlatAppearance.BorderSize = 0;
-            btnMedicalRecordSearch.FlatStyle = FlatStyle.Flat;
-            btnMedicalRecordSearch.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnMedicalRecordSearch.ForeColor = Color.White;
-            btnMedicalRecordSearch.Location = new Point(512, 30);
-            btnMedicalRecordSearch.Name = "btnMedicalRecordSearch";
-            btnMedicalRecordSearch.Size = new Size(100, 29);
-            btnMedicalRecordSearch.TabIndex = 35;
-            btnMedicalRecordSearch.Text = "Add User";
-            btnMedicalRecordSearch.UseVisualStyleBackColor = false;
+            btnUserManagementAddUser.BackColor = Color.FromArgb(82, 115, 140);
+            btnUserManagementAddUser.FlatAppearance.BorderSize = 0;
+            btnUserManagementAddUser.FlatStyle = FlatStyle.Flat;
+            btnUserManagementAddUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUserManagementAddUser.ForeColor = Color.White;
+            btnUserManagementAddUser.Location = new Point(512, 30);
+            btnUserManagementAddUser.Name = "btnUserManagementAddUser";
+            btnUserManagementAddUser.Size = new Size(100, 29);
+            btnUserManagementAddUser.TabIndex = 35;
+            btnUserManagementAddUser.Text = "Add User";
+            btnUserManagementAddUser.UseVisualStyleBackColor = false;
             // 
-            // txtMedicalRecordSearchKeyword
+            // txtUserManagementSearch
             // 
-            txtMedicalRecordSearchKeyword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtMedicalRecordSearchKeyword.Location = new Point(8, 30);
-            txtMedicalRecordSearchKeyword.Name = "txtMedicalRecordSearchKeyword";
-            txtMedicalRecordSearchKeyword.Size = new Size(399, 29);
-            txtMedicalRecordSearchKeyword.TabIndex = 32;
+            txtUserManagementSearch.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtUserManagementSearch.Location = new Point(8, 30);
+            txtUserManagementSearch.Name = "txtUserManagementSearch";
+            txtUserManagementSearch.Size = new Size(399, 29);
+            txtUserManagementSearch.TabIndex = 32;
             // 
             // label30
             // 
@@ -232,22 +232,22 @@
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             panel6.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardPatientList).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewUserList).EndInit();
             ResumeLayout(false);
         }
 
         #endregion
 
         private Panel panel3;
-        private Button btnMedicalRecordSearch;
+        private Button btnUserManagementAddUser;
         private Label label27;
-        private TextBox txtMedicalRecordSearchKeyword;
+        private TextBox txtUserManagementSearch;
         private Label label26;
         private Panel panel6;
-        private DataGridView dataGridViewDashboardPatientList;
+        private DataGridView dataGridViewUserList;
         private Label label30;
-        private Button button2;
-        private Button button1;
+        private Button btnUserManagementDeactivateUser;
+        private Button btnUserManagementEditUser;
         private DataGridViewTextBoxColumn Username;
         private DataGridViewTextBoxColumn FullName;
         private DataGridViewTextBoxColumn Role;

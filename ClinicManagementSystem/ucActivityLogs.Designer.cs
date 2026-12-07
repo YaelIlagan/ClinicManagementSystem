@@ -28,29 +28,29 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             panel3 = new Panel();
-            button1 = new Button();
-            btnMedicalRecordSearch = new Button();
+            btnActivityLogsRefresh = new Button();
+            btnActivityLogsViewDetails = new Button();
             label5 = new Label();
             label4 = new Label();
             label3 = new Label();
             label2 = new Label();
-            dateTimePicker2 = new DateTimePicker();
+            dateTimePickerDateTo = new DateTimePicker();
             label1 = new Label();
-            dateTimePicker1 = new DateTimePicker();
-            comboBox2 = new ComboBox();
-            comboBox1 = new ComboBox();
+            dateTimePickerDateFrom = new DateTimePicker();
+            cbActivityLogsAction = new ComboBox();
+            cbActivityLogsModule = new ComboBox();
             label29 = new Label();
-            cbPatientSearchby = new ComboBox();
+            cbActivityLogsUsername = new ComboBox();
             label27 = new Label();
-            txtPatientSearchKeyword = new TextBox();
+            txtActivityLogsSearch = new TextBox();
             label30 = new Label();
             label26 = new Label();
             panel6 = new Panel();
-            dataGridViewDashboardPatientList = new DataGridView();
+            dataGridViewActivityLogsList = new DataGridView();
             Username = new DataGridViewTextBoxColumn();
             FullName = new DataGridViewTextBoxColumn();
             Role = new DataGridViewTextBoxColumn();
@@ -58,7 +58,7 @@
             panel1 = new Panel();
             panel3.SuspendLayout();
             panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardPatientList).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewActivityLogsList).BeginInit();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -67,21 +67,21 @@
             panel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel3.BackColor = Color.FromArgb(248, 245, 239);
             panel3.BorderStyle = BorderStyle.FixedSingle;
-            panel3.Controls.Add(button1);
-            panel3.Controls.Add(btnMedicalRecordSearch);
+            panel3.Controls.Add(btnActivityLogsRefresh);
+            panel3.Controls.Add(btnActivityLogsViewDetails);
             panel3.Controls.Add(label5);
             panel3.Controls.Add(label4);
             panel3.Controls.Add(label3);
             panel3.Controls.Add(label2);
-            panel3.Controls.Add(dateTimePicker2);
+            panel3.Controls.Add(dateTimePickerDateTo);
             panel3.Controls.Add(label1);
-            panel3.Controls.Add(dateTimePicker1);
-            panel3.Controls.Add(comboBox2);
-            panel3.Controls.Add(comboBox1);
+            panel3.Controls.Add(dateTimePickerDateFrom);
+            panel3.Controls.Add(cbActivityLogsAction);
+            panel3.Controls.Add(cbActivityLogsModule);
             panel3.Controls.Add(label29);
-            panel3.Controls.Add(cbPatientSearchby);
+            panel3.Controls.Add(cbActivityLogsUsername);
             panel3.Controls.Add(label27);
-            panel3.Controls.Add(txtPatientSearchKeyword);
+            panel3.Controls.Add(txtActivityLogsSearch);
             panel3.Controls.Add(label30);
             panel3.Location = new Point(8, 8);
             panel3.Name = "panel3";
@@ -89,33 +89,33 @@
             panel3.Size = new Size(852, 171);
             panel3.TabIndex = 4;
             // 
-            // button1
+            // btnActivityLogsRefresh
             // 
-            button1.BackColor = Color.White;
-            button1.FlatAppearance.BorderColor = Color.Black;
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.FromArgb(26, 43, 60);
-            button1.Location = new Point(627, 124);
-            button1.Name = "button1";
-            button1.Size = new Size(92, 29);
-            button1.TabIndex = 48;
-            button1.Text = "Refresh";
-            button1.UseVisualStyleBackColor = false;
+            btnActivityLogsRefresh.BackColor = Color.White;
+            btnActivityLogsRefresh.FlatAppearance.BorderColor = Color.Black;
+            btnActivityLogsRefresh.FlatStyle = FlatStyle.Flat;
+            btnActivityLogsRefresh.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnActivityLogsRefresh.ForeColor = Color.FromArgb(26, 43, 60);
+            btnActivityLogsRefresh.Location = new Point(627, 124);
+            btnActivityLogsRefresh.Name = "btnActivityLogsRefresh";
+            btnActivityLogsRefresh.Size = new Size(92, 29);
+            btnActivityLogsRefresh.TabIndex = 48;
+            btnActivityLogsRefresh.Text = "Refresh";
+            btnActivityLogsRefresh.UseVisualStyleBackColor = false;
             // 
-            // btnMedicalRecordSearch
+            // btnActivityLogsViewDetails
             // 
-            btnMedicalRecordSearch.BackColor = Color.FromArgb(82, 115, 140);
-            btnMedicalRecordSearch.FlatAppearance.BorderSize = 0;
-            btnMedicalRecordSearch.FlatStyle = FlatStyle.Flat;
-            btnMedicalRecordSearch.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnMedicalRecordSearch.ForeColor = Color.White;
-            btnMedicalRecordSearch.Location = new Point(725, 124);
-            btnMedicalRecordSearch.Name = "btnMedicalRecordSearch";
-            btnMedicalRecordSearch.Size = new Size(117, 29);
-            btnMedicalRecordSearch.TabIndex = 47;
-            btnMedicalRecordSearch.Text = "View Details";
-            btnMedicalRecordSearch.UseVisualStyleBackColor = false;
+            btnActivityLogsViewDetails.BackColor = Color.FromArgb(82, 115, 140);
+            btnActivityLogsViewDetails.FlatAppearance.BorderSize = 0;
+            btnActivityLogsViewDetails.FlatStyle = FlatStyle.Flat;
+            btnActivityLogsViewDetails.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnActivityLogsViewDetails.ForeColor = Color.White;
+            btnActivityLogsViewDetails.Location = new Point(725, 124);
+            btnActivityLogsViewDetails.Name = "btnActivityLogsViewDetails";
+            btnActivityLogsViewDetails.Size = new Size(117, 29);
+            btnActivityLogsViewDetails.TabIndex = 47;
+            btnActivityLogsViewDetails.Text = "View Details";
+            btnActivityLogsViewDetails.UseVisualStyleBackColor = false;
             // 
             // label5
             // 
@@ -157,15 +157,15 @@
             label2.TabIndex = 43;
             label2.Text = "Date To:";
             // 
-            // dateTimePicker2
+            // dateTimePickerDateTo
             // 
-            dateTimePicker2.CalendarFont = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePicker2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePicker2.Format = DateTimePickerFormat.Short;
-            dateTimePicker2.Location = new Point(144, 124);
-            dateTimePicker2.Name = "dateTimePicker2";
-            dateTimePicker2.Size = new Size(130, 29);
-            dateTimePicker2.TabIndex = 42;
+            dateTimePickerDateTo.CalendarFont = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerDateTo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerDateTo.Format = DateTimePickerFormat.Short;
+            dateTimePickerDateTo.Location = new Point(144, 124);
+            dateTimePickerDateTo.Name = "dateTimePickerDateTo";
+            dateTimePickerDateTo.Size = new Size(130, 29);
+            dateTimePickerDateTo.TabIndex = 42;
             // 
             // label1
             // 
@@ -177,33 +177,33 @@
             label1.TabIndex = 41;
             label1.Text = "Date From:";
             // 
-            // dateTimePicker1
+            // dateTimePickerDateFrom
             // 
-            dateTimePicker1.CalendarFont = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePicker1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePicker1.Format = DateTimePickerFormat.Short;
-            dateTimePicker1.Location = new Point(8, 124);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(130, 29);
-            dateTimePicker1.TabIndex = 40;
+            dateTimePickerDateFrom.CalendarFont = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerDateFrom.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerDateFrom.Format = DateTimePickerFormat.Short;
+            dateTimePickerDateFrom.Location = new Point(8, 124);
+            dateTimePickerDateFrom.Name = "dateTimePickerDateFrom";
+            dateTimePickerDateFrom.Size = new Size(130, 29);
+            dateTimePickerDateFrom.TabIndex = 40;
             // 
-            // comboBox2
+            // cbActivityLogsAction
             // 
-            comboBox2.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(698, 64);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(144, 29);
-            comboBox2.TabIndex = 39;
+            cbActivityLogsAction.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbActivityLogsAction.FormattingEnabled = true;
+            cbActivityLogsAction.Location = new Point(698, 64);
+            cbActivityLogsAction.Name = "cbActivityLogsAction";
+            cbActivityLogsAction.Size = new Size(144, 29);
+            cbActivityLogsAction.TabIndex = 39;
             // 
-            // comboBox1
+            // cbActivityLogsModule
             // 
-            comboBox1.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(519, 64);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(173, 29);
-            comboBox1.TabIndex = 38;
+            cbActivityLogsModule.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbActivityLogsModule.FormattingEnabled = true;
+            cbActivityLogsModule.Location = new Point(519, 64);
+            cbActivityLogsModule.Name = "cbActivityLogsModule";
+            cbActivityLogsModule.Size = new Size(173, 29);
+            cbActivityLogsModule.TabIndex = 38;
             // 
             // label29
             // 
@@ -215,14 +215,14 @@
             label29.TabIndex = 34;
             label29.Text = "SEARCH";
             // 
-            // cbPatientSearchby
+            // cbActivityLogsUsername
             // 
-            cbPatientSearchby.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cbPatientSearchby.FormattingEnabled = true;
-            cbPatientSearchby.Location = new Point(340, 64);
-            cbPatientSearchby.Name = "cbPatientSearchby";
-            cbPatientSearchby.Size = new Size(173, 29);
-            cbPatientSearchby.TabIndex = 30;
+            cbActivityLogsUsername.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbActivityLogsUsername.FormattingEnabled = true;
+            cbActivityLogsUsername.Location = new Point(340, 64);
+            cbActivityLogsUsername.Name = "cbActivityLogsUsername";
+            cbActivityLogsUsername.Size = new Size(173, 29);
+            cbActivityLogsUsername.TabIndex = 30;
             // 
             // label27
             // 
@@ -234,13 +234,13 @@
             label27.TabIndex = 33;
             label27.Text = "Search";
             // 
-            // txtPatientSearchKeyword
+            // txtActivityLogsSearch
             // 
-            txtPatientSearchKeyword.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPatientSearchKeyword.Location = new Point(8, 64);
-            txtPatientSearchKeyword.Name = "txtPatientSearchKeyword";
-            txtPatientSearchKeyword.Size = new Size(326, 29);
-            txtPatientSearchKeyword.TabIndex = 32;
+            txtActivityLogsSearch.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtActivityLogsSearch.Location = new Point(8, 64);
+            txtActivityLogsSearch.Name = "txtActivityLogsSearch";
+            txtActivityLogsSearch.Size = new Size(326, 29);
+            txtActivityLogsSearch.TabIndex = 32;
             // 
             // label30
             // 
@@ -264,51 +264,51 @@
             // 
             panel6.BackColor = Color.FromArgb(234, 249, 235);
             panel6.BorderStyle = BorderStyle.FixedSingle;
-            panel6.Controls.Add(dataGridViewDashboardPatientList);
+            panel6.Controls.Add(dataGridViewActivityLogsList);
             panel6.Location = new Point(8, 23);
             panel6.Name = "panel6";
             panel6.Padding = new Padding(5);
             panel6.Size = new Size(835, 437);
             panel6.TabIndex = 39;
             // 
-            // dataGridViewDashboardPatientList
+            // dataGridViewActivityLogsList
             // 
-            dataGridViewDashboardPatientList.BackgroundColor = Color.FromArgb(234, 249, 235);
-            dataGridViewDashboardPatientList.BorderStyle = BorderStyle.None;
-            dataGridViewDashboardPatientList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            dataGridViewDashboardPatientList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
-            dataGridViewDashboardPatientList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewDashboardPatientList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.White;
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
-            dataGridViewDashboardPatientList.DefaultCellStyle = dataGridViewCellStyle5;
-            dataGridViewDashboardPatientList.EnableHeadersVisualStyles = false;
-            dataGridViewDashboardPatientList.GridColor = Color.Gainsboro;
-            dataGridViewDashboardPatientList.Location = new Point(8, 17);
-            dataGridViewDashboardPatientList.Name = "dataGridViewDashboardPatientList";
-            dataGridViewDashboardPatientList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = Color.White;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
-            dataGridViewDashboardPatientList.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
-            dataGridViewDashboardPatientList.Size = new Size(817, 410);
-            dataGridViewDashboardPatientList.TabIndex = 3;
+            dataGridViewActivityLogsList.BackgroundColor = Color.FromArgb(234, 249, 235);
+            dataGridViewActivityLogsList.BorderStyle = BorderStyle.None;
+            dataGridViewActivityLogsList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridViewActivityLogsList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewActivityLogsList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewActivityLogsList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGridViewActivityLogsList.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewActivityLogsList.EnableHeadersVisualStyles = false;
+            dataGridViewActivityLogsList.GridColor = Color.Gainsboro;
+            dataGridViewActivityLogsList.Location = new Point(8, 17);
+            dataGridViewActivityLogsList.Name = "dataGridViewActivityLogsList";
+            dataGridViewActivityLogsList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            dataGridViewActivityLogsList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewActivityLogsList.Size = new Size(817, 410);
+            dataGridViewActivityLogsList.TabIndex = 3;
             // 
             // Username
             // 
@@ -359,7 +359,7 @@
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             panel6.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardPatientList).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewActivityLogsList).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             ResumeLayout(false);
@@ -370,23 +370,23 @@
         private Panel panel3;
         private Label label30;
         private Label label29;
-        private ComboBox cbPatientSearchby;
+        private ComboBox cbActivityLogsUsername;
         private Label label27;
-        private TextBox txtPatientSearchKeyword;
-        private DateTimePicker dateTimePicker1;
-        private ComboBox comboBox2;
-        private ComboBox comboBox1;
+        private TextBox txtActivityLogsSearch;
+        private DateTimePicker dateTimePickerDateFrom;
+        private ComboBox cbActivityLogsAction;
+        private ComboBox cbActivityLogsModule;
         private Label label5;
         private Label label4;
         private Label label3;
         private Label label2;
-        private DateTimePicker dateTimePicker2;
+        private DateTimePicker dateTimePickerDateTo;
         private Label label1;
-        private Button button1;
-        private Button btnMedicalRecordSearch;
+        private Button btnActivityLogsRefresh;
+        private Button btnActivityLogsViewDetails;
         private Label label26;
         private Panel panel6;
-        private DataGridView dataGridViewDashboardPatientList;
+        private DataGridView dataGridViewActivityLogsList;
         private DataGridViewTextBoxColumn Username;
         private DataGridViewTextBoxColumn FullName;
         private DataGridViewTextBoxColumn Role;

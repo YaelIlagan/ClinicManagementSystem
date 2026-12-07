@@ -65,6 +65,8 @@
             txtMedicalRecordDiagnosis = new TextBox();
             dateTimePickerMedicalRecordDateOfBirth = new DateTimePicker();
             label18 = new Label();
+            cbMedicalRecordsAppointment = new ComboBox();
+            label10 = new Label();
             panel3.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPatientList).BeginInit();
@@ -400,6 +402,8 @@
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = Color.FromArgb(234, 249, 235);
             panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(label10);
+            panel1.Controls.Add(cbMedicalRecordsAppointment);
             panel1.Controls.Add(label9);
             panel1.Controls.Add(txtMedicalRecordPrescription);
             panel1.Controls.Add(label8);
@@ -500,6 +504,25 @@
             label18.TabIndex = 34;
             label18.Text = "Date of Birth";
             // 
+            // cbMedicalRecordsAppointment
+            // 
+            cbMedicalRecordsAppointment.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbMedicalRecordsAppointment.FormattingEnabled = true;
+            cbMedicalRecordsAppointment.Location = new Point(574, 121);
+            cbMedicalRecordsAppointment.Name = "cbMedicalRecordsAppointment";
+            cbMedicalRecordsAppointment.Size = new Size(248, 29);
+            cbMedicalRecordsAppointment.TabIndex = 42;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
+            label10.Location = new Point(574, 98);
+            label10.Name = "label10";
+            label10.Size = new Size(103, 20);
+            label10.TabIndex = 43;
+            label10.Text = "Appointment:";
+            // 
             // ucMedicalRecords
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -564,5 +587,7 @@
         private Label label7;
         private TextBox txtMedicalRecordDiagnosis;
         private Button btnDeleteMedicalRecord;
+        private Label label10;
+        private ComboBox cbMedicalRecordsAppointment;
     }
 }
