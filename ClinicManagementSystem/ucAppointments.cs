@@ -34,8 +34,8 @@ namespace ClinicManagementSystem
             cbAppointmentPatientIDNo.MaxLength = 50;
             cbAppointmentDoctorIDNo.MaxLength = 50;
 
-            txtAppointmentTime.MaxLength = 5;
-            txtAppointmentTime.PlaceholderText = "e.g. 9:30";
+            //txtAppointmentTime.MaxLength = 5;
+            //txtAppointmentTime.PlaceholderText = "e.g. 9:30";
 
             foreach (ComboBox cb in new[] { cbAppointmentPatientIDNo, cbAppointmentDoctorIDNo })
             {
@@ -45,7 +45,7 @@ namespace ClinicManagementSystem
                 cb.MaxLength = 50;
             }
 
-            cbTime.DropDownStyle = ComboBoxStyle.DropDownList;
+            //cbTime.DropDownStyle = ComboBoxStyle.DropDownList;
 
             cbAppointmentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbAppointmentStatus.Items.Clear();
@@ -394,8 +394,8 @@ namespace ClinicManagementSystem
             cbAppointmentDoctorIDNo.Text = "";
             txtAppointmentDoctorName.Clear();
             dateTimePickerAppointment.Value = DateTime.Today;
-            txtAppointmentTime.Clear();
-            cbTime.SelectedIndex = 0;
+            //txtAppointmentTime.Clear();
+            //cbTime.SelectedIndex = 0;
             cbAppointmentStatus.SelectedIndex = 0; // Scheduled
             txtAppointmentNotes.Clear();
             txtAppointmentScheduleConflict.Clear();
@@ -422,10 +422,10 @@ namespace ClinicManagementSystem
             if (date < dateTimePickerAppointment.MinDate) date = dateTimePickerAppointment.MinDate;
             dateTimePickerAppointment.Value = date;
 
-            int hour12 = a.AppointmentTime.Hours % 12;
-            if (hour12 == 0) hour12 = 12;
-            txtAppointmentTime.Text = hour12 + ":" + a.AppointmentTime.Minutes.ToString("D2");
-            cbTime.SelectedIndex = a.AppointmentTime.Hours >= 12 ? 1 : 0;
+            //int hour12 = a.AppointmentTime.Hours % 12;
+            //if (hour12 == 0) hour12 = 12;
+            //txtAppointmentTime.Text = hour12 + ":" + a.AppointmentTime.Minutes.ToString("D2");
+            //cbTime.SelectedIndex = a.AppointmentTime.Hours >= 12 ? 1 : 0;
 
             cbAppointmentStatus.SelectedIndex = cbAppointmentStatus.FindStringExact(a.Status);
             txtAppointmentNotes.Text = a.Notes ?? "";
@@ -447,8 +447,8 @@ namespace ClinicManagementSystem
             if (doctorId == null)
                 return Invalid("Please enter a valid Doctor ID No. (e.g. DOC-000001).", cbAppointmentDoctorIDNo);
 
-            if (!TryParseTime(txtAppointmentTime.Text, cbTime.Text, out time))
-                return Invalid("Please enter the time like 9:30 and choose AM or PM.", txtAppointmentTime);
+            //if (!TryParseTime(txtAppointmentTime.Text, cbTime.Text, out time))
+                //return Invalid("Please enter the time like 9:30 and choose AM or PM.", txtAppointmentTime);
 
             return true;
         }
@@ -560,6 +560,5 @@ namespace ClinicManagementSystem
                 ShowError(ex);
             }
         }
-
     }
 }

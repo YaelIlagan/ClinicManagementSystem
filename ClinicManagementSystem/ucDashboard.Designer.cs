@@ -91,7 +91,7 @@
             panel1.TabIndex = 0;
             // 
             // panel9
-            //
+            // 
             panel9.BackColor = Color.FromArgb(27, 122, 68);
             panel9.Controls.Add(label5);
             panel9.Controls.Add(lblTodayAppointments);
@@ -303,6 +303,7 @@
             dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
             dataGridViewDashboardPatientList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewDashboardPatientList.RowHeadersVisible = false;
             dataGridViewDashboardPatientList.Size = new Size(817, 334);
             dataGridViewDashboardPatientList.TabIndex = 3;
             // 

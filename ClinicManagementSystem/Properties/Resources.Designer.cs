@@ -103,6 +103,16 @@ namespace ClinicManagementSystem.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap Frame_39__1_ {
+            get {
+                object obj = ResourceManager.GetObject("Frame 39 (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Frame_42__1_ {
             get {
                 object obj = ResourceManager.GetObject("Frame 42 (1)", resourceCulture);

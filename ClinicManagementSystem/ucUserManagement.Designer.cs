@@ -28,21 +28,21 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             panel3 = new Panel();
-            btnUserManagementDeactivateUser = new Button();
-            btnUserManagementEditUser = new Button();
             label26 = new Label();
+            btnAddUser = new Button();
             panel6 = new Panel();
             dataGridViewUserList = new DataGridView();
             Username = new DataGridViewTextBoxColumn();
             FullName = new DataGridViewTextBoxColumn();
             Role = new DataGridViewTextBoxColumn();
             Status = new DataGridViewTextBoxColumn();
-            btnUserManagementAddUser = new Button();
             txtUserManagementSearch = new TextBox();
+            btnClearAppointment = new Button();
+            btnDeactivateUser = new Button();
             label30 = new Label();
             label27 = new Label();
             panel3.SuspendLayout();
@@ -53,14 +53,14 @@
             // panel3
             // 
             panel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            panel3.BackColor = Color.FromArgb(234, 249, 235);
+            panel3.BackColor = Color.FromArgb(247, 251, 248);
             panel3.BorderStyle = BorderStyle.FixedSingle;
-            panel3.Controls.Add(btnUserManagementDeactivateUser);
-            panel3.Controls.Add(btnUserManagementEditUser);
             panel3.Controls.Add(label26);
+            panel3.Controls.Add(btnAddUser);
             panel3.Controls.Add(panel6);
-            panel3.Controls.Add(btnUserManagementAddUser);
             panel3.Controls.Add(txtUserManagementSearch);
+            panel3.Controls.Add(btnClearAppointment);
+            panel3.Controls.Add(btnDeactivateUser);
             panel3.Controls.Add(label30);
             panel3.Controls.Add(label27);
             panel3.Location = new Point(8, 8);
@@ -68,34 +68,6 @@
             panel3.Padding = new Padding(5);
             panel3.Size = new Size(852, 647);
             panel3.TabIndex = 8;
-            // 
-            // btnUserManagementDeactivateUser
-            // 
-            btnUserManagementDeactivateUser.BackColor = Color.FromArgb(253, 236, 236);
-            btnUserManagementDeactivateUser.FlatAppearance.BorderColor = Color.FromArgb(201, 60, 60);
-            btnUserManagementDeactivateUser.FlatStyle = FlatStyle.Flat;
-            btnUserManagementDeactivateUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUserManagementDeactivateUser.ForeColor = Color.FromArgb(153, 43, 43);
-            btnUserManagementDeactivateUser.Location = new Point(724, 30);
-            btnUserManagementDeactivateUser.Name = "btnUserManagementDeactivateUser";
-            btnUserManagementDeactivateUser.Size = new Size(118, 29);
-            btnUserManagementDeactivateUser.TabIndex = 41;
-            btnUserManagementDeactivateUser.Text = "Deactivate User";
-            btnUserManagementDeactivateUser.UseVisualStyleBackColor = false;
-            // 
-            // btnUserManagementEditUser
-            // 
-            btnUserManagementEditUser.BackColor = Color.White;
-            btnUserManagementEditUser.FlatAppearance.BorderColor = Color.Black;
-            btnUserManagementEditUser.FlatStyle = FlatStyle.Flat;
-            btnUserManagementEditUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUserManagementEditUser.ForeColor = Color.FromArgb(26, 43, 60);
-            btnUserManagementEditUser.Location = new Point(618, 30);
-            btnUserManagementEditUser.Name = "btnUserManagementEditUser";
-            btnUserManagementEditUser.Size = new Size(100, 29);
-            btnUserManagementEditUser.TabIndex = 40;
-            btnUserManagementEditUser.Text = "Edit User";
-            btnUserManagementEditUser.UseVisualStyleBackColor = false;
             // 
             // label26
             // 
@@ -107,9 +79,25 @@
             label26.TabIndex = 38;
             label26.Text = "USER LIST";
             // 
+            // btnAddUser
+            // 
+            btnAddUser.BackColor = Color.FromArgb(37, 99, 200);
+            btnAddUser.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
+            btnAddUser.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 62, 136);
+            btnAddUser.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 80, 168);
+            btnAddUser.FlatStyle = FlatStyle.Flat;
+            btnAddUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnAddUser.ForeColor = Color.White;
+            btnAddUser.Location = new Point(489, 30);
+            btnAddUser.Name = "btnAddUser";
+            btnAddUser.Size = new Size(100, 27);
+            btnAddUser.TabIndex = 64;
+            btnAddUser.Text = "Add User";
+            btnAddUser.UseVisualStyleBackColor = false;
+            // 
             // panel6
             // 
-            panel6.BackColor = Color.FromArgb(234, 249, 235);
+            panel6.BackColor = Color.FromArgb(247, 251, 248);
             panel6.BorderStyle = BorderStyle.FixedSingle;
             panel6.Controls.Add(dataGridViewUserList);
             panel6.Location = new Point(8, 91);
@@ -120,40 +108,41 @@
             // 
             // dataGridViewUserList
             // 
-            dataGridViewUserList.BackgroundColor = Color.FromArgb(234, 249, 235);
+            dataGridViewUserList.BackgroundColor = Color.FromArgb(247, 251, 248);
             dataGridViewUserList.BorderStyle = BorderStyle.None;
             dataGridViewUserList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            dataGridViewUserList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridViewUserList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewUserList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewUserList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.White;
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
-            dataGridViewUserList.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGridViewUserList.DefaultCellStyle = dataGridViewCellStyle2;
             dataGridViewUserList.EnableHeadersVisualStyles = false;
             dataGridViewUserList.GridColor = Color.Gainsboro;
             dataGridViewUserList.Location = new Point(8, 17);
             dataGridViewUserList.Name = "dataGridViewUserList";
             dataGridViewUserList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = Color.White;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
-            dataGridViewUserList.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            dataGridViewUserList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewUserList.RowHeadersVisible = false;
             dataGridViewUserList.Size = new Size(817, 519);
             dataGridViewUserList.TabIndex = 3;
             // 
@@ -181,27 +170,45 @@
             Status.HeaderText = "Status";
             Status.Name = "Status";
             // 
-            // btnUserManagementAddUser
-            // 
-            btnUserManagementAddUser.BackColor = Color.FromArgb(82, 115, 140);
-            btnUserManagementAddUser.FlatAppearance.BorderSize = 0;
-            btnUserManagementAddUser.FlatStyle = FlatStyle.Flat;
-            btnUserManagementAddUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUserManagementAddUser.ForeColor = Color.White;
-            btnUserManagementAddUser.Location = new Point(512, 30);
-            btnUserManagementAddUser.Name = "btnUserManagementAddUser";
-            btnUserManagementAddUser.Size = new Size(100, 29);
-            btnUserManagementAddUser.TabIndex = 35;
-            btnUserManagementAddUser.Text = "Add User";
-            btnUserManagementAddUser.UseVisualStyleBackColor = false;
-            // 
             // txtUserManagementSearch
             // 
-            txtUserManagementSearch.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtUserManagementSearch.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtUserManagementSearch.Location = new Point(8, 30);
             txtUserManagementSearch.Name = "txtUserManagementSearch";
-            txtUserManagementSearch.Size = new Size(399, 29);
+            txtUserManagementSearch.Size = new Size(399, 27);
             txtUserManagementSearch.TabIndex = 32;
+            // 
+            // btnClearAppointment
+            // 
+            btnClearAppointment.BackColor = Color.WhiteSmoke;
+            btnClearAppointment.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
+            btnClearAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(214, 236, 220);
+            btnClearAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 247, 239);
+            btnClearAppointment.FlatStyle = FlatStyle.Flat;
+            btnClearAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClearAppointment.ForeColor = Color.Black;
+            btnClearAppointment.Location = new Point(595, 30);
+            btnClearAppointment.Name = "btnClearAppointment";
+            btnClearAppointment.Size = new Size(100, 27);
+            btnClearAppointment.TabIndex = 63;
+            btnClearAppointment.Text = "btnEditUser";
+            btnClearAppointment.UseVisualStyleBackColor = false;
+            // 
+            // btnDeactivateUser
+            // 
+            btnDeactivateUser.BackColor = Color.FromArgb(201, 60, 60);
+            btnDeactivateUser.FlatAppearance.BorderColor = Color.FromArgb(176, 40, 40);
+            btnDeactivateUser.FlatAppearance.MouseDownBackColor = Color.FromArgb(145, 30, 30);
+            btnDeactivateUser.FlatAppearance.MouseOverBackColor = Color.FromArgb(176, 40, 40);
+            btnDeactivateUser.FlatStyle = FlatStyle.Flat;
+            btnDeactivateUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDeactivateUser.ForeColor = Color.White;
+            btnDeactivateUser.Location = new Point(701, 30);
+            btnDeactivateUser.Name = "btnDeactivateUser";
+            btnDeactivateUser.Size = new Size(141, 27);
+            btnDeactivateUser.TabIndex = 41;
+            btnDeactivateUser.Text = "Deactivate User";
+            btnDeactivateUser.UseVisualStyleBackColor = false;
             // 
             // label30
             // 
@@ -214,10 +221,10 @@
             // label27
             // 
             label27.AutoSize = true;
-            label27.Font = new Font("Segoe UI", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label27.Location = new Point(8, 7);
+            label27.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label27.Location = new Point(8, 10);
             label27.Name = "label27";
-            label27.Size = new Size(59, 20);
+            label27.Size = new Size(52, 17);
             label27.TabIndex = 33;
             label27.Text = "Search:";
             // 
@@ -225,6 +232,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.FromArgb(247, 251, 248);
             Controls.Add(panel3);
             Name = "ucUserManagement";
             Padding = new Padding(5);
@@ -252,5 +260,8 @@
         private DataGridViewTextBoxColumn FullName;
         private DataGridViewTextBoxColumn Role;
         private DataGridViewTextBoxColumn Status;
+        private Button btnDeactivateUser;
+        private Button btnClearAppointment;
+        private Button btnAddUser;
     }
 }

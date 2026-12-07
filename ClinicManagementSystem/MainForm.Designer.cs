@@ -39,12 +39,12 @@
             rbtnDashboard = new RadioButton();
             label2 = new Label();
             pnlSidebar = new Panel();
+            rbtnAppointments = new RadioButton();
             panel1 = new Panel();
-            label14 = new Label();
+            lastLine = new Label();
             label12 = new Label();
             label10 = new Label();
             rbtnDoctors = new RadioButton();
-            rbtnAppointments = new RadioButton();
             label4 = new Label();
             label3 = new Label();
             panel7 = new Panel();
@@ -75,7 +75,6 @@
             // pnlMain
             // 
             pnlMain.BackColor = Color.WhiteSmoke;
-            pnlMain.BorderStyle = BorderStyle.FixedSingle;
             pnlMain.Location = new Point(261, 61);
             pnlMain.Name = "pnlMain";
             pnlMain.Size = new Size(868, 663);
@@ -91,7 +90,7 @@
             rbtnReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
             rbtnReports.FlatStyle = FlatStyle.Flat;
             rbtnReports.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            rbtnReports.Location = new Point(10, 530);
+            rbtnReports.Location = new Point(10, 461);
             rbtnReports.Name = "rbtnReports";
             rbtnReports.Size = new Size(228, 30);
             rbtnReports.TabIndex = 25;
@@ -110,7 +109,7 @@
             rbtnActivityLogs.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
             rbtnActivityLogs.FlatStyle = FlatStyle.Flat;
             rbtnActivityLogs.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            rbtnActivityLogs.Location = new Point(10, 494);
+            rbtnActivityLogs.Location = new Point(10, 533);
             rbtnActivityLogs.Name = "rbtnActivityLogs";
             rbtnActivityLogs.Size = new Size(228, 30);
             rbtnActivityLogs.TabIndex = 24;
@@ -129,7 +128,7 @@
             rbtnUserManagement.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
             rbtnUserManagement.FlatStyle = FlatStyle.Flat;
             rbtnUserManagement.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            rbtnUserManagement.Location = new Point(10, 458);
+            rbtnUserManagement.Location = new Point(10, 497);
             rbtnUserManagement.Name = "rbtnUserManagement";
             rbtnUserManagement.Size = new Size(228, 30);
             rbtnUserManagement.TabIndex = 23;
@@ -148,7 +147,7 @@
             rbtnMedicalRecords.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
             rbtnMedicalRecords.FlatStyle = FlatStyle.Flat;
             rbtnMedicalRecords.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            rbtnMedicalRecords.Location = new Point(10, 386);
+            rbtnMedicalRecords.Location = new Point(10, 389);
             rbtnMedicalRecords.Name = "rbtnMedicalRecords";
             rbtnMedicalRecords.Size = new Size(228, 30);
             rbtnMedicalRecords.TabIndex = 22;
@@ -167,7 +166,7 @@
             rbtnPatients.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
             rbtnPatients.FlatStyle = FlatStyle.Flat;
             rbtnPatients.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            rbtnPatients.Location = new Point(10, 350);
+            rbtnPatients.Location = new Point(10, 245);
             rbtnPatients.Name = "rbtnPatients";
             rbtnPatients.Size = new Size(228, 30);
             rbtnPatients.TabIndex = 21;
@@ -187,7 +186,7 @@
             rbtnDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
             rbtnDashboard.FlatStyle = FlatStyle.Flat;
             rbtnDashboard.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            rbtnDashboard.Location = new Point(10, 172);
+            rbtnDashboard.Location = new Point(10, 175);
             rbtnDashboard.Name = "rbtnDashboard";
             rbtnDashboard.Size = new Size(228, 30);
             rbtnDashboard.TabIndex = 0;
@@ -202,7 +201,7 @@
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label2.ForeColor = Color.Black;
-            label2.Location = new Point(4, 147);
+            label2.Location = new Point(4, 150);
             label2.Name = "label2";
             label2.Size = new Size(79, 21);
             label2.TabIndex = 1;
@@ -212,15 +211,15 @@
             // 
             pnlSidebar.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left;
             pnlSidebar.BackColor = Color.FromArgb(234, 249, 235);
+            pnlSidebar.Controls.Add(rbtnAppointments);
             pnlSidebar.Controls.Add(panel1);
-            pnlSidebar.Controls.Add(label14);
+            pnlSidebar.Controls.Add(lastLine);
             pnlSidebar.Controls.Add(rbtnReports);
             pnlSidebar.Controls.Add(rbtnActivityLogs);
             pnlSidebar.Controls.Add(label12);
             pnlSidebar.Controls.Add(rbtnUserManagement);
             pnlSidebar.Controls.Add(label10);
             pnlSidebar.Controls.Add(rbtnDoctors);
-            pnlSidebar.Controls.Add(rbtnAppointments);
             pnlSidebar.Controls.Add(rbtnMedicalRecords);
             pnlSidebar.Controls.Add(rbtnDashboard);
             pnlSidebar.Controls.Add(rbtnPatients);
@@ -241,26 +240,45 @@
             pnlSidebar.Size = new Size(250, 719);
             pnlSidebar.TabIndex = 1;
             // 
+            // rbtnAppointments
+            // 
+            rbtnAppointments.Appearance = Appearance.Button;
+            rbtnAppointments.BackColor = Color.FromArgb(234, 249, 235);
+            rbtnAppointments.FlatAppearance.BorderColor = Color.FromArgb(170, 244, 197);
+            rbtnAppointments.FlatAppearance.CheckedBackColor = Color.FromArgb(192, 255, 192);
+            rbtnAppointments.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
+            rbtnAppointments.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
+            rbtnAppointments.FlatStyle = FlatStyle.Flat;
+            rbtnAppointments.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            rbtnAppointments.Location = new Point(10, 353);
+            rbtnAppointments.Name = "rbtnAppointments";
+            rbtnAppointments.Size = new Size(228, 30);
+            rbtnAppointments.TabIndex = 19;
+            rbtnAppointments.Text = "Appointments";
+            rbtnAppointments.TextAlign = ContentAlignment.MiddleCenter;
+            rbtnAppointments.UseVisualStyleBackColor = false;
+            rbtnAppointments.CheckedChanged += rbtnAppointments_CheckedChanged;
+            // 
             // panel1
             // 
             panel1.BackgroundImage = Properties.Resources.Frame_361;
-            panel1.Location = new Point(5, 6);
+            panel1.Location = new Point(5, 7);
             panel1.Name = "panel1";
             panel1.Size = new Size(240, 138);
             panel1.TabIndex = 0;
             // 
-            // label14
+            // lastLine
             // 
-            label14.BackColor = Color.DarkGray;
-            label14.Location = new Point(15, 567);
-            label14.Name = "label14";
-            label14.Size = new Size(220, 1);
-            label14.TabIndex = 33;
+            lastLine.BackColor = Color.DarkGray;
+            lastLine.Location = new Point(15, 570);
+            lastLine.Name = "lastLine";
+            lastLine.Size = new Size(220, 1);
+            lastLine.TabIndex = 33;
             // 
             // label12
             // 
             label12.BackColor = Color.DarkGray;
-            label12.Location = new Point(15, 424);
+            label12.Location = new Point(15, 427);
             label12.Name = "label12";
             label12.Size = new Size(220, 1);
             label12.TabIndex = 31;
@@ -268,7 +286,7 @@
             // label10
             // 
             label10.BackColor = Color.DarkGray;
-            label10.Location = new Point(15, 316);
+            label10.Location = new Point(15, 319);
             label10.Name = "label10";
             label10.Size = new Size(220, 1);
             label10.TabIndex = 29;
@@ -283,7 +301,7 @@
             rbtnDoctors.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
             rbtnDoctors.FlatStyle = FlatStyle.Flat;
             rbtnDoctors.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            rbtnDoctors.Location = new Point(10, 278);
+            rbtnDoctors.Location = new Point(10, 281);
             rbtnDoctors.Name = "rbtnDoctors";
             rbtnDoctors.Size = new Size(228, 30);
             rbtnDoctors.TabIndex = 20;
@@ -292,29 +310,10 @@
             rbtnDoctors.UseVisualStyleBackColor = false;
             rbtnDoctors.CheckedChanged += rbtnDoctors_CheckedChanged;
             // 
-            // rbtnAppointments
-            // 
-            rbtnAppointments.Appearance = Appearance.Button;
-            rbtnAppointments.BackColor = Color.FromArgb(234, 249, 235);
-            rbtnAppointments.FlatAppearance.BorderColor = Color.FromArgb(170, 244, 197);
-            rbtnAppointments.FlatAppearance.CheckedBackColor = Color.FromArgb(192, 255, 192);
-            rbtnAppointments.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 163, 74);
-            rbtnAppointments.FlatAppearance.MouseOverBackColor = Color.FromArgb(192, 255, 192);
-            rbtnAppointments.FlatStyle = FlatStyle.Flat;
-            rbtnAppointments.Font = new Font("Segoe UI Black", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            rbtnAppointments.Location = new Point(10, 242);
-            rbtnAppointments.Name = "rbtnAppointments";
-            rbtnAppointments.Size = new Size(228, 30);
-            rbtnAppointments.TabIndex = 19;
-            rbtnAppointments.Text = "Appointments";
-            rbtnAppointments.TextAlign = ContentAlignment.MiddleCenter;
-            rbtnAppointments.UseVisualStyleBackColor = false;
-            rbtnAppointments.CheckedChanged += rbtnAppointments_CheckedChanged;
-            // 
             // label4
             // 
             label4.BackColor = Color.DarkGray;
-            label4.Location = new Point(14, 209);
+            label4.Location = new Point(14, 212);
             label4.Name = "label4";
             label4.Size = new Size(220, 1);
             label4.TabIndex = 27;
@@ -322,7 +321,7 @@
             // label3
             // 
             label3.BackColor = Color.Black;
-            label3.Location = new Point(5, 160);
+            label3.Location = new Point(5, 163);
             label3.Name = "label3";
             label3.Size = new Size(235, 1);
             label3.TabIndex = 26;
@@ -399,38 +398,38 @@
             label6.AutoSize = true;
             label6.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label6.ForeColor = Color.Black;
-            label6.Location = new Point(4, 433);
+            label6.Location = new Point(4, 436);
             label6.Name = "label6";
-            label6.Size = new Size(118, 21);
+            label6.Size = new Size(107, 21);
             label6.TabIndex = 23;
-            label6.Text = "Administration";
+            label6.Text = "Management";
             // 
             // label5
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label5.ForeColor = Color.Black;
-            label5.Location = new Point(4, 325);
+            label5.Location = new Point(4, 328);
             label5.Name = "label5";
-            label5.Size = new Size(98, 21);
+            label5.Size = new Size(134, 21);
             label5.TabIndex = 21;
-            label5.Text = "Patient Care";
+            label5.Text = "Clinic Operations";
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI Semibold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             label1.ForeColor = Color.Black;
-            label1.Location = new Point(4, 217);
+            label1.Location = new Point(4, 220);
             label1.Name = "label1";
-            label1.Size = new Size(134, 21);
+            label1.Size = new Size(158, 21);
             label1.TabIndex = 19;
-            label1.Text = "Clinic Operations";
+            label1.Text = "Records And People";
             // 
             // label9
             // 
             label9.BackColor = Color.Black;
-            label9.Location = new Point(5, 230);
+            label9.Location = new Point(5, 233);
             label9.Name = "label9";
             label9.Size = new Size(235, 1);
             label9.TabIndex = 28;
@@ -438,7 +437,7 @@
             // label11
             // 
             label11.BackColor = Color.Black;
-            label11.Location = new Point(8, 338);
+            label11.Location = new Point(8, 341);
             label11.Name = "label11";
             label11.Size = new Size(235, 1);
             label11.TabIndex = 30;
@@ -446,7 +445,7 @@
             // label13
             // 
             label13.BackColor = Color.Black;
-            label13.Location = new Point(8, 445);
+            label13.Location = new Point(8, 448);
             label13.Name = "label13";
             label13.Size = new Size(235, 1);
             label13.TabIndex = 32;
@@ -455,7 +454,7 @@
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            BackColor = Color.FromArgb(15, 59, 39);
+            BackColor = Color.FromArgb(38, 154, 36);
             ClientSize = new Size(1134, 729);
             Controls.Add(pnlMain);
             Controls.Add(pnlTopbar);
@@ -486,7 +485,7 @@
         private PictureBox pictureBox1;
         private Label label8;
         private Label label7;
-        private RadioButton radioButton5;
+        
         private RadioButton rbtnActivityLogs;
         private RadioButton rbtnUserManagement;
         private RadioButton rbtnMedicalRecords;
@@ -497,7 +496,7 @@
         private Label label3;
         private Label label10;
         private Label label9;
-        private Label label14;
+        private Label lastLine;
         private Label label12;
         private Label label4;
         private Label label11;

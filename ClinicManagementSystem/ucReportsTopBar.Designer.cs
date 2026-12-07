@@ -28,24 +28,40 @@
         /// </summary>
         private void InitializeComponent()
         {
+            label2 = new Label();
             label1 = new Label();
             SuspendLayout();
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.BackColor = Color.Transparent;
+            label2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label2.ForeColor = Color.Green;
+            label2.Location = new Point(8, 28);
+            label2.Name = "label2";
+            label2.Size = new Size(192, 17);
+            label2.TabIndex = 5;
+            label2.Text = "Clinic Reports and Summaries";
             // 
             // label1
             // 
             label1.AutoSize = true;
             label1.BackColor = Color.Transparent;
-            label1.Font = new Font("Segoe UI Black", 27.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(0, 0);
+            label1.Font = new Font("Segoe UI Black", 20.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.ForeColor = Color.Black;
+            label1.Location = new Point(3, -3);
             label1.Name = "label1";
-            label1.Size = new Size(164, 50);
-            label1.TabIndex = 3;
-            label1.Text = "Reports";
+            label1.Size = new Size(139, 37);
+            label1.TabIndex = 4;
+            label1.Text = "REPORTS";
             // 
             // ucReportsTopBar
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackgroundImage = Properties.Resources.Frame_39__1_;
+            Controls.Add(label2);
             Controls.Add(label1);
             Name = "ucReportsTopBar";
             Size = new Size(868, 50);
@@ -55,6 +71,7 @@
 
         #endregion
 
+        private Label label2;
         private Label label1;
     }
 }

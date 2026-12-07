@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
-            panel3 = new Panel();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            pnlSearch = new Panel();
             btnActivityLogsRefresh = new Button();
             btnActivityLogsViewDetails = new Button();
             label5 = new Label();
@@ -43,60 +43,55 @@
             dateTimePickerDateFrom = new DateTimePicker();
             cbActivityLogsAction = new ComboBox();
             cbActivityLogsModule = new ComboBox();
-            label29 = new Label();
             cbActivityLogsUsername = new ComboBox();
             label27 = new Label();
             txtActivityLogsSearch = new TextBox();
-            label30 = new Label();
+            label29 = new Label();
             label26 = new Label();
-            panel6 = new Panel();
             dataGridViewActivityLogsList = new DataGridView();
             Username = new DataGridViewTextBoxColumn();
             FullName = new DataGridViewTextBoxColumn();
             Role = new DataGridViewTextBoxColumn();
             Status = new DataGridViewTextBoxColumn();
-            panel1 = new Panel();
-            panel3.SuspendLayout();
-            panel6.SuspendLayout();
+            pnlLogs = new Panel();
+            pnlSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewActivityLogsList).BeginInit();
-            panel1.SuspendLayout();
+            pnlLogs.SuspendLayout();
             SuspendLayout();
             // 
-            // panel3
+            // pnlSearch
             // 
-            panel3.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            panel3.BackColor = Color.FromArgb(248, 245, 239);
-            panel3.BorderStyle = BorderStyle.FixedSingle;
-            panel3.Controls.Add(btnActivityLogsRefresh);
-            panel3.Controls.Add(btnActivityLogsViewDetails);
-            panel3.Controls.Add(label5);
-            panel3.Controls.Add(label4);
-            panel3.Controls.Add(label3);
-            panel3.Controls.Add(label2);
-            panel3.Controls.Add(dateTimePickerDateTo);
-            panel3.Controls.Add(label1);
-            panel3.Controls.Add(dateTimePickerDateFrom);
-            panel3.Controls.Add(cbActivityLogsAction);
-            panel3.Controls.Add(cbActivityLogsModule);
-            panel3.Controls.Add(label29);
-            panel3.Controls.Add(cbActivityLogsUsername);
-            panel3.Controls.Add(label27);
-            panel3.Controls.Add(txtActivityLogsSearch);
-            panel3.Controls.Add(label30);
-            panel3.Location = new Point(8, 8);
-            panel3.Name = "panel3";
-            panel3.Padding = new Padding(5);
-            panel3.Size = new Size(852, 171);
-            panel3.TabIndex = 4;
+            pnlSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlSearch.BackColor = Color.FromArgb(247, 251, 248);
+            pnlSearch.BorderStyle = BorderStyle.FixedSingle;
+            pnlSearch.Controls.Add(btnActivityLogsRefresh);
+            pnlSearch.Controls.Add(btnActivityLogsViewDetails);
+            pnlSearch.Controls.Add(label5);
+            pnlSearch.Controls.Add(label4);
+            pnlSearch.Controls.Add(label3);
+            pnlSearch.Controls.Add(label2);
+            pnlSearch.Controls.Add(dateTimePickerDateTo);
+            pnlSearch.Controls.Add(label1);
+            pnlSearch.Controls.Add(dateTimePickerDateFrom);
+            pnlSearch.Controls.Add(cbActivityLogsAction);
+            pnlSearch.Controls.Add(cbActivityLogsModule);
+            pnlSearch.Controls.Add(cbActivityLogsUsername);
+            pnlSearch.Controls.Add(label27);
+            pnlSearch.Controls.Add(txtActivityLogsSearch);
+            pnlSearch.Location = new Point(8, 30);
+            pnlSearch.Name = "pnlSearch";
+            pnlSearch.Padding = new Padding(5);
+            pnlSearch.Size = new Size(852, 130);
+            pnlSearch.TabIndex = 4;
             // 
             // btnActivityLogsRefresh
             // 
             btnActivityLogsRefresh.BackColor = Color.White;
-            btnActivityLogsRefresh.FlatAppearance.BorderColor = Color.Black;
+            btnActivityLogsRefresh.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
             btnActivityLogsRefresh.FlatStyle = FlatStyle.Flat;
             btnActivityLogsRefresh.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnActivityLogsRefresh.ForeColor = Color.FromArgb(26, 43, 60);
-            btnActivityLogsRefresh.Location = new Point(627, 124);
+            btnActivityLogsRefresh.ForeColor = Color.Black;
+            btnActivityLogsRefresh.Location = new Point(628, 89);
             btnActivityLogsRefresh.Name = "btnActivityLogsRefresh";
             btnActivityLogsRefresh.Size = new Size(92, 29);
             btnActivityLogsRefresh.TabIndex = 48;
@@ -105,12 +100,12 @@
             // 
             // btnActivityLogsViewDetails
             // 
-            btnActivityLogsViewDetails.BackColor = Color.FromArgb(82, 115, 140);
-            btnActivityLogsViewDetails.FlatAppearance.BorderSize = 0;
+            btnActivityLogsViewDetails.BackColor = Color.FromArgb(37, 99, 200);
+            btnActivityLogsViewDetails.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
             btnActivityLogsViewDetails.FlatStyle = FlatStyle.Flat;
             btnActivityLogsViewDetails.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnActivityLogsViewDetails.ForeColor = Color.White;
-            btnActivityLogsViewDetails.Location = new Point(725, 124);
+            btnActivityLogsViewDetails.Location = new Point(726, 89);
             btnActivityLogsViewDetails.Name = "btnActivityLogsViewDetails";
             btnActivityLogsViewDetails.Size = new Size(117, 29);
             btnActivityLogsViewDetails.TabIndex = 47;
@@ -120,194 +115,175 @@
             // label5
             // 
             label5.AutoSize = true;
-            label5.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
-            label5.Location = new Point(698, 41);
+            label5.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label5.Location = new Point(699, 16);
             label5.Name = "label5";
-            label5.Size = new Size(53, 20);
+            label5.Size = new Size(48, 17);
             label5.TabIndex = 46;
             label5.Text = "Action";
             // 
             // label4
             // 
             label4.AutoSize = true;
-            label4.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
-            label4.Location = new Point(519, 41);
+            label4.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label4.Location = new Point(520, 16);
             label4.Name = "label4";
-            label4.Size = new Size(62, 20);
+            label4.Size = new Size(55, 17);
             label4.TabIndex = 45;
             label4.Text = "Module";
             // 
             // label3
             // 
             label3.AutoSize = true;
-            label3.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
-            label3.Location = new Point(340, 41);
+            label3.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label3.Location = new Point(341, 16);
             label3.Name = "label3";
-            label3.Size = new Size(78, 20);
+            label3.Size = new Size(69, 17);
             label3.TabIndex = 44;
             label3.Text = "Username";
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
-            label2.Location = new Point(144, 101);
+            label2.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label2.Location = new Point(145, 71);
             label2.Name = "label2";
-            label2.Size = new Size(65, 20);
+            label2.Size = new Size(60, 17);
             label2.TabIndex = 43;
             label2.Text = "Date To:";
             // 
             // dateTimePickerDateTo
             // 
             dateTimePickerDateTo.CalendarFont = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePickerDateTo.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerDateTo.Font = new Font("Segoe UI", 11.25F);
             dateTimePickerDateTo.Format = DateTimePickerFormat.Short;
-            dateTimePickerDateTo.Location = new Point(144, 124);
+            dateTimePickerDateTo.Location = new Point(145, 91);
             dateTimePickerDateTo.Name = "dateTimePickerDateTo";
-            dateTimePickerDateTo.Size = new Size(130, 29);
+            dateTimePickerDateTo.Size = new Size(130, 27);
             dateTimePickerDateTo.TabIndex = 42;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
-            label1.Location = new Point(8, 101);
+            label1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label1.Location = new Point(8, 71);
             label1.Name = "label1";
-            label1.Size = new Size(85, 20);
+            label1.Size = new Size(77, 17);
             label1.TabIndex = 41;
             label1.Text = "Date From:";
             // 
             // dateTimePickerDateFrom
             // 
             dateTimePickerDateFrom.CalendarFont = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePickerDateFrom.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerDateFrom.Font = new Font("Segoe UI", 11.25F);
             dateTimePickerDateFrom.Format = DateTimePickerFormat.Short;
-            dateTimePickerDateFrom.Location = new Point(8, 124);
+            dateTimePickerDateFrom.Location = new Point(9, 91);
             dateTimePickerDateFrom.Name = "dateTimePickerDateFrom";
-            dateTimePickerDateFrom.Size = new Size(130, 29);
+            dateTimePickerDateFrom.Size = new Size(130, 27);
             dateTimePickerDateFrom.TabIndex = 40;
             // 
             // cbActivityLogsAction
             // 
-            cbActivityLogsAction.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbActivityLogsAction.Font = new Font("Segoe UI", 11.25F);
             cbActivityLogsAction.FormattingEnabled = true;
-            cbActivityLogsAction.Location = new Point(698, 64);
+            cbActivityLogsAction.Location = new Point(699, 36);
             cbActivityLogsAction.Name = "cbActivityLogsAction";
-            cbActivityLogsAction.Size = new Size(144, 29);
+            cbActivityLogsAction.Size = new Size(144, 28);
             cbActivityLogsAction.TabIndex = 39;
             // 
             // cbActivityLogsModule
             // 
-            cbActivityLogsModule.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbActivityLogsModule.Font = new Font("Segoe UI", 11.25F);
             cbActivityLogsModule.FormattingEnabled = true;
-            cbActivityLogsModule.Location = new Point(519, 64);
+            cbActivityLogsModule.Location = new Point(520, 36);
             cbActivityLogsModule.Name = "cbActivityLogsModule";
-            cbActivityLogsModule.Size = new Size(173, 29);
+            cbActivityLogsModule.Size = new Size(173, 28);
             cbActivityLogsModule.TabIndex = 38;
-            // 
-            // label29
-            // 
-            label29.AutoSize = true;
-            label29.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label29.Location = new Point(7, 5);
-            label29.Name = "label29";
-            label29.Size = new Size(94, 30);
-            label29.TabIndex = 34;
-            label29.Text = "SEARCH";
             // 
             // cbActivityLogsUsername
             // 
-            cbActivityLogsUsername.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbActivityLogsUsername.Font = new Font("Segoe UI", 11.25F);
             cbActivityLogsUsername.FormattingEnabled = true;
-            cbActivityLogsUsername.Location = new Point(340, 64);
+            cbActivityLogsUsername.Location = new Point(341, 36);
             cbActivityLogsUsername.Name = "cbActivityLogsUsername";
-            cbActivityLogsUsername.Size = new Size(173, 29);
+            cbActivityLogsUsername.Size = new Size(173, 28);
             cbActivityLogsUsername.TabIndex = 30;
             // 
             // label27
             // 
             label27.AutoSize = true;
-            label27.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold);
-            label27.Location = new Point(8, 41);
+            label27.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label27.Location = new Point(9, 16);
             label27.Name = "label27";
-            label27.Size = new Size(55, 20);
+            label27.Size = new Size(48, 17);
             label27.TabIndex = 33;
             label27.Text = "Search";
             // 
             // txtActivityLogsSearch
             // 
-            txtActivityLogsSearch.Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtActivityLogsSearch.Location = new Point(8, 64);
+            txtActivityLogsSearch.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            txtActivityLogsSearch.Location = new Point(9, 36);
             txtActivityLogsSearch.Name = "txtActivityLogsSearch";
-            txtActivityLogsSearch.Size = new Size(326, 29);
+            txtActivityLogsSearch.Size = new Size(326, 27);
             txtActivityLogsSearch.TabIndex = 32;
             // 
-            // label30
+            // label29
             // 
-            label30.BackColor = Color.Black;
-            label30.Location = new Point(8, 22);
-            label30.Name = "label30";
-            label30.Size = new Size(834, 1);
-            label30.TabIndex = 37;
+            label29.AutoSize = true;
+            label29.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label29.Location = new Point(20, 14);
+            label29.Name = "label29";
+            label29.Size = new Size(94, 30);
+            label29.TabIndex = 34;
+            label29.Text = "SEARCH";
             // 
             // label26
             // 
             label26.AutoSize = true;
             label26.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label26.Location = new Point(17, 6);
+            label26.Location = new Point(18, 168);
             label26.Name = "label26";
             label26.Size = new Size(66, 30);
             label26.TabIndex = 38;
             label26.Text = "LOGS";
             // 
-            // panel6
-            // 
-            panel6.BackColor = Color.FromArgb(234, 249, 235);
-            panel6.BorderStyle = BorderStyle.FixedSingle;
-            panel6.Controls.Add(dataGridViewActivityLogsList);
-            panel6.Location = new Point(8, 23);
-            panel6.Name = "panel6";
-            panel6.Padding = new Padding(5);
-            panel6.Size = new Size(835, 437);
-            panel6.TabIndex = 39;
-            // 
             // dataGridViewActivityLogsList
             // 
-            dataGridViewActivityLogsList.BackgroundColor = Color.FromArgb(234, 249, 235);
+            dataGridViewActivityLogsList.BackgroundColor = Color.FromArgb(247, 251, 248);
             dataGridViewActivityLogsList.BorderStyle = BorderStyle.None;
             dataGridViewActivityLogsList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridViewActivityLogsList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
+            dataGridViewActivityLogsList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dataGridViewActivityLogsList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewActivityLogsList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridViewActivityLogsList.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.White;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
+            dataGridViewActivityLogsList.DefaultCellStyle = dataGridViewCellStyle5;
             dataGridViewActivityLogsList.EnableHeadersVisualStyles = false;
-            dataGridViewActivityLogsList.GridColor = Color.Gainsboro;
+            dataGridViewActivityLogsList.GridColor = Color.Silver;
             dataGridViewActivityLogsList.Location = new Point(8, 17);
             dataGridViewActivityLogsList.Name = "dataGridViewActivityLogsList";
             dataGridViewActivityLogsList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dataGridViewActivityLogsList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            dataGridViewActivityLogsList.Size = new Size(817, 410);
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.BackColor = Color.White;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewActivityLogsList.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewActivityLogsList.RowHeadersVisible = false;
+            dataGridViewActivityLogsList.Size = new Size(834, 444);
             dataGridViewActivityLogsList.TabIndex = 3;
             // 
             // Username
@@ -334,41 +310,41 @@
             Status.HeaderText = "Status";
             Status.Name = "Status";
             // 
-            // panel1
+            // pnlLogs
             // 
-            panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            panel1.BackColor = Color.FromArgb(234, 249, 235);
-            panel1.BorderStyle = BorderStyle.FixedSingle;
-            panel1.Controls.Add(label26);
-            panel1.Controls.Add(panel6);
-            panel1.Location = new Point(8, 185);
-            panel1.Name = "panel1";
-            panel1.Padding = new Padding(5);
-            panel1.Size = new Size(852, 470);
-            panel1.TabIndex = 9;
+            pnlLogs.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlLogs.BackColor = Color.FromArgb(247, 251, 248);
+            pnlLogs.BorderStyle = BorderStyle.FixedSingle;
+            pnlLogs.Controls.Add(dataGridViewActivityLogsList);
+            pnlLogs.Location = new Point(8, 184);
+            pnlLogs.Name = "pnlLogs";
+            pnlLogs.Padding = new Padding(5);
+            pnlLogs.Size = new Size(852, 471);
+            pnlLogs.TabIndex = 9;
             // 
             // ucActivityLogs
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            Controls.Add(panel1);
-            Controls.Add(panel3);
+            BackColor = Color.FromArgb(247, 251, 248);
+            Controls.Add(label29);
+            Controls.Add(label26);
+            Controls.Add(pnlLogs);
+            Controls.Add(pnlSearch);
             Name = "ucActivityLogs";
             Padding = new Padding(5);
             Size = new Size(868, 663);
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
-            panel6.ResumeLayout(false);
+            pnlSearch.ResumeLayout(false);
+            pnlSearch.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewActivityLogsList).EndInit();
-            panel1.ResumeLayout(false);
-            panel1.PerformLayout();
+            pnlLogs.ResumeLayout(false);
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
 
-        private Panel panel3;
-        private Label label30;
+        private Panel pnlSearch;
         private Label label29;
         private ComboBox cbActivityLogsUsername;
         private Label label27;
@@ -385,12 +361,11 @@
         private Button btnActivityLogsRefresh;
         private Button btnActivityLogsViewDetails;
         private Label label26;
-        private Panel panel6;
         private DataGridView dataGridViewActivityLogsList;
         private DataGridViewTextBoxColumn Username;
         private DataGridViewTextBoxColumn FullName;
         private DataGridViewTextBoxColumn Role;
         private DataGridViewTextBoxColumn Status;
-        private Panel panel1;
+        private Panel pnlLogs;
     }
 }
