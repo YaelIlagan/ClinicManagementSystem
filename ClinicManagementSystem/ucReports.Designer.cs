@@ -28,15 +28,11 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
             panel1 = new Panel();
             dataGridViewReportList = new DataGridView();
-            Username = new DataGridViewTextBoxColumn();
-            FullName = new DataGridViewTextBoxColumn();
-            Role = new DataGridViewTextBoxColumn();
-            Status = new DataGridViewTextBoxColumn();
             label26 = new Label();
             panel2 = new Panel();
             btnReportsGenerateReport = new Button();
@@ -71,63 +67,38 @@
             dataGridViewReportList.BackgroundColor = Color.FromArgb(247, 251, 248);
             dataGridViewReportList.BorderStyle = BorderStyle.None;
             dataGridViewReportList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridViewReportList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle13.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle13.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle13.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle13.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle13.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle13.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle13.WrapMode = DataGridViewTriState.True;
+            dataGridViewReportList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle13;
             dataGridViewReportList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewReportList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridViewReportList.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle14.BackColor = Color.White;
+            dataGridViewCellStyle14.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle14.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle14.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle14.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.False;
+            dataGridViewReportList.DefaultCellStyle = dataGridViewCellStyle14;
             dataGridViewReportList.EnableHeadersVisualStyles = false;
             dataGridViewReportList.GridColor = Color.Gainsboro;
             dataGridViewReportList.Location = new Point(8, 16);
             dataGridViewReportList.Name = "dataGridViewReportList";
             dataGridViewReportList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dataGridViewReportList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle15.BackColor = Color.White;
+            dataGridViewCellStyle15.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle15.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle15.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle15.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle15.WrapMode = DataGridViewTriState.True;
+            dataGridViewReportList.RowHeadersDefaultCellStyle = dataGridViewCellStyle15;
             dataGridViewReportList.Size = new Size(834, 468);
             dataGridViewReportList.TabIndex = 3;
-            // 
-            // Username
-            // 
-            Username.HeaderText = "Username";
-            Username.Name = "Username";
-            Username.Width = 120;
-            // 
-            // FullName
-            // 
-            FullName.HeaderText = "Full Name";
-            FullName.Name = "FullName";
-            FullName.Width = 300;
-            // 
-            // Role
-            // 
-            Role.HeaderText = "Role";
-            Role.Name = "Role";
-            Role.Width = 150;
-            // 
-            // Status
-            // 
-            Status.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Status.HeaderText = "Status";
-            Status.Name = "Status";
             // 
             // label26
             // 
@@ -172,6 +143,7 @@
             btnReportsGenerateReport.TabIndex = 74;
             btnReportsGenerateReport.Text = "Generate Report";
             btnReportsGenerateReport.UseVisualStyleBackColor = false;
+            btnReportsGenerateReport.Click += btnReportsGenerateReport_Click;
             // 
             // label3
             // 
@@ -226,12 +198,14 @@
             // 
             // cbReportType
             // 
+            cbReportType.DropDownStyle = ComboBoxStyle.DropDownList;
             cbReportType.Font = new Font("Segoe UI", 11.25F);
             cbReportType.FormattingEnabled = true;
             cbReportType.Location = new Point(9, 36);
             cbReportType.Name = "cbReportType";
             cbReportType.Size = new Size(301, 28);
             cbReportType.TabIndex = 64;
+            cbReportType.SelectedIndexChanged += cbReportType_SelectedIndexChanged;
             // 
             // label27
             // 
@@ -250,6 +224,7 @@
             txtReportSearch.Name = "txtReportSearch";
             txtReportSearch.Size = new Size(255, 27);
             txtReportSearch.TabIndex = 65;
+            txtReportSearch.TextChanged += txtReportSearch_TextChanged;
             // 
             // label4
             // 
@@ -273,6 +248,7 @@
             Name = "ucReports";
             Padding = new Padding(5);
             Size = new Size(868, 663);
+            Load += ucReports_Load;
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)dataGridViewReportList).EndInit();
             panel2.ResumeLayout(false);
@@ -286,10 +262,6 @@
         private Panel panel1;
         private Label label26;
         private DataGridView dataGridViewReportList;
-        private DataGridViewTextBoxColumn Username;
-        private DataGridViewTextBoxColumn FullName;
-        private DataGridViewTextBoxColumn Role;
-        private DataGridViewTextBoxColumn Status;
         private Panel panel2;
         private Label label3;
         private Label label2;

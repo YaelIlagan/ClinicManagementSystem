@@ -357,12 +357,12 @@
             dateTimePickerPatientDateOfBirth.Font = new Font("Segoe UI Semilight", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerPatientDateOfBirth.Format = DateTimePickerFormat.Short;
             dateTimePickerPatientDateOfBirth.Location = new Point(6, 229);
-            dateTimePickerPatientDateOfBirth.MaxDate = new DateTime(2026, 12, 9, 0, 0, 0, 0);
+            dateTimePickerPatientDateOfBirth.MaxDate = new DateTime(2026, 12, 10, 2, 34, 2, 0);
             dateTimePickerPatientDateOfBirth.MinDate = new DateTime(1900, 1, 1, 0, 0, 0, 0);
             dateTimePickerPatientDateOfBirth.Name = "dateTimePickerPatientDateOfBirth";
             dateTimePickerPatientDateOfBirth.Size = new Size(202, 29);
             dateTimePickerPatientDateOfBirth.TabIndex = 33;
-            dateTimePickerPatientDateOfBirth.Value = new DateTime(2026, 12, 9, 0, 0, 0, 0);
+            dateTimePickerPatientDateOfBirth.Value = new DateTime(2026, 12, 10, 0, 0, 0, 0);
             // 
             // label14
             // 

@@ -55,13 +55,11 @@
             label6 = new Label();
             lblTotalDoctors = new Label();
             panel6 = new Panel();
-            dataGridViewDashboardPatientList = new DataGridView();
-            Appointments = new DataGridViewTextBoxColumn();
-            Patient = new DataGridViewTextBoxColumn();
-            Doctor = new DataGridViewTextBoxColumn();
-            Specialization = new DataGridViewTextBoxColumn();
-            AppointMentTime = new DataGridViewTextBoxColumn();
-            AppointMentStatus = new DataGridViewTextBoxColumn();
+            dataGridViewDashboardActivityList = new DataGridView();
+            colActivity = new DataGridViewTextBoxColumn();
+            colSubject = new DataGridViewTextBoxColumn();
+            colWhen = new DataGridViewTextBoxColumn();
+            label9 = new Label();
             label26 = new Label();
             ucDashboardPieChart = new System.Windows.Forms.DataVisualization.Charting.Chart();
             ucDashboardBarGraph = new System.Windows.Forms.DataVisualization.Charting.Chart();
@@ -72,7 +70,7 @@
             panel8.SuspendLayout();
             panel7.SuspendLayout();
             panel6.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardPatientList).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardActivityList).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ucDashboardPieChart).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ucDashboardBarGraph).BeginInit();
             panel2.SuspendLayout();
@@ -260,28 +258,31 @@
             // 
             panel6.BackColor = Color.White;
             panel6.BorderStyle = BorderStyle.FixedSingle;
-            panel6.Controls.Add(dataGridViewDashboardPatientList);
+            panel6.Controls.Add(dataGridViewDashboardActivityList);
+            panel6.Controls.Add(label9);
             panel6.Location = new Point(8, 626);
             panel6.Name = "panel6";
             panel6.Padding = new Padding(5);
             panel6.Size = new Size(835, 363);
             panel6.TabIndex = 2;
             // 
-            // dataGridViewDashboardPatientList
+            // dataGridViewDashboardActivityList
             // 
-            dataGridViewDashboardPatientList.BackgroundColor = Color.White;
-            dataGridViewDashboardPatientList.BorderStyle = BorderStyle.None;
-            dataGridViewDashboardPatientList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewDashboardActivityList.AllowUserToAddRows = false;
+            dataGridViewDashboardActivityList.AllowUserToDeleteRows = false;
+            dataGridViewDashboardActivityList.BackgroundColor = Color.FromArgb(247, 251, 248);
+            dataGridViewDashboardActivityList.BorderStyle = BorderStyle.None;
+            dataGridViewDashboardActivityList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
             dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
             dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridViewDashboardPatientList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewDashboardPatientList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewDashboardPatientList.Columns.AddRange(new DataGridViewColumn[] { Appointments, Patient, Doctor, Specialization, AppointMentTime, AppointMentStatus });
+            dataGridViewDashboardActivityList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewDashboardActivityList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewDashboardActivityList.Columns.AddRange(new DataGridViewColumn[] { colActivity, colSubject, colWhen });
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.White;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
@@ -289,58 +290,61 @@
             dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridViewDashboardPatientList.DefaultCellStyle = dataGridViewCellStyle2;
-            dataGridViewDashboardPatientList.EnableHeadersVisualStyles = false;
-            dataGridViewDashboardPatientList.GridColor = Color.Gainsboro;
-            dataGridViewDashboardPatientList.Location = new Point(8, 19);
-            dataGridViewDashboardPatientList.Name = "dataGridViewDashboardPatientList";
-            dataGridViewDashboardPatientList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewDashboardActivityList.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewDashboardActivityList.EnableHeadersVisualStyles = false;
+            dataGridViewDashboardActivityList.GridColor = Color.Silver;
+            dataGridViewDashboardActivityList.Location = new Point(7, 32);
+            dataGridViewDashboardActivityList.MultiSelect = false;
+            dataGridViewDashboardActivityList.Name = "dataGridViewDashboardActivityList";
+            dataGridViewDashboardActivityList.ReadOnly = true;
+            dataGridViewDashboardActivityList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
             dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
             dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
             dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
-            dataGridViewDashboardPatientList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            dataGridViewDashboardPatientList.RowHeadersVisible = false;
-            dataGridViewDashboardPatientList.Size = new Size(817, 334);
-            dataGridViewDashboardPatientList.TabIndex = 3;
+            dataGridViewDashboardActivityList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewDashboardActivityList.RowHeadersVisible = false;
+            dataGridViewDashboardActivityList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewDashboardActivityList.Size = new Size(818, 321);
+            dataGridViewDashboardActivityList.TabIndex = 38;
             // 
-            // Appointments
+            // colActivity
             // 
-            Appointments.FillWeight = 125F;
-            Appointments.HeaderText = "Appointment ID No.";
-            Appointments.Name = "Appointments";
+            colActivity.DataPropertyName = "activity";
+            colActivity.HeaderText = "Activity";
+            colActivity.Name = "colActivity";
+            colActivity.ReadOnly = true;
+            colActivity.Width = 260;
             // 
-            // Patient
+            // colSubject
             // 
-            Patient.HeaderText = "Patient Name";
-            Patient.Name = "Patient";
-            Patient.Width = 130;
+            colSubject.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colSubject.DataPropertyName = "subject";
+            colSubject.HeaderText = "Name";
+            colSubject.Name = "colSubject";
+            colSubject.ReadOnly = true;
             // 
-            // Doctor
+            // colWhen
             // 
-            Doctor.HeaderText = "Doctor Name";
-            Doctor.Name = "Doctor";
-            Doctor.Width = 130;
+            colWhen.DataPropertyName = "time_ago";
+            colWhen.HeaderText = "When";
+            colWhen.Name = "colWhen";
+            colWhen.ReadOnly = true;
+            colWhen.Width = 130;
             // 
-            // Specialization
+            // label9
             // 
-            Specialization.HeaderText = "Specialization";
-            Specialization.Name = "Specialization";
-            Specialization.Width = 150;
-            // 
-            // AppointMentTime
-            // 
-            AppointMentTime.HeaderText = "AppointMent Time";
-            AppointMentTime.Name = "AppointMentTime";
-            // 
-            // AppointMentStatus
-            // 
-            AppointMentStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            AppointMentStatus.HeaderText = "AppointMent Status";
-            AppointMentStatus.Name = "AppointMentStatus";
+            label9.AutoSize = true;
+            label9.BackColor = Color.White;
+            label9.Font = new Font("Segoe UI", 9F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label9.ForeColor = Color.Gray;
+            label9.Location = new Point(14, 14);
+            label9.Name = "label9";
+            label9.Size = new Size(204, 15);
+            label9.TabIndex = 6;
+            label9.Text = "Recent system action appears here.";
             // 
             // label26
             // 
@@ -417,6 +421,7 @@
             Name = "ucDashboard";
             Padding = new Padding(5);
             Size = new Size(848, 1030);
+            Load += ucDashboard_Load;
             panel1.ResumeLayout(false);
             panel9.ResumeLayout(false);
             panel9.PerformLayout();
@@ -427,7 +432,8 @@
             panel7.ResumeLayout(false);
             panel7.PerformLayout();
             panel6.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardPatientList).EndInit();
+            panel6.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardActivityList).EndInit();
             ((System.ComponentModel.ISupportInitialize)ucDashboardPieChart).EndInit();
             ((System.ComponentModel.ISupportInitialize)ucDashboardBarGraph).EndInit();
             panel2.ResumeLayout(false);
@@ -439,7 +445,6 @@
 
         private Panel panel1;
         private Panel panel6;
-        private DataGridView dataGridViewDashboardPatientList;
         private Label label26;
         private Label lblTotalPatients;
         private Label label1;
@@ -449,12 +454,6 @@
         private Label label4;
         private Label lblTotalDoctors;
         private Label label6;
-        private DataGridViewTextBoxColumn Appointments;
-        private DataGridViewTextBoxColumn Patient;
-        private DataGridViewTextBoxColumn Doctor;
-        private DataGridViewTextBoxColumn Specialization;
-        private DataGridViewTextBoxColumn AppointMentTime;
-        private DataGridViewTextBoxColumn AppointMentStatus;
         private Panel panel9;
         private Panel panel10;
         private Panel panel8;
@@ -466,5 +465,10 @@
         private System.Windows.Forms.DataVisualization.Charting.Chart ucDashboardPieChart;
         private System.Windows.Forms.DataVisualization.Charting.Chart ucDashboardBarGraph;
         private Panel panel2;
+        private Label label9;
+        private DataGridView dataGridViewDashboardActivityList;
+        private DataGridViewTextBoxColumn colActivity;
+        private DataGridViewTextBoxColumn colSubject;
+        private DataGridViewTextBoxColumn colWhen;
     }
 }

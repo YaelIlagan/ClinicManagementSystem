@@ -28,10 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             cbMedicalRecordSearchby = new ComboBox();
             txtMedicalRecordSearchKeyword = new TextBox();
             label26 = new Label();
@@ -218,36 +218,36 @@
             dataGridViewMedicalRecordList.BackgroundColor = Color.FromArgb(247, 251, 248);
             dataGridViewMedicalRecordList.BorderStyle = BorderStyle.None;
             dataGridViewMedicalRecordList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle9.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle9.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle9.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.True;
-            dataGridViewMedicalRecordList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridViewMedicalRecordList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewMedicalRecordList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewMedicalRecordList.Columns.AddRange(new DataGridViewColumn[] { colPatientNo, colPatientName, colDoctorNo, colDoctorName, colRecordDate, colAppointment, colDiagnosis, colTreatment, colPrescriptions });
-            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle11.BackColor = Color.White;
-            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle11.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle11.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle11.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle11.WrapMode = DataGridViewTriState.False;
-            dataGridViewMedicalRecordList.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dataGridViewMedicalRecordList.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridViewMedicalRecordList.EnableHeadersVisualStyles = false;
             dataGridViewMedicalRecordList.GridColor = Color.Silver;
             dataGridViewMedicalRecordList.Location = new Point(8, 38);
             dataGridViewMedicalRecordList.Name = "dataGridViewMedicalRecordList";
             dataGridViewMedicalRecordList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle12.BackColor = Color.White;
-            dataGridViewCellStyle12.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle12.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle12.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle12.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewMedicalRecordList.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewMedicalRecordList.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dataGridViewMedicalRecordList.RowHeadersVisible = false;
             dataGridViewMedicalRecordList.Size = new Size(797, 171);
             dataGridViewMedicalRecordList.TabIndex = 37;
@@ -284,8 +284,8 @@
             // colRecordDate
             // 
             colRecordDate.DataPropertyName = "record_date";
-            dataGridViewCellStyle10.Format = "yyyy-MM-dd";
-            colRecordDate.DefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle2.Format = "yyyy-MM-dd";
+            colRecordDate.DefaultCellStyle = dataGridViewCellStyle2;
             colRecordDate.HeaderText = "Date of Treatment";
             colRecordDate.Name = "colRecordDate";
             colRecordDate.ReadOnly = true;
@@ -535,10 +535,11 @@
             dateTimePickerMedicalRecordDateOfBirth.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerMedicalRecordDateOfBirth.Format = DateTimePickerFormat.Short;
             dateTimePickerMedicalRecordDateOfBirth.Location = new Point(574, 37);
-            dateTimePickerMedicalRecordDateOfBirth.MaxDate = new DateTime(2026, 12, 12, 0, 0, 0, 0);
+            dateTimePickerMedicalRecordDateOfBirth.MaxDate = new DateTime(2026, 12, 10, 2, 36, 48, 0);
             dateTimePickerMedicalRecordDateOfBirth.Name = "dateTimePickerMedicalRecordDateOfBirth";
             dateTimePickerMedicalRecordDateOfBirth.Size = new Size(231, 27);
             dateTimePickerMedicalRecordDateOfBirth.TabIndex = 35;
+            dateTimePickerMedicalRecordDateOfBirth.Value = new DateTime(2026, 12, 10, 0, 0, 0, 0);
             // 
             // label18
             // 
