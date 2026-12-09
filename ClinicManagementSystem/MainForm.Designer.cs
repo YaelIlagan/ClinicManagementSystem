@@ -459,6 +459,8 @@
             Controls.Add(pnlMain);
             Controls.Add(pnlTopbar);
             Controls.Add(pnlSidebar);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "MainForm";
             Padding = new Padding(2);
             StartPosition = FormStartPosition.CenterScreen;

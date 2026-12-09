@@ -82,16 +82,6 @@
             label1 = new Label();
             pnlPatientList = new Panel();
             dataGridViewPatientList = new DataGridView();
-            btnDeletePatient = new Button();
-            label30 = new Label();
-            label26 = new Label();
-            pnlSearch = new Panel();
-            btnSearchClear = new Button();
-            cbPatientSearchby = new ComboBox();
-            label27 = new Label();
-            txtPatientSearchKeyword = new TextBox();
-            label28 = new Label();
-            label29 = new Label();
             colPatientNo = new DataGridViewTextBoxColumn();
             colFirstName = new DataGridViewTextBoxColumn();
             colMiddleName = new DataGridViewTextBoxColumn();
@@ -103,6 +93,16 @@
             colEmail = new DataGridViewTextBoxColumn();
             colAddress = new DataGridViewTextBoxColumn();
             colGuardian = new DataGridViewTextBoxColumn();
+            btnDeletePatient = new Button();
+            label30 = new Label();
+            label26 = new Label();
+            pnlSearch = new Panel();
+            btnSearchClear = new Button();
+            cbPatientSearchby = new ComboBox();
+            label27 = new Label();
+            txtPatientSearchKeyword = new TextBox();
+            label28 = new Label();
+            label29 = new Label();
             pnlPatientDetails.SuspendLayout();
             pnlPatientList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPatientList).BeginInit();
@@ -249,6 +249,7 @@
             // 
             txtPatientGuardianLandlineNumber.Font = new Font("Segoe UI", 11.25F);
             txtPatientGuardianLandlineNumber.Location = new Point(623, 369);
+            txtPatientGuardianLandlineNumber.MaxLength = 20;
             txtPatientGuardianLandlineNumber.Name = "txtPatientGuardianLandlineNumber";
             txtPatientGuardianLandlineNumber.Size = new Size(199, 27);
             txtPatientGuardianLandlineNumber.TabIndex = 43;
@@ -267,6 +268,7 @@
             // 
             txtPatientGuardianMobileNumber.Font = new Font("Segoe UI", 11.25F);
             txtPatientGuardianMobileNumber.Location = new Point(418, 369);
+            txtPatientGuardianMobileNumber.MaxLength = 20;
             txtPatientGuardianMobileNumber.Name = "txtPatientGuardianMobileNumber";
             txtPatientGuardianMobileNumber.Size = new Size(200, 27);
             txtPatientGuardianMobileNumber.TabIndex = 41;
@@ -285,6 +287,7 @@
             // 
             txtPatientGuardianCompleteAddress.Font = new Font("Segoe UI", 11.25F);
             txtPatientGuardianCompleteAddress.Location = new Point(212, 369);
+            txtPatientGuardianCompleteAddress.MaxLength = 255;
             txtPatientGuardianCompleteAddress.Name = "txtPatientGuardianCompleteAddress";
             txtPatientGuardianCompleteAddress.Size = new Size(200, 27);
             txtPatientGuardianCompleteAddress.TabIndex = 39;
@@ -313,6 +316,7 @@
             // 
             txtPatientGuardianName.Font = new Font("Segoe UI", 11.25F);
             txtPatientGuardianName.Location = new Point(6, 369);
+            txtPatientGuardianName.MaxLength = 255;
             txtPatientGuardianName.Name = "txtPatientGuardianName";
             txtPatientGuardianName.Size = new Size(200, 27);
             txtPatientGuardianName.TabIndex = 37;
@@ -331,14 +335,17 @@
             // 
             txtPatientEmail.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             txtPatientEmail.Location = new Point(6, 286);
+            txtPatientEmail.MaxLength = 255;
             txtPatientEmail.Name = "txtPatientEmail";
             txtPatientEmail.Size = new Size(614, 27);
             txtPatientEmail.TabIndex = 34;
             // 
             // cbPatientGender
             // 
+            cbPatientGender.DropDownStyle = ComboBoxStyle.DropDownList;
             cbPatientGender.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cbPatientGender.FormattingEnabled = true;
+            cbPatientGender.Items.AddRange(new object[] { "Male", "Female" });
             cbPatientGender.Location = new Point(214, 230);
             cbPatientGender.Name = "cbPatientGender";
             cbPatientGender.Size = new Size(200, 28);
@@ -350,10 +357,12 @@
             dateTimePickerPatientDateOfBirth.Font = new Font("Segoe UI Semilight", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerPatientDateOfBirth.Format = DateTimePickerFormat.Short;
             dateTimePickerPatientDateOfBirth.Location = new Point(6, 229);
-            dateTimePickerPatientDateOfBirth.MaxDate = new DateTime(2026, 12, 12, 0, 0, 0, 0);
+            dateTimePickerPatientDateOfBirth.MaxDate = new DateTime(2026, 12, 9, 0, 0, 0, 0);
+            dateTimePickerPatientDateOfBirth.MinDate = new DateTime(1900, 1, 1, 0, 0, 0, 0);
             dateTimePickerPatientDateOfBirth.Name = "dateTimePickerPatientDateOfBirth";
             dateTimePickerPatientDateOfBirth.Size = new Size(202, 29);
             dateTimePickerPatientDateOfBirth.TabIndex = 33;
+            dateTimePickerPatientDateOfBirth.Value = new DateTime(2026, 12, 9, 0, 0, 0, 0);
             // 
             // label14
             // 
@@ -369,6 +378,7 @@
             // 
             txtPatientPersonalLandlineNumber.Font = new Font("Segoe UI", 11.25F);
             txtPatientPersonalLandlineNumber.Location = new Point(626, 231);
+            txtPatientPersonalLandlineNumber.MaxLength = 20;
             txtPatientPersonalLandlineNumber.Name = "txtPatientPersonalLandlineNumber";
             txtPatientPersonalLandlineNumber.Size = new Size(196, 27);
             txtPatientPersonalLandlineNumber.TabIndex = 30;
@@ -387,6 +397,7 @@
             // 
             txtPatientPersonalMobileNumber.Font = new Font("Segoe UI", 11.25F);
             txtPatientPersonalMobileNumber.Location = new Point(420, 231);
+            txtPatientPersonalMobileNumber.MaxLength = 20;
             txtPatientPersonalMobileNumber.Name = "txtPatientPersonalMobileNumber";
             txtPatientPersonalMobileNumber.Size = new Size(200, 27);
             txtPatientPersonalMobileNumber.TabIndex = 28;
@@ -435,6 +446,7 @@
             // 
             txtPatientZipCode.Font = new Font("Segoe UI", 11.25F);
             txtPatientZipCode.Location = new Point(625, 146);
+            txtPatientZipCode.MaxLength = 20;
             txtPatientZipCode.Name = "txtPatientZipCode";
             txtPatientZipCode.Size = new Size(197, 27);
             txtPatientZipCode.TabIndex = 20;
@@ -453,6 +465,7 @@
             // 
             txtPatientCityProvince.Font = new Font("Segoe UI", 11.25F);
             txtPatientCityProvince.Location = new Point(420, 146);
+            txtPatientCityProvince.MaxLength = 100;
             txtPatientCityProvince.Name = "txtPatientCityProvince";
             txtPatientCityProvince.Size = new Size(200, 27);
             txtPatientCityProvince.TabIndex = 18;
@@ -471,6 +484,7 @@
             // 
             txtPatientMunicipality.Font = new Font("Segoe UI", 11.25F);
             txtPatientMunicipality.Location = new Point(214, 146);
+            txtPatientMunicipality.MaxLength = 100;
             txtPatientMunicipality.Name = "txtPatientMunicipality";
             txtPatientMunicipality.Size = new Size(200, 27);
             txtPatientMunicipality.TabIndex = 16;
@@ -499,6 +513,7 @@
             // 
             txtPatientHouseNo.Font = new Font("Segoe UI", 11.25F);
             txtPatientHouseNo.Location = new Point(8, 146);
+            txtPatientHouseNo.MaxLength = 255;
             txtPatientHouseNo.Name = "txtPatientHouseNo";
             txtPatientHouseNo.Size = new Size(200, 27);
             txtPatientHouseNo.TabIndex = 14;
@@ -525,6 +540,7 @@
             // 
             txtPatientLastName.Font = new Font("Segoe UI", 11.25F);
             txtPatientLastName.Location = new Point(626, 63);
+            txtPatientLastName.MaxLength = 100;
             txtPatientLastName.Name = "txtPatientLastName";
             txtPatientLastName.Size = new Size(196, 27);
             txtPatientLastName.TabIndex = 9;
@@ -543,6 +559,7 @@
             // 
             txtPatientMiddleName.Font = new Font("Segoe UI", 11.25F);
             txtPatientMiddleName.Location = new Point(420, 63);
+            txtPatientMiddleName.MaxLength = 100;
             txtPatientMiddleName.Name = "txtPatientMiddleName";
             txtPatientMiddleName.Size = new Size(200, 27);
             txtPatientMiddleName.TabIndex = 7;
@@ -561,6 +578,7 @@
             // 
             txtPatientFirstName.Font = new Font("Segoe UI", 11.25F);
             txtPatientFirstName.Location = new Point(214, 63);
+            txtPatientFirstName.MaxLength = 100;
             txtPatientFirstName.Name = "txtPatientFirstName";
             txtPatientFirstName.Size = new Size(200, 27);
             txtPatientFirstName.TabIndex = 5;
@@ -634,6 +652,8 @@
             // 
             // dataGridViewPatientList
             // 
+            dataGridViewPatientList.AllowUserToAddRows = false;
+            dataGridViewPatientList.AllowUserToDeleteRows = false;
             dataGridViewPatientList.BackgroundColor = Color.FromArgb(247, 251, 248);
             dataGridViewPatientList.BorderStyle = BorderStyle.None;
             dataGridViewPatientList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
@@ -660,7 +680,9 @@
             dataGridViewPatientList.EnableHeadersVisualStyles = false;
             dataGridViewPatientList.GridColor = Color.Silver;
             dataGridViewPatientList.Location = new Point(8, 38);
+            dataGridViewPatientList.MultiSelect = false;
             dataGridViewPatientList.Name = "dataGridViewPatientList";
+            dataGridViewPatientList.ReadOnly = true;
             dataGridViewPatientList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
             dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle4.BackColor = Color.White;
@@ -670,126 +692,10 @@
             dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
             dataGridViewPatientList.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dataGridViewPatientList.RowHeadersVisible = false;
+            dataGridViewPatientList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewPatientList.Size = new Size(814, 171);
             dataGridViewPatientList.TabIndex = 35;
             dataGridViewPatientList.CellClick += dataGridViewPatientList_CellClick;
-            // 
-            // btnDeletePatient
-            // 
-            btnDeletePatient.BackColor = Color.FromArgb(201, 60, 60);
-            btnDeletePatient.FlatAppearance.BorderColor = Color.FromArgb(176, 40, 40);
-            btnDeletePatient.FlatAppearance.MouseDownBackColor = Color.FromArgb(145, 30, 30);
-            btnDeletePatient.FlatAppearance.MouseOverBackColor = Color.FromArgb(176, 40, 40);
-            btnDeletePatient.FlatStyle = FlatStyle.Flat;
-            btnDeletePatient.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDeletePatient.ForeColor = Color.White;
-            btnDeletePatient.Location = new Point(720, 5);
-            btnDeletePatient.Name = "btnDeletePatient";
-            btnDeletePatient.Size = new Size(102, 27);
-            btnDeletePatient.TabIndex = 37;
-            btnDeletePatient.Text = "Delete";
-            btnDeletePatient.UseVisualStyleBackColor = false;
-            btnDeletePatient.Click += btnDeletePatient_Click;
-            // 
-            // label30
-            // 
-            label30.BackColor = Color.Green;
-            label30.Location = new Point(15, 19);
-            label30.Name = "label30";
-            label30.Size = new Size(690, 1);
-            label30.TabIndex = 38;
-            // 
-            // label26
-            // 
-            label26.AutoSize = true;
-            label26.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label26.Location = new Point(20, 117);
-            label26.Name = "label26";
-            label26.Size = new Size(146, 30);
-            label26.TabIndex = 2;
-            label26.Text = "PATIENT LIST";
-            // 
-            // pnlSearch
-            // 
-            pnlSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-            pnlSearch.BackColor = Color.FromArgb(247, 251, 248);
-            pnlSearch.BorderStyle = BorderStyle.FixedSingle;
-            pnlSearch.Controls.Add(btnSearchClear);
-            pnlSearch.Controls.Add(cbPatientSearchby);
-            pnlSearch.Controls.Add(label27);
-            pnlSearch.Controls.Add(txtPatientSearchKeyword);
-            pnlSearch.Controls.Add(label28);
-            pnlSearch.Location = new Point(8, 30);
-            pnlSearch.Name = "pnlSearch";
-            pnlSearch.Padding = new Padding(5);
-            pnlSearch.Size = new Size(832, 79);
-            pnlSearch.TabIndex = 3;
-            // 
-            // btnSearchClear
-            // 
-            btnSearchClear.BackColor = Color.WhiteSmoke;
-            btnSearchClear.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
-            btnSearchClear.FlatAppearance.MouseDownBackColor = Color.FromArgb(214, 236, 220);
-            btnSearchClear.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 247, 239);
-            btnSearchClear.FlatStyle = FlatStyle.Flat;
-            btnSearchClear.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSearchClear.ForeColor = Color.Black;
-            btnSearchClear.Location = new Point(720, 36);
-            btnSearchClear.Name = "btnSearchClear";
-            btnSearchClear.Size = new Size(102, 27);
-            btnSearchClear.TabIndex = 42;
-            btnSearchClear.Text = "Clear";
-            btnSearchClear.UseVisualStyleBackColor = false;
-            btnSearchClear.Click += btnSearchClear_Click;
-            // 
-            // cbPatientSearchby
-            // 
-            cbPatientSearchby.Font = new Font("Segoe UI", 11.25F);
-            cbPatientSearchby.FormattingEnabled = true;
-            cbPatientSearchby.Location = new Point(11, 36);
-            cbPatientSearchby.Name = "cbPatientSearchby";
-            cbPatientSearchby.Size = new Size(217, 28);
-            cbPatientSearchby.TabIndex = 30;
-            cbPatientSearchby.SelectedIndexChanged += cbPatientSearchby_SelectedIndexChanged;
-            // 
-            // label27
-            // 
-            label27.AutoSize = true;
-            label27.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label27.Location = new Point(234, 16);
-            label27.Name = "label27";
-            label27.Size = new Size(205, 17);
-            label27.TabIndex = 33;
-            label27.Text = "Keyword (e.g. P-0001 or Santos)";
-            // 
-            // txtPatientSearchKeyword
-            // 
-            txtPatientSearchKeyword.Font = new Font("Segoe UI", 11.25F);
-            txtPatientSearchKeyword.Location = new Point(234, 36);
-            txtPatientSearchKeyword.Name = "txtPatientSearchKeyword";
-            txtPatientSearchKeyword.Size = new Size(480, 27);
-            txtPatientSearchKeyword.TabIndex = 32;
-            txtPatientSearchKeyword.TextChanged += txtPatientSearchKeyword_TextChanged;
-            // 
-            // label28
-            // 
-            label28.AutoSize = true;
-            label28.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label28.Location = new Point(9, 16);
-            label28.Name = "label28";
-            label28.Size = new Size(71, 17);
-            label28.TabIndex = 31;
-            label28.Text = "Search by:";
-            // 
-            // label29
-            // 
-            label29.AutoSize = true;
-            label29.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label29.Location = new Point(20, 14);
-            label29.Name = "label29";
-            label29.Size = new Size(94, 30);
-            label29.TabIndex = 34;
-            label29.Text = "SEARCH";
             // 
             // colPatientNo
             // 
@@ -880,6 +786,125 @@
             colGuardian.Name = "colGuardian";
             colGuardian.ReadOnly = true;
             colGuardian.Width = 250;
+            // 
+            // btnDeletePatient
+            // 
+            btnDeletePatient.BackColor = Color.FromArgb(201, 60, 60);
+            btnDeletePatient.FlatAppearance.BorderColor = Color.FromArgb(176, 40, 40);
+            btnDeletePatient.FlatAppearance.MouseDownBackColor = Color.FromArgb(145, 30, 30);
+            btnDeletePatient.FlatAppearance.MouseOverBackColor = Color.FromArgb(176, 40, 40);
+            btnDeletePatient.FlatStyle = FlatStyle.Flat;
+            btnDeletePatient.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDeletePatient.ForeColor = Color.White;
+            btnDeletePatient.Location = new Point(720, 5);
+            btnDeletePatient.Name = "btnDeletePatient";
+            btnDeletePatient.Size = new Size(102, 27);
+            btnDeletePatient.TabIndex = 37;
+            btnDeletePatient.Text = "Delete";
+            btnDeletePatient.UseVisualStyleBackColor = false;
+            btnDeletePatient.Click += btnDeletePatient_Click;
+            // 
+            // label30
+            // 
+            label30.BackColor = Color.Green;
+            label30.Location = new Point(15, 19);
+            label30.Name = "label30";
+            label30.Size = new Size(690, 1);
+            label30.TabIndex = 38;
+            // 
+            // label26
+            // 
+            label26.AutoSize = true;
+            label26.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label26.Location = new Point(20, 117);
+            label26.Name = "label26";
+            label26.Size = new Size(146, 30);
+            label26.TabIndex = 2;
+            label26.Text = "PATIENT LIST";
+            // 
+            // pnlSearch
+            // 
+            pnlSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
+            pnlSearch.BackColor = Color.FromArgb(247, 251, 248);
+            pnlSearch.BorderStyle = BorderStyle.FixedSingle;
+            pnlSearch.Controls.Add(btnSearchClear);
+            pnlSearch.Controls.Add(cbPatientSearchby);
+            pnlSearch.Controls.Add(label27);
+            pnlSearch.Controls.Add(txtPatientSearchKeyword);
+            pnlSearch.Controls.Add(label28);
+            pnlSearch.Location = new Point(8, 30);
+            pnlSearch.Name = "pnlSearch";
+            pnlSearch.Padding = new Padding(5);
+            pnlSearch.Size = new Size(832, 79);
+            pnlSearch.TabIndex = 3;
+            // 
+            // btnSearchClear
+            // 
+            btnSearchClear.BackColor = Color.WhiteSmoke;
+            btnSearchClear.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
+            btnSearchClear.FlatAppearance.MouseDownBackColor = Color.FromArgb(214, 236, 220);
+            btnSearchClear.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 247, 239);
+            btnSearchClear.FlatStyle = FlatStyle.Flat;
+            btnSearchClear.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSearchClear.ForeColor = Color.Black;
+            btnSearchClear.Location = new Point(720, 36);
+            btnSearchClear.Name = "btnSearchClear";
+            btnSearchClear.Size = new Size(102, 27);
+            btnSearchClear.TabIndex = 42;
+            btnSearchClear.Text = "Clear";
+            btnSearchClear.UseVisualStyleBackColor = false;
+            btnSearchClear.Click += btnSearchClear_Click;
+            // 
+            // cbPatientSearchby
+            // 
+            cbPatientSearchby.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbPatientSearchby.Font = new Font("Segoe UI", 11.25F);
+            cbPatientSearchby.FormattingEnabled = true;
+            cbPatientSearchby.Items.AddRange(new object[] { "Patient ID No.", "First Name", "Middle Name", "Last Name", "Complete Name" });
+            cbPatientSearchby.Location = new Point(11, 36);
+            cbPatientSearchby.Name = "cbPatientSearchby";
+            cbPatientSearchby.Size = new Size(217, 28);
+            cbPatientSearchby.TabIndex = 30;
+            cbPatientSearchby.SelectedIndexChanged += cbPatientSearchby_SelectedIndexChanged;
+            // 
+            // label27
+            // 
+            label27.AutoSize = true;
+            label27.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label27.Location = new Point(234, 16);
+            label27.Name = "label27";
+            label27.Size = new Size(205, 17);
+            label27.TabIndex = 33;
+            label27.Text = "Keyword (e.g. P-0001 or Santos)";
+            // 
+            // txtPatientSearchKeyword
+            // 
+            txtPatientSearchKeyword.Font = new Font("Segoe UI", 11.25F);
+            txtPatientSearchKeyword.Location = new Point(234, 36);
+            txtPatientSearchKeyword.Name = "txtPatientSearchKeyword";
+            txtPatientSearchKeyword.Size = new Size(480, 27);
+            txtPatientSearchKeyword.TabIndex = 32;
+            txtPatientSearchKeyword.TextChanged += txtPatientSearchKeyword_TextChanged;
+            // 
+            // label28
+            // 
+            label28.AutoSize = true;
+            label28.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label28.Location = new Point(9, 16);
+            label28.Name = "label28";
+            label28.Size = new Size(71, 17);
+            label28.TabIndex = 31;
+            label28.Text = "Search by:";
+            // 
+            // label29
+            // 
+            label29.AutoSize = true;
+            label29.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label29.Location = new Point(20, 14);
+            label29.Name = "label29";
+            label29.Size = new Size(94, 30);
+            label29.TabIndex = 34;
+            label29.Text = "SEARCH";
             // 
             // ucPatients
             // 

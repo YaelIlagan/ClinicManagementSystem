@@ -23,39 +23,9 @@ namespace ClinicManagementSystem
 
         private void SetupControls()
         {
-            // limit = database
-            txtDoctorFirstName.MaxLength = 100;
-            txtDoctorMiddleName.MaxLength = 100;
-            txtDoctorLastName.MaxLength = 100;
-            txtDoctorLicenseNumber.MaxLength = 100;
-            txtDoctorSpecialization.MaxLength = 100;
-            txtDoctorEmailAddress.MaxLength = 255;
-            txtDoctorPersonalMobileNumber.MaxLength = 20;
-            txtDoctorPersonalLandlineNumber.MaxLength = 20;
-            txtDoctorHouseNo.MaxLength = 255;
-            txtDoctorMunicipality.MaxLength = 100;
-            txtDoctorCityProvince.MaxLength = 100;
-            txtDoctorZipCode.MaxLength = 20;
-
-            cbDoctorGender.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbDoctorGender.Items.AddRange(new object[] { "Male", "Female", "Other" });
-
-            cbDoctorSearchby.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbDoctorSearchby.Items.AddRange(new object[]
-            {
-                "Doctor ID No.", "First Name", "Middle Name", "Last Name",
-                "Complete Name", "Specialization", "License No."
-            });
             cbDoctorSearchby.SelectedIndex = 0;
 
-            dateTimePickerDoctorDateOfBirth.MaxDate = DateTime.Today;
-
-            dataGridViewDoctorList.ReadOnly = true;
-            dataGridViewDoctorList.AllowUserToAddRows = false;
-            dataGridViewDoctorList.AllowUserToDeleteRows = false;
-            dataGridViewDoctorList.MultiSelect = false;
-            dataGridViewDoctorList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewDoctorList.AutoGenerateColumns = false; // columns are made in the Designer (DataPropertyName)
+            dataGridViewDoctorList.AutoGenerateColumns = false;
         }
 
         private void ucDoctors_Load(object? sender, EventArgs e)

@@ -28,12 +28,19 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             panel1 = new Panel();
-            cbAppointmentDoctorIDNo = new ComboBox();
-            cbAppointmentPatientIDNo = new ComboBox();
+            txtDoctorID = new TextBox();
+            txtPatientID = new TextBox();
+            btnSelectDoctor = new Button();
+            btnSelectPatient = new Button();
+            btnCancelAppointment = new Button();
+            btnClearAppointment = new Button();
+            btnSaveAppointment = new Button();
+            btnRescheduleAppointment = new Button();
+            dateTimePickerAppointmentTime = new DateTimePicker();
             txtAppointmentNotes = new TextBox();
             label10 = new Label();
             label9 = new Label();
@@ -46,29 +53,29 @@
             label18 = new Label();
             label5 = new Label();
             txtAppointmentDoctorName = new TextBox();
-            label1 = new Label();
             label4 = new Label();
             label2 = new Label();
             label3 = new Label();
             txtAppointmentPatientName = new TextBox();
+            label1 = new Label();
             panel2 = new Panel();
-            label26 = new Label();
-            dateTimePicker1 = new DateTimePicker();
-            btnRescheduleAppointment = new Button();
-            btnSaveAppointment = new Button();
-            btnClearAppointment = new Button();
-            btnCancelAppointment = new Button();
-            btnDeleteAppointment = new Button();
-            btnAppointmentClear = new Button();
-            cbAppointmentSearchby = new ComboBox();
-            txtAppointmentSearchKeyword = new TextBox();
-            label6 = new Label();
-            label11 = new Label();
             dataGridViewAppointmentList = new DataGridView();
-            Username = new DataGridViewTextBoxColumn();
-            FullName = new DataGridViewTextBoxColumn();
-            Role = new DataGridViewTextBoxColumn();
-            Status = new DataGridViewTextBoxColumn();
+            colPatientNo = new DataGridViewTextBoxColumn();
+            colPatientName = new DataGridViewTextBoxColumn();
+            colDoctorNo = new DataGridViewTextBoxColumn();
+            colDoctorName = new DataGridViewTextBoxColumn();
+            colSpecialization = new DataGridViewTextBoxColumn();
+            colDate = new DataGridViewTextBoxColumn();
+            colTime = new DataGridViewTextBoxColumn();
+            colStatus = new DataGridViewTextBoxColumn();
+            colNotes = new DataGridViewTextBoxColumn();
+            label11 = new Label();
+            label6 = new Label();
+            txtAppointmentSearchKeyword = new TextBox();
+            cbAppointmentSearchby = new ComboBox();
+            btnAppointmentClear = new Button();
+            btnDeleteAppointment = new Button();
+            label26 = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewAppointmentList).BeginInit();
@@ -79,13 +86,15 @@
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = Color.FromArgb(247, 251, 248);
             panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(txtDoctorID);
+            panel1.Controls.Add(txtPatientID);
+            panel1.Controls.Add(btnSelectDoctor);
+            panel1.Controls.Add(btnSelectPatient);
             panel1.Controls.Add(btnCancelAppointment);
             panel1.Controls.Add(btnClearAppointment);
             panel1.Controls.Add(btnSaveAppointment);
             panel1.Controls.Add(btnRescheduleAppointment);
-            panel1.Controls.Add(dateTimePicker1);
-            panel1.Controls.Add(cbAppointmentDoctorIDNo);
-            panel1.Controls.Add(cbAppointmentPatientIDNo);
+            panel1.Controls.Add(dateTimePickerAppointmentTime);
             panel1.Controls.Add(txtAppointmentNotes);
             panel1.Controls.Add(label10);
             panel1.Controls.Add(label9);
@@ -104,42 +113,155 @@
             panel1.Controls.Add(txtAppointmentPatientName);
             panel1.Location = new Point(8, 30);
             panel1.Name = "panel1";
-            panel1.Padding = new Padding(5, 5, 5, 5);
+            panel1.Padding = new Padding(5);
             panel1.Size = new Size(852, 316);
             panel1.TabIndex = 3;
             // 
-            // cbAppointmentDoctorIDNo
+            // txtDoctorID
             // 
-            cbAppointmentDoctorIDNo.Font = new Font("Segoe UI", 11.25F);
-            cbAppointmentDoctorIDNo.FormattingEnabled = true;
-            cbAppointmentDoctorIDNo.Items.AddRange(new object[] { "AM", "PM" });
-            cbAppointmentDoctorIDNo.Location = new Point(8, 94);
-            cbAppointmentDoctorIDNo.Name = "cbAppointmentDoctorIDNo";
-            cbAppointmentDoctorIDNo.Size = new Size(253, 28);
-            cbAppointmentDoctorIDNo.TabIndex = 56;
-            cbAppointmentDoctorIDNo.TextChanged += cbAppointmentDoctorIDNo_TextChanged;
+            txtDoctorID.BackColor = Color.WhiteSmoke;
+            txtDoctorID.BorderStyle = BorderStyle.FixedSingle;
+            txtDoctorID.Font = new Font("Segoe UI", 11.25F);
+            txtDoctorID.Location = new Point(8, 93);
+            txtDoctorID.Name = "txtDoctorID";
+            txtDoctorID.ReadOnly = true;
+            txtDoctorID.Size = new Size(150, 27);
+            txtDoctorID.TabIndex = 68;
             // 
-            // cbAppointmentPatientIDNo
+            // txtPatientID
             // 
-            cbAppointmentPatientIDNo.Font = new Font("Segoe UI", 11.25F);
-            cbAppointmentPatientIDNo.FormattingEnabled = true;
-            cbAppointmentPatientIDNo.Items.AddRange(new object[] { "AM", "PM" });
-            cbAppointmentPatientIDNo.Location = new Point(8, 38);
-            cbAppointmentPatientIDNo.Name = "cbAppointmentPatientIDNo";
-            cbAppointmentPatientIDNo.Size = new Size(253, 28);
-            cbAppointmentPatientIDNo.TabIndex = 55;
-            cbAppointmentPatientIDNo.TextChanged += cbAppointmentPatientIDNo_TextChanged;
+            txtPatientID.BackColor = Color.WhiteSmoke;
+            txtPatientID.BorderStyle = BorderStyle.FixedSingle;
+            txtPatientID.Font = new Font("Segoe UI", 11.25F);
+            txtPatientID.Location = new Point(8, 38);
+            txtPatientID.Name = "txtPatientID";
+            txtPatientID.ReadOnly = true;
+            txtPatientID.Size = new Size(150, 27);
+            txtPatientID.TabIndex = 67;
+            // 
+            // btnSelectDoctor
+            // 
+            btnSelectDoctor.BackColor = Color.FromArgb(37, 99, 200);
+            btnSelectDoctor.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
+            btnSelectDoctor.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 62, 136);
+            btnSelectDoctor.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 80, 168);
+            btnSelectDoctor.FlatStyle = FlatStyle.Flat;
+            btnSelectDoctor.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSelectDoctor.ForeColor = Color.White;
+            btnSelectDoctor.Location = new Point(441, 93);
+            btnSelectDoctor.Name = "btnSelectDoctor";
+            btnSelectDoctor.Size = new Size(125, 27);
+            btnSelectDoctor.TabIndex = 66;
+            btnSelectDoctor.Text = "Select Doctor";
+            btnSelectDoctor.UseVisualStyleBackColor = false;
+            btnSelectDoctor.Click += btnSelectDoctor_Click;
+            // 
+            // btnSelectPatient
+            // 
+            btnSelectPatient.BackColor = Color.WhiteSmoke;
+            btnSelectPatient.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
+            btnSelectPatient.FlatAppearance.MouseDownBackColor = Color.FromArgb(214, 236, 220);
+            btnSelectPatient.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 247, 239);
+            btnSelectPatient.FlatStyle = FlatStyle.Flat;
+            btnSelectPatient.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSelectPatient.ForeColor = Color.Black;
+            btnSelectPatient.Location = new Point(441, 38);
+            btnSelectPatient.Name = "btnSelectPatient";
+            btnSelectPatient.Size = new Size(125, 27);
+            btnSelectPatient.TabIndex = 65;
+            btnSelectPatient.Text = "Select Patient";
+            btnSelectPatient.UseVisualStyleBackColor = false;
+            btnSelectPatient.Click += btnSelectPatient_Click;
+            // 
+            // btnCancelAppointment
+            // 
+            btnCancelAppointment.BackColor = Color.FromArgb(201, 60, 60);
+            btnCancelAppointment.FlatAppearance.BorderColor = Color.FromArgb(176, 40, 40);
+            btnCancelAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(145, 30, 30);
+            btnCancelAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(176, 40, 40);
+            btnCancelAppointment.FlatStyle = FlatStyle.Flat;
+            btnCancelAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCancelAppointment.ForeColor = Color.White;
+            btnCancelAppointment.Location = new Point(144, 270);
+            btnCancelAppointment.Name = "btnCancelAppointment";
+            btnCancelAppointment.Size = new Size(173, 35);
+            btnCancelAppointment.TabIndex = 62;
+            btnCancelAppointment.Text = "Cancel Appointment";
+            btnCancelAppointment.UseVisualStyleBackColor = false;
+            btnCancelAppointment.Click += btnCancelAppointment_Click;
+            // 
+            // btnClearAppointment
+            // 
+            btnClearAppointment.BackColor = Color.WhiteSmoke;
+            btnClearAppointment.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
+            btnClearAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(214, 236, 220);
+            btnClearAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 247, 239);
+            btnClearAppointment.FlatStyle = FlatStyle.Flat;
+            btnClearAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClearAppointment.ForeColor = Color.Black;
+            btnClearAppointment.Location = new Point(8, 270);
+            btnClearAppointment.Name = "btnClearAppointment";
+            btnClearAppointment.Size = new Size(130, 35);
+            btnClearAppointment.TabIndex = 56;
+            btnClearAppointment.Text = "Clear";
+            btnClearAppointment.UseVisualStyleBackColor = false;
+            btnClearAppointment.Click += btnClearAppointment_Click;
+            // 
+            // btnSaveAppointment
+            // 
+            btnSaveAppointment.BackColor = Color.FromArgb(27, 122, 68);
+            btnSaveAppointment.FlatAppearance.BorderColor = Color.FromArgb(22, 101, 52);
+            btnSaveAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(17, 79, 41);
+            btnSaveAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(22, 101, 52);
+            btnSaveAppointment.FlatStyle = FlatStyle.Flat;
+            btnSaveAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSaveAppointment.ForeColor = Color.White;
+            btnSaveAppointment.Location = new Point(687, 270);
+            btnSaveAppointment.Name = "btnSaveAppointment";
+            btnSaveAppointment.Size = new Size(155, 35);
+            btnSaveAppointment.TabIndex = 61;
+            btnSaveAppointment.Text = "Save Appointment";
+            btnSaveAppointment.UseVisualStyleBackColor = false;
+            btnSaveAppointment.Click += btnSaveAppointment_Click;
+            // 
+            // btnRescheduleAppointment
+            // 
+            btnRescheduleAppointment.BackColor = Color.FromArgb(37, 99, 200);
+            btnRescheduleAppointment.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
+            btnRescheduleAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 62, 136);
+            btnRescheduleAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 80, 168);
+            btnRescheduleAppointment.FlatStyle = FlatStyle.Flat;
+            btnRescheduleAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnRescheduleAppointment.ForeColor = Color.White;
+            btnRescheduleAppointment.Location = new Point(551, 270);
+            btnRescheduleAppointment.Name = "btnRescheduleAppointment";
+            btnRescheduleAppointment.Size = new Size(130, 35);
+            btnRescheduleAppointment.TabIndex = 60;
+            btnRescheduleAppointment.Text = "Reschedule";
+            btnRescheduleAppointment.UseVisualStyleBackColor = false;
+            btnRescheduleAppointment.Click += btnRescheduleAppointment_Click;
+            // 
+            // dateTimePickerAppointmentTime
+            // 
+            dateTimePickerAppointmentTime.CalendarFont = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerAppointmentTime.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            dateTimePickerAppointmentTime.Format = DateTimePickerFormat.Custom;
+            dateTimePickerAppointmentTime.Location = new Point(572, 94);
+            dateTimePickerAppointmentTime.MinDate = new DateTime(2026, 12, 9, 0, 0, 0, 0);
+            dateTimePickerAppointmentTime.Name = "dateTimePickerAppointmentTime";
+            dateTimePickerAppointmentTime.ShowUpDown = true;
+            dateTimePickerAppointmentTime.Size = new Size(270, 27);
+            dateTimePickerAppointmentTime.TabIndex = 57;
             // 
             // txtAppointmentNotes
             // 
             txtAppointmentNotes.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtAppointmentNotes.ForeColor = SystemColors.ActiveBorder;
+            txtAppointmentNotes.ForeColor = SystemColors.WindowText;
             txtAppointmentNotes.Location = new Point(8, 207);
             txtAppointmentNotes.Multiline = true;
             txtAppointmentNotes.Name = "txtAppointmentNotes";
             txtAppointmentNotes.Size = new Size(834, 57);
             txtAppointmentNotes.TabIndex = 54;
-            txtAppointmentNotes.Text = "Optional e.g. follow-up visit, bring previous lab results";
             // 
             // label10
             // 
@@ -203,7 +325,7 @@
             // 
             label7.AutoSize = true;
             label7.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label7.Location = new Point(574, 74);
+            label7.Location = new Point(574, 73);
             label7.Name = "label7";
             label7.Size = new Size(39, 17);
             label7.TabIndex = 46;
@@ -213,15 +335,18 @@
             // 
             dateTimePickerAppointment.CalendarFont = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerAppointment.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePickerAppointment.Location = new Point(572, 39);
+            dateTimePickerAppointment.Location = new Point(572, 38);
+            dateTimePickerAppointment.MinDate = new DateTime(2026, 12, 9, 0, 0, 0, 0);
             dateTimePickerAppointment.Name = "dateTimePickerAppointment";
             dateTimePickerAppointment.Size = new Size(270, 27);
             dateTimePickerAppointment.TabIndex = 45;
             // 
             // cbAppointmentStatus
             // 
+            cbAppointmentStatus.DropDownStyle = ComboBoxStyle.DropDownList;
             cbAppointmentStatus.Font = new Font("Segoe UI", 11.25F);
             cbAppointmentStatus.FormattingEnabled = true;
+            cbAppointmentStatus.Items.AddRange(new object[] { "Scheduled", "Completed", "Cancelled" });
             cbAppointmentStatus.Location = new Point(398, 150);
             cbAppointmentStatus.Name = "cbAppointmentStatus";
             cbAppointmentStatus.Size = new Size(255, 28);
@@ -231,7 +356,7 @@
             // 
             label18.AutoSize = true;
             label18.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label18.Location = new Point(574, 19);
+            label18.Location = new Point(574, 18);
             label18.Name = "label18";
             label18.Size = new Size(37, 17);
             label18.TabIndex = 44;
@@ -241,7 +366,7 @@
             // 
             label5.AutoSize = true;
             label5.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label5.Location = new Point(267, 74);
+            label5.Location = new Point(165, 73);
             label5.Name = "label5";
             label5.Size = new Size(90, 17);
             label5.TabIndex = 43;
@@ -252,21 +377,11 @@
             txtAppointmentDoctorName.BackColor = Color.WhiteSmoke;
             txtAppointmentDoctorName.BorderStyle = BorderStyle.FixedSingle;
             txtAppointmentDoctorName.Font = new Font("Segoe UI", 11.25F);
-            txtAppointmentDoctorName.Location = new Point(266, 94);
+            txtAppointmentDoctorName.Location = new Point(164, 93);
             txtAppointmentDoctorName.Name = "txtAppointmentDoctorName";
             txtAppointmentDoctorName.ReadOnly = true;
-            txtAppointmentDoctorName.Size = new Size(299, 27);
+            txtAppointmentDoctorName.Size = new Size(270, 27);
             txtAppointmentDoctorName.TabIndex = 42;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label1.Location = new Point(20, 14);
-            label1.Name = "label1";
-            label1.Size = new Size(276, 30);
-            label1.TabIndex = 1;
-            label1.Text = "SCHEDULE APPOINTMENT";
             // 
             // label4
             // 
@@ -292,7 +407,7 @@
             // 
             label3.AutoSize = true;
             label3.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label3.Location = new Point(267, 19);
+            label3.Location = new Point(165, 18);
             label3.Name = "label3";
             label3.Size = new Size(92, 17);
             label3.TabIndex = 39;
@@ -303,11 +418,21 @@
             txtAppointmentPatientName.BackColor = Color.WhiteSmoke;
             txtAppointmentPatientName.BorderStyle = BorderStyle.FixedSingle;
             txtAppointmentPatientName.Font = new Font("Segoe UI", 11.25F);
-            txtAppointmentPatientName.Location = new Point(267, 39);
+            txtAppointmentPatientName.Location = new Point(165, 38);
             txtAppointmentPatientName.Name = "txtAppointmentPatientName";
             txtAppointmentPatientName.ReadOnly = true;
-            txtAppointmentPatientName.Size = new Size(299, 27);
+            txtAppointmentPatientName.Size = new Size(270, 27);
             txtAppointmentPatientName.TabIndex = 38;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label1.Location = new Point(20, 14);
+            label1.Name = "label1";
+            label1.Size = new Size(276, 30);
+            label1.TabIndex = 1;
+            label1.Text = "SCHEDULE APPOINTMENT";
             // 
             // panel2
             // 
@@ -323,109 +448,159 @@
             panel2.Controls.Add(btnDeleteAppointment);
             panel2.Location = new Point(8, 370);
             panel2.Name = "panel2";
-            panel2.Padding = new Padding(5, 5, 5, 5);
+            panel2.Padding = new Padding(5);
             panel2.Size = new Size(852, 285);
             panel2.TabIndex = 5;
             // 
-            // label26
+            // dataGridViewAppointmentList
             // 
-            label26.AutoSize = true;
-            label26.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label26.Location = new Point(20, 354);
-            label26.Name = "label26";
-            label26.Size = new Size(178, 30);
-            label26.TabIndex = 2;
-            label26.Text = "APPOINTMENTS";
+            dataGridViewAppointmentList.AllowUserToAddRows = false;
+            dataGridViewAppointmentList.AllowUserToDeleteRows = false;
+            dataGridViewAppointmentList.BackgroundColor = Color.FromArgb(247, 251, 248);
+            dataGridViewAppointmentList.BorderStyle = BorderStyle.None;
+            dataGridViewAppointmentList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridViewAppointmentList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewAppointmentList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewAppointmentList.Columns.AddRange(new DataGridViewColumn[] { colPatientNo, colPatientName, colDoctorNo, colDoctorName, colSpecialization, colDate, colTime, colStatus, colNotes });
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGridViewAppointmentList.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewAppointmentList.EnableHeadersVisualStyles = false;
+            dataGridViewAppointmentList.GridColor = Color.Silver;
+            dataGridViewAppointmentList.Location = new Point(8, 69);
+            dataGridViewAppointmentList.MultiSelect = false;
+            dataGridViewAppointmentList.Name = "dataGridViewAppointmentList";
+            dataGridViewAppointmentList.ReadOnly = true;
+            dataGridViewAppointmentList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewAppointmentList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewAppointmentList.RowHeadersVisible = false;
+            dataGridViewAppointmentList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewAppointmentList.Size = new Size(834, 206);
+            dataGridViewAppointmentList.TabIndex = 55;
+            dataGridViewAppointmentList.CellClick += dataGridViewAppointmentList_CellClick;
             // 
-            // dateTimePicker1
+            // colPatientNo
             // 
-            dateTimePicker1.CalendarFont = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePicker1.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            dateTimePicker1.Format = DateTimePickerFormat.Time;
-            dateTimePicker1.Location = new Point(572, 95);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(270, 27);
-            dateTimePicker1.TabIndex = 57;
+            colPatientNo.DataPropertyName = "patient_no";
+            colPatientNo.HeaderText = "Patient ID No.";
+            colPatientNo.Name = "colPatientNo";
+            colPatientNo.ReadOnly = true;
             // 
-            // btnRescheduleAppointment
+            // colPatientName
             // 
-            btnRescheduleAppointment.BackColor = Color.FromArgb(37, 99, 200);
-            btnRescheduleAppointment.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
-            btnRescheduleAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 62, 136);
-            btnRescheduleAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 80, 168);
-            btnRescheduleAppointment.FlatStyle = FlatStyle.Flat;
-            btnRescheduleAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnRescheduleAppointment.ForeColor = Color.White;
-            btnRescheduleAppointment.Location = new Point(551, 270);
-            btnRescheduleAppointment.Name = "btnRescheduleAppointment";
-            btnRescheduleAppointment.Size = new Size(130, 35);
-            btnRescheduleAppointment.TabIndex = 60;
-            btnRescheduleAppointment.Text = "Reschedule";
-            btnRescheduleAppointment.UseVisualStyleBackColor = false;
+            colPatientName.DataPropertyName = "patient_name";
+            colPatientName.HeaderText = "Patient Name";
+            colPatientName.Name = "colPatientName";
+            colPatientName.ReadOnly = true;
             // 
-            // btnSaveAppointment
+            // colDoctorNo
             // 
-            btnSaveAppointment.BackColor = Color.FromArgb(27, 122, 68);
-            btnSaveAppointment.FlatAppearance.BorderColor = Color.FromArgb(22, 101, 52);
-            btnSaveAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(17, 79, 41);
-            btnSaveAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(22, 101, 52);
-            btnSaveAppointment.FlatStyle = FlatStyle.Flat;
-            btnSaveAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSaveAppointment.ForeColor = Color.White;
-            btnSaveAppointment.Location = new Point(687, 270);
-            btnSaveAppointment.Name = "btnSaveAppointment";
-            btnSaveAppointment.Size = new Size(155, 35);
-            btnSaveAppointment.TabIndex = 61;
-            btnSaveAppointment.Text = "Save Appointment";
-            btnSaveAppointment.UseVisualStyleBackColor = false;
+            colDoctorNo.DataPropertyName = "doctor_no";
+            colDoctorNo.HeaderText = "Doctor ID No.";
+            colDoctorNo.Name = "colDoctorNo";
+            colDoctorNo.ReadOnly = true;
             // 
-            // btnClearAppointment
+            // colDoctorName
             // 
-            btnClearAppointment.BackColor = Color.WhiteSmoke;
-            btnClearAppointment.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
-            btnClearAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(214, 236, 220);
-            btnClearAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 247, 239);
-            btnClearAppointment.FlatStyle = FlatStyle.Flat;
-            btnClearAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClearAppointment.ForeColor = Color.Black;
-            btnClearAppointment.Location = new Point(8, 270);
-            btnClearAppointment.Name = "btnClearAppointment";
-            btnClearAppointment.Size = new Size(130, 35);
-            btnClearAppointment.TabIndex = 56;
-            btnClearAppointment.Text = "Clear";
-            btnClearAppointment.UseVisualStyleBackColor = false;
+            colDoctorName.DataPropertyName = "doctor_name";
+            colDoctorName.HeaderText = "Doctor Name";
+            colDoctorName.Name = "colDoctorName";
+            colDoctorName.ReadOnly = true;
             // 
-            // btnCancelAppointment
+            // colSpecialization
             // 
-            btnCancelAppointment.BackColor = Color.FromArgb(201, 60, 60);
-            btnCancelAppointment.FlatAppearance.BorderColor = Color.FromArgb(176, 40, 40);
-            btnCancelAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(145, 30, 30);
-            btnCancelAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(176, 40, 40);
-            btnCancelAppointment.FlatStyle = FlatStyle.Flat;
-            btnCancelAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnCancelAppointment.ForeColor = Color.White;
-            btnCancelAppointment.Location = new Point(144, 270);
-            btnCancelAppointment.Name = "btnCancelAppointment";
-            btnCancelAppointment.Size = new Size(173, 35);
-            btnCancelAppointment.TabIndex = 62;
-            btnCancelAppointment.Text = "Cancel Appointment";
-            btnCancelAppointment.UseVisualStyleBackColor = false;
+            colSpecialization.DataPropertyName = "specialization";
+            colSpecialization.HeaderText = "Specialization";
+            colSpecialization.Name = "colSpecialization";
+            colSpecialization.ReadOnly = true;
             // 
-            // btnDeleteAppointment
+            // colDate
             // 
-            btnDeleteAppointment.BackColor = Color.FromArgb(201, 60, 60);
-            btnDeleteAppointment.FlatAppearance.BorderColor = Color.FromArgb(176, 40, 40);
-            btnDeleteAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(145, 30, 30);
-            btnDeleteAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(176, 40, 40);
-            btnDeleteAppointment.FlatStyle = FlatStyle.Flat;
-            btnDeleteAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDeleteAppointment.ForeColor = Color.White;
-            btnDeleteAppointment.Location = new Point(740, 36);
-            btnDeleteAppointment.Name = "btnDeleteAppointment";
-            btnDeleteAppointment.Size = new Size(102, 27);
-            btnDeleteAppointment.TabIndex = 40;
-            btnDeleteAppointment.Text = "Delete";
-            btnDeleteAppointment.UseVisualStyleBackColor = false;
+            colDate.DataPropertyName = "appointment_date";
+            colDate.HeaderText = "Date";
+            colDate.Name = "colDate";
+            colDate.ReadOnly = true;
+            // 
+            // colTime
+            // 
+            colTime.DataPropertyName = "appointment_time";
+            colTime.HeaderText = "Time";
+            colTime.Name = "colTime";
+            colTime.ReadOnly = true;
+            // 
+            // colStatus
+            // 
+            colStatus.DataPropertyName = "status";
+            colStatus.HeaderText = "Status";
+            colStatus.Name = "colStatus";
+            colStatus.ReadOnly = true;
+            // 
+            // colNotes
+            // 
+            colNotes.DataPropertyName = "notes";
+            colNotes.HeaderText = "Notes";
+            colNotes.Name = "colNotes";
+            colNotes.ReadOnly = true;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label11.Location = new Point(293, 16);
+            label11.Name = "label11";
+            label11.Size = new Size(205, 17);
+            label11.TabIndex = 54;
+            label11.Text = "Keyword (e.g. P-0001 or Santos)";
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label6.Location = new Point(11, 16);
+            label6.Name = "label6";
+            label6.Size = new Size(71, 17);
+            label6.TabIndex = 53;
+            label6.Text = "Search By:";
+            // 
+            // txtAppointmentSearchKeyword
+            // 
+            txtAppointmentSearchKeyword.BorderStyle = BorderStyle.FixedSingle;
+            txtAppointmentSearchKeyword.Font = new Font("Segoe UI", 11.25F);
+            txtAppointmentSearchKeyword.Location = new Point(293, 36);
+            txtAppointmentSearchKeyword.Name = "txtAppointmentSearchKeyword";
+            txtAppointmentSearchKeyword.Size = new Size(358, 27);
+            txtAppointmentSearchKeyword.TabIndex = 52;
+            txtAppointmentSearchKeyword.TextChanged += txtAppointmentSearchKeyword_TextChanged;
+            // 
+            // cbAppointmentSearchby
+            // 
+            cbAppointmentSearchby.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbAppointmentSearchby.Font = new Font("Segoe UI", 11.25F);
+            cbAppointmentSearchby.FormattingEnabled = true;
+            cbAppointmentSearchby.Items.AddRange(new object[] { "Patient Name", "Doctor Name", "Patient ID No.", "Doctor ID No.", "Date", "Time", "Status" });
+            cbAppointmentSearchby.Location = new Point(8, 36);
+            cbAppointmentSearchby.Name = "cbAppointmentSearchby";
+            cbAppointmentSearchby.Size = new Size(279, 28);
+            cbAppointmentSearchby.TabIndex = 44;
+            cbAppointmentSearchby.SelectedIndexChanged += cbAppointmentSearchby_SelectedIndexChanged;
             // 
             // btnAppointmentClear
             // 
@@ -442,107 +617,34 @@
             btnAppointmentClear.TabIndex = 43;
             btnAppointmentClear.Text = "Clear";
             btnAppointmentClear.UseVisualStyleBackColor = false;
+            btnAppointmentClear.Click += btnAppointmentClear_Click;
             // 
-            // cbAppointmentSearchby
+            // btnDeleteAppointment
             // 
-            cbAppointmentSearchby.Font = new Font("Segoe UI", 11.25F);
-            cbAppointmentSearchby.FormattingEnabled = true;
-            cbAppointmentSearchby.Location = new Point(8, 36);
-            cbAppointmentSearchby.Name = "cbAppointmentSearchby";
-            cbAppointmentSearchby.Size = new Size(279, 28);
-            cbAppointmentSearchby.TabIndex = 44;
+            btnDeleteAppointment.BackColor = Color.FromArgb(201, 60, 60);
+            btnDeleteAppointment.FlatAppearance.BorderColor = Color.FromArgb(176, 40, 40);
+            btnDeleteAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(145, 30, 30);
+            btnDeleteAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(176, 40, 40);
+            btnDeleteAppointment.FlatStyle = FlatStyle.Flat;
+            btnDeleteAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDeleteAppointment.ForeColor = Color.White;
+            btnDeleteAppointment.Location = new Point(740, 36);
+            btnDeleteAppointment.Name = "btnDeleteAppointment";
+            btnDeleteAppointment.Size = new Size(102, 27);
+            btnDeleteAppointment.TabIndex = 40;
+            btnDeleteAppointment.Text = "Delete";
+            btnDeleteAppointment.UseVisualStyleBackColor = false;
+            btnDeleteAppointment.Click += btnDeleteAppointment_Click;
             // 
-            // txtAppointmentSearchKeyword
+            // label26
             // 
-            txtAppointmentSearchKeyword.BorderStyle = BorderStyle.FixedSingle;
-            txtAppointmentSearchKeyword.Font = new Font("Segoe UI", 11.25F);
-            txtAppointmentSearchKeyword.Location = new Point(293, 36);
-            txtAppointmentSearchKeyword.Name = "txtAppointmentSearchKeyword";
-            txtAppointmentSearchKeyword.Size = new Size(358, 27);
-            txtAppointmentSearchKeyword.TabIndex = 52;
-            // 
-            // label6
-            // 
-            label6.AutoSize = true;
-            label6.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label6.Location = new Point(11, 16);
-            label6.Name = "label6";
-            label6.Size = new Size(71, 17);
-            label6.TabIndex = 53;
-            label6.Text = "Search By:";
-            // 
-            // label11
-            // 
-            label11.AutoSize = true;
-            label11.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label11.Location = new Point(293, 16);
-            label11.Name = "label11";
-            label11.Size = new Size(205, 17);
-            label11.TabIndex = 54;
-            label11.Text = "Keyword (e.g. P-0001 or Santos)";
-            // 
-            // dataGridViewAppointmentList
-            // 
-            dataGridViewAppointmentList.BackgroundColor = Color.FromArgb(247, 251, 248);
-            dataGridViewAppointmentList.BorderStyle = BorderStyle.None;
-            dataGridViewAppointmentList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle7.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle7.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle7.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle7.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle7.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = DataGridViewTriState.True;
-            dataGridViewAppointmentList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
-            dataGridViewAppointmentList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewAppointmentList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
-            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = Color.White;
-            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle8.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle8.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
-            dataGridViewAppointmentList.DefaultCellStyle = dataGridViewCellStyle8;
-            dataGridViewAppointmentList.EnableHeadersVisualStyles = false;
-            dataGridViewAppointmentList.GridColor = Color.Silver;
-            dataGridViewAppointmentList.Location = new Point(8, 69);
-            dataGridViewAppointmentList.Name = "dataGridViewAppointmentList";
-            dataGridViewAppointmentList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle9.BackColor = Color.White;
-            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle9.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewAppointmentList.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
-            dataGridViewAppointmentList.RowHeadersVisible = false;
-            dataGridViewAppointmentList.Size = new Size(834, 206);
-            dataGridViewAppointmentList.TabIndex = 55;
-            // 
-            // Username
-            // 
-            Username.HeaderText = "Username";
-            Username.Name = "Username";
-            Username.Width = 120;
-            // 
-            // FullName
-            // 
-            FullName.HeaderText = "Full Name";
-            FullName.Name = "FullName";
-            FullName.Width = 300;
-            // 
-            // Role
-            // 
-            Role.HeaderText = "Role";
-            Role.Name = "Role";
-            Role.Width = 150;
-            // 
-            // Status
-            // 
-            Status.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Status.HeaderText = "Status";
-            Status.Name = "Status";
+            label26.AutoSize = true;
+            label26.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            label26.Location = new Point(20, 354);
+            label26.Name = "label26";
+            label26.Size = new Size(178, 30);
+            label26.TabIndex = 2;
+            label26.Text = "APPOINTMENTS";
             // 
             // ucAppointments
             // 
@@ -554,7 +656,7 @@
             Controls.Add(label1);
             Controls.Add(panel1);
             Name = "ucAppointments";
-            Padding = new Padding(5, 5, 5, 5);
+            Padding = new Padding(5);
             Size = new Size(868, 663);
             Load += ucAppointments_Load;
             panel1.ResumeLayout(false);
@@ -587,9 +689,7 @@
         private Label label26;
         private TextBox txtAppointmentNotes;
         private Label label10;
-        private ComboBox cbAppointmentDoctorIDNo;
-        private ComboBox cbAppointmentPatientIDNo;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dateTimePickerAppointmentTime;
         private Button btnRescheduleAppointment;
         private Button btnSaveAppointment;
         private Button btnClearAppointment;
@@ -601,9 +701,18 @@
         private Label label11;
         private Label label6;
         private DataGridView dataGridViewAppointmentList;
-        private DataGridViewTextBoxColumn Username;
-        private DataGridViewTextBoxColumn FullName;
-        private DataGridViewTextBoxColumn Role;
-        private DataGridViewTextBoxColumn Status;
+        private Button btnSelectDoctor;
+        private Button btnSelectPatient;
+        private TextBox txtDoctorID;
+        private TextBox txtPatientID;
+        private DataGridViewTextBoxColumn colPatientNo;
+        private DataGridViewTextBoxColumn colPatientName;
+        private DataGridViewTextBoxColumn colDoctorNo;
+        private DataGridViewTextBoxColumn colDoctorName;
+        private DataGridViewTextBoxColumn colSpecialization;
+        private DataGridViewTextBoxColumn colDate;
+        private DataGridViewTextBoxColumn colTime;
+        private DataGridViewTextBoxColumn colStatus;
+        private DataGridViewTextBoxColumn colNotes;
     }
 }

@@ -45,11 +45,11 @@
             label1 = new Label();
             label27 = new Label();
             panel1 = new Panel();
+            btnCancelEditUser = new Button();
+            btnSaveEditUser = new Button();
             cbUsername = new ComboBox();
             label10 = new Label();
             cbStatus = new ComboBox();
-            btnCancelEditUser = new Button();
-            btnSaveEditUser = new Button();
             panel1.SuspendLayout();
             SuspendLayout();
             // 
@@ -130,11 +130,11 @@
             // 
             // txtFirstName
             // 
-            this.txtFirstName.Font = new Font("Segoe UI", 11.25F);
-            this.txtFirstName.Location = new Point(13, 193);
-            this.txtFirstName.Name = "txtFirstName";
-            this.txtFirstName.Size = new Size(176, 27);
-            this.txtFirstName.TabIndex = 42;
+            txtFirstName.Font = new Font("Segoe UI", 11.25F);
+            txtFirstName.Location = new Point(13, 193);
+            txtFirstName.Name = "txtFirstName";
+            txtFirstName.Size = new Size(176, 27);
+            txtFirstName.TabIndex = 42;
             // 
             // label4
             // 
@@ -168,19 +168,19 @@
             // 
             // txtConfirmPassword
             // 
-            this.txtConfirmPassword.Font = new Font("Segoe UI", 11.25F);
-            this.txtConfirmPassword.Location = new Point(286, 96);
-            this.txtConfirmPassword.Name = "txtConfirmPassword";
-            this.txtConfirmPassword.Size = new Size(267, 27);
-            this.txtConfirmPassword.TabIndex = 38;
+            txtConfirmPassword.Font = new Font("Segoe UI", 11.25F);
+            txtConfirmPassword.Location = new Point(286, 96);
+            txtConfirmPassword.Name = "txtConfirmPassword";
+            txtConfirmPassword.Size = new Size(267, 27);
+            txtConfirmPassword.TabIndex = 38;
             // 
             // txtPassword
             // 
-            this.txtPassword.Font = new Font("Segoe UI", 11.25F);
-            this.txtPassword.Location = new Point(13, 96);
-            this.txtPassword.Name = "txtPassword";
-            this.txtPassword.Size = new Size(267, 27);
-            this.txtPassword.TabIndex = 36;
+            txtPassword.Font = new Font("Segoe UI", 11.25F);
+            txtPassword.Location = new Point(13, 96);
+            txtPassword.Name = "txtPassword";
+            txtPassword.Size = new Size(267, 27);
+            txtPassword.TabIndex = 36;
             // 
             // label1
             // 
@@ -217,12 +217,12 @@
             panel1.Controls.Add(label5);
             panel1.Controls.Add(txtLastname);
             panel1.Controls.Add(txtMiddleName);
-            panel1.Controls.Add(this.txtFirstName);
+            panel1.Controls.Add(txtFirstName);
             panel1.Controls.Add(label4);
             panel1.Controls.Add(label3);
             panel1.Controls.Add(label2);
-            panel1.Controls.Add(this.txtConfirmPassword);
-            panel1.Controls.Add(this.txtPassword);
+            panel1.Controls.Add(txtConfirmPassword);
+            panel1.Controls.Add(txtPassword);
             panel1.Controls.Add(label1);
             panel1.Controls.Add(label27);
             panel1.Location = new Point(8, 21);
@@ -230,34 +230,6 @@
             panel1.Padding = new Padding(10, 3, 10, 3);
             panel1.Size = new Size(568, 328);
             panel1.TabIndex = 28;
-            // 
-            // cbUsername
-            // 
-            cbUsername.Font = new Font("Segoe UI", 11.25F);
-            cbUsername.FormattingEnabled = true;
-            cbUsername.Location = new Point(13, 38);
-            cbUsername.Name = "cbUsername";
-            cbUsername.Size = new Size(540, 28);
-            cbUsername.TabIndex = 73;
-            // 
-            // label10
-            // 
-            label10.AutoSize = true;
-            label10.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
-            label10.Location = new Point(286, 232);
-            label10.Name = "label10";
-            label10.Size = new Size(46, 17);
-            label10.TabIndex = 72;
-            label10.Text = "Status";
-            // 
-            // cbStatus
-            // 
-            cbStatus.Font = new Font("Segoe UI", 11.25F);
-            cbStatus.FormattingEnabled = true;
-            cbStatus.Location = new Point(286, 252);
-            cbStatus.Name = "cbStatus";
-            cbStatus.Size = new Size(267, 28);
-            cbStatus.TabIndex = 71;
             // 
             // btnCancelEditUser
             // 
@@ -286,6 +258,34 @@
             btnSaveEditUser.TabIndex = 74;
             btnSaveEditUser.Text = "Save";
             btnSaveEditUser.UseVisualStyleBackColor = false;
+            // 
+            // cbUsername
+            // 
+            cbUsername.Font = new Font("Segoe UI", 11.25F);
+            cbUsername.FormattingEnabled = true;
+            cbUsername.Location = new Point(13, 38);
+            cbUsername.Name = "cbUsername";
+            cbUsername.Size = new Size(540, 28);
+            cbUsername.TabIndex = 73;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold);
+            label10.Location = new Point(286, 232);
+            label10.Name = "label10";
+            label10.Size = new Size(46, 17);
+            label10.TabIndex = 72;
+            label10.Text = "Status";
+            // 
+            // cbStatus
+            // 
+            cbStatus.Font = new Font("Segoe UI", 11.25F);
+            cbStatus.FormattingEnabled = true;
+            cbStatus.Location = new Point(286, 252);
+            cbStatus.Name = "cbStatus";
+            cbStatus.Size = new Size(267, 28);
+            cbStatus.TabIndex = 71;
             // 
             // FrmEditUser
             // 

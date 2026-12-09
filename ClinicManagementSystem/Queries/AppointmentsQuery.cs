@@ -16,19 +16,19 @@ namespace ClinicManagementSystem.Queries
     public static class AppointmentsQuery
     {
         // 9:30 AM style text from the TIME column (sorting is still done on the real time).
-        private const string TimeText = "LTRIM(RIGHT(CONVERT(VARCHAR(20), CAST(a.appointment_time AS DATETIME), 100), 7))";
+        internal const string TimeText = "LTRIM(RIGHT(CONVERT(VARCHAR(20), CAST(a.appointment_time AS DATETIME), 100), 7))";
 
         private const string ListSelect = @"
 SELECT a.appointment_id,
-       p.patient_no  AS [Patient ID No.],
-       CONCAT_WS(' ', p.first_name, p.middle_name, p.last_name) AS [Patient Name],
-       d.doctor_no   AS [Doctor ID No.],
-       CONCAT_WS(' ', d.first_name, d.middle_name, d.last_name) AS [Doctor Name],
-       d.specialization AS [Specialization],
-       a.appointment_date AS [Date],
-       " + TimeText + @" AS [Time],
-       a.status AS [Status],
-       a.notes  AS [Notes]
+       p.patient_no,
+       CONCAT_WS(' ', p.first_name, p.middle_name, p.last_name) AS patient_name,
+       d.doctor_no,
+       CONCAT_WS(' ', d.first_name, d.middle_name, d.last_name) AS doctor_name,
+       d.specialization,
+       a.appointment_date,
+       " + TimeText + @" AS appointment_time,
+       a.status,
+       a.notes
 FROM Appointments a
 INNER JOIN Patients p ON p.patient_id = a.patient_id
 INNER JOIN Doctors  d ON d.doctor_id  = a.doctor_id
@@ -267,7 +267,7 @@ WHERE appointment_id = @AppointmentId AND deleted_at IS NULL";
         }
 
         // helpers--
-        private static string NameCondition(string alias)
+        internal static string NameCondition(string alias)
         {
             return $@"(CONCAT_WS(' ', {alias}.first_name, {alias}.middle_name, {alias}.last_name) LIKE @Keyword ESCAPE '\'
                     OR CONCAT_WS(' ', {alias}.first_name, {alias}.last_name) LIKE @Keyword ESCAPE '\'

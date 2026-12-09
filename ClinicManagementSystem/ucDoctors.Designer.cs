@@ -29,8 +29,9 @@
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             txtDoctorEmailAddress = new TextBox();
             cbDoctorGender = new ComboBox();
             dateTimePickerDoctorDateOfBirth = new DateTimePicker();
@@ -107,14 +108,17 @@
             // 
             txtDoctorEmailAddress.Font = new Font("Segoe UI", 11.25F);
             txtDoctorEmailAddress.Location = new Point(8, 286);
+            txtDoctorEmailAddress.MaxLength = 255;
             txtDoctorEmailAddress.Name = "txtDoctorEmailAddress";
             txtDoctorEmailAddress.Size = new Size(260, 27);
             txtDoctorEmailAddress.TabIndex = 34;
             // 
             // cbDoctorGender
             // 
+            cbDoctorGender.DropDownStyle = ComboBoxStyle.DropDownList;
             cbDoctorGender.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cbDoctorGender.FormattingEnabled = true;
+            cbDoctorGender.Items.AddRange(new object[] { "Male", "Female" });
             cbDoctorGender.Location = new Point(208, 229);
             cbDoctorGender.Name = "cbDoctorGender";
             cbDoctorGender.Size = new Size(194, 28);
@@ -126,15 +130,18 @@
             dateTimePickerDoctorDateOfBirth.Font = new Font("Segoe UI Semilight", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerDoctorDateOfBirth.Format = DateTimePickerFormat.Short;
             dateTimePickerDoctorDateOfBirth.Location = new Point(8, 229);
-            dateTimePickerDoctorDateOfBirth.MaxDate = new DateTime(2026, 12, 12, 0, 0, 0, 0);
+            dateTimePickerDoctorDateOfBirth.MaxDate = new DateTime(2026, 12, 9, 0, 0, 0, 0);
+            dateTimePickerDoctorDateOfBirth.MinDate = new DateTime(1900, 1, 1, 0, 0, 0, 0);
             dateTimePickerDoctorDateOfBirth.Name = "dateTimePickerDoctorDateOfBirth";
             dateTimePickerDoctorDateOfBirth.Size = new Size(198, 29);
             dateTimePickerDoctorDateOfBirth.TabIndex = 33;
+            dateTimePickerDoctorDateOfBirth.Value = new DateTime(2026, 12, 9, 0, 0, 0, 0);
             // 
             // txtDoctorPersonalLandlineNumber
             // 
             txtDoctorPersonalLandlineNumber.Font = new Font("Segoe UI", 11.25F);
             txtDoctorPersonalLandlineNumber.Location = new Point(609, 229);
+            txtDoctorPersonalLandlineNumber.MaxLength = 20;
             txtDoctorPersonalLandlineNumber.Name = "txtDoctorPersonalLandlineNumber";
             txtDoctorPersonalLandlineNumber.Size = new Size(196, 27);
             txtDoctorPersonalLandlineNumber.TabIndex = 30;
@@ -143,6 +150,7 @@
             // 
             txtDoctorPersonalMobileNumber.Font = new Font("Segoe UI", 11.25F);
             txtDoctorPersonalMobileNumber.Location = new Point(408, 229);
+            txtDoctorPersonalMobileNumber.MaxLength = 20;
             txtDoctorPersonalMobileNumber.Name = "txtDoctorPersonalMobileNumber";
             txtDoctorPersonalMobileNumber.Size = new Size(195, 27);
             txtDoctorPersonalMobileNumber.TabIndex = 28;
@@ -151,6 +159,7 @@
             // 
             txtDoctorZipCode.Font = new Font("Segoe UI", 11.25F);
             txtDoctorZipCode.Location = new Point(610, 146);
+            txtDoctorZipCode.MaxLength = 20;
             txtDoctorZipCode.Name = "txtDoctorZipCode";
             txtDoctorZipCode.Size = new Size(195, 27);
             txtDoctorZipCode.TabIndex = 20;
@@ -159,6 +168,7 @@
             // 
             txtDoctorCityProvince.Font = new Font("Segoe UI", 11.25F);
             txtDoctorCityProvince.Location = new Point(408, 146);
+            txtDoctorCityProvince.MaxLength = 100;
             txtDoctorCityProvince.Name = "txtDoctorCityProvince";
             txtDoctorCityProvince.Size = new Size(195, 27);
             txtDoctorCityProvince.TabIndex = 18;
@@ -167,6 +177,7 @@
             // 
             txtDoctorMunicipality.Font = new Font("Segoe UI", 11.25F);
             txtDoctorMunicipality.Location = new Point(208, 146);
+            txtDoctorMunicipality.MaxLength = 100;
             txtDoctorMunicipality.Name = "txtDoctorMunicipality";
             txtDoctorMunicipality.Size = new Size(194, 27);
             txtDoctorMunicipality.TabIndex = 16;
@@ -175,6 +186,7 @@
             // 
             txtDoctorHouseNo.Font = new Font("Segoe UI", 11.25F);
             txtDoctorHouseNo.Location = new Point(8, 146);
+            txtDoctorHouseNo.MaxLength = 255;
             txtDoctorHouseNo.Name = "txtDoctorHouseNo";
             txtDoctorHouseNo.Size = new Size(194, 27);
             txtDoctorHouseNo.TabIndex = 14;
@@ -183,6 +195,7 @@
             // 
             txtDoctorLastName.Font = new Font("Segoe UI", 11.25F);
             txtDoctorLastName.Location = new Point(610, 63);
+            txtDoctorLastName.MaxLength = 100;
             txtDoctorLastName.Name = "txtDoctorLastName";
             txtDoctorLastName.Size = new Size(195, 27);
             txtDoctorLastName.TabIndex = 9;
@@ -191,6 +204,7 @@
             // 
             txtDoctorMiddleName.Font = new Font("Segoe UI", 11.25F);
             txtDoctorMiddleName.Location = new Point(408, 63);
+            txtDoctorMiddleName.MaxLength = 100;
             txtDoctorMiddleName.Name = "txtDoctorMiddleName";
             txtDoctorMiddleName.Size = new Size(195, 27);
             txtDoctorMiddleName.TabIndex = 7;
@@ -199,6 +213,7 @@
             // 
             txtDoctorFirstName.Font = new Font("Segoe UI", 11.25F);
             txtDoctorFirstName.Location = new Point(208, 63);
+            txtDoctorFirstName.MaxLength = 100;
             txtDoctorFirstName.Name = "txtDoctorFirstName";
             txtDoctorFirstName.Size = new Size(194, 27);
             txtDoctorFirstName.TabIndex = 5;
@@ -207,6 +222,7 @@
             // 
             txtDoctorLicenseNumber.Font = new Font("Segoe UI", 11.25F);
             txtDoctorLicenseNumber.Location = new Point(543, 286);
+            txtDoctorLicenseNumber.MaxLength = 100;
             txtDoctorLicenseNumber.Name = "txtDoctorLicenseNumber";
             txtDoctorLicenseNumber.Size = new Size(262, 27);
             txtDoctorLicenseNumber.TabIndex = 46;
@@ -215,6 +231,7 @@
             // 
             txtDoctorSpecialization.Font = new Font("Segoe UI", 11.25F);
             txtDoctorSpecialization.Location = new Point(274, 286);
+            txtDoctorSpecialization.MaxLength = 100;
             txtDoctorSpecialization.Name = "txtDoctorSpecialization";
             txtDoctorSpecialization.Size = new Size(262, 27);
             txtDoctorSpecialization.TabIndex = 45;
@@ -264,8 +281,10 @@
             // 
             // cbDoctorSearchby
             // 
+            cbDoctorSearchby.DropDownStyle = ComboBoxStyle.DropDownList;
             cbDoctorSearchby.Font = new Font("Segoe UI", 11.25F);
             cbDoctorSearchby.FormattingEnabled = true;
+            cbDoctorSearchby.Items.AddRange(new object[] { "Doctor ID No.", "First Name", "Middle Name", "Last Name", "Complete Name", "Specialization", "License No." });
             cbDoctorSearchby.Location = new Point(11, 36);
             cbDoctorSearchby.Name = "cbDoctorSearchby";
             cbDoctorSearchby.Size = new Size(217, 28);
@@ -327,6 +346,8 @@
             // 
             // dataGridViewDoctorList
             // 
+            dataGridViewDoctorList.AllowUserToAddRows = false;
+            dataGridViewDoctorList.AllowUserToDeleteRows = false;
             dataGridViewDoctorList.BackgroundColor = Color.FromArgb(247, 251, 248);
             dataGridViewDoctorList.BorderStyle = BorderStyle.None;
             dataGridViewDoctorList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
@@ -340,27 +361,30 @@
             dataGridViewDoctorList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewDoctorList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewDoctorList.Columns.AddRange(new DataGridViewColumn[] { colDoctorNo, colFirstName, colMiddleName, colLastName, colGender, colDateOfBirth, colLicenseNo, colSpecialization, colMobile, colLandline, colEmail, colAddress });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridViewDoctorList.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dataGridViewDoctorList.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridViewDoctorList.EnableHeadersVisualStyles = false;
             dataGridViewDoctorList.GridColor = Color.Silver;
             dataGridViewDoctorList.Location = new Point(8, 38);
+            dataGridViewDoctorList.MultiSelect = false;
             dataGridViewDoctorList.Name = "dataGridViewDoctorList";
+            dataGridViewDoctorList.ReadOnly = true;
             dataGridViewDoctorList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewDoctorList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewDoctorList.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dataGridViewDoctorList.RowHeadersVisible = false;
+            dataGridViewDoctorList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewDoctorList.Size = new Size(800, 171);
             dataGridViewDoctorList.TabIndex = 35;
             dataGridViewDoctorList.CellClick += dataGridViewDoctorList_CellClick;
@@ -766,6 +790,8 @@
             // colDateOfBirth
             // 
             colDateOfBirth.DataPropertyName = "date_of_birth";
+            dataGridViewCellStyle2.Format = "yyyy-MM-dd";
+            colDateOfBirth.DefaultCellStyle = dataGridViewCellStyle2;
             colDateOfBirth.HeaderText = "Date of Birth";
             colDateOfBirth.Name = "colDateOfBirth";
             colDateOfBirth.ReadOnly = true;
@@ -773,7 +799,7 @@
             // colLicenseNo
             // 
             colLicenseNo.DataPropertyName = "license_number";
-            colLicenseNo.HeaderText = "Liscence No.";
+            colLicenseNo.HeaderText = "License No.";
             colLicenseNo.Name = "colLicenseNo";
             colLicenseNo.ReadOnly = true;
             colLicenseNo.Width = 120;

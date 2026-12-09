@@ -23,40 +23,8 @@ namespace ClinicManagementSystem
 
         private void SetupControls()
         {
-            // limit = database
-            txtPatientFirstName.MaxLength = 100;
-            txtPatientMiddleName.MaxLength = 100;
-            txtPatientLastName.MaxLength = 100;
-            txtPatientEmail.MaxLength = 255;
-            txtPatientPersonalMobileNumber.MaxLength = 20;
-            txtPatientPersonalLandlineNumber.MaxLength = 20;
-            txtPatientHouseNo.MaxLength = 255;
-            txtPatientMunicipality.MaxLength = 100;
-            txtPatientCityProvince.MaxLength = 100;
-            txtPatientZipCode.MaxLength = 20;
-            txtPatientGuardianName.MaxLength = 255;
-            txtPatientGuardianCompleteAddress.MaxLength = 255;
-            txtPatientGuardianMobileNumber.MaxLength = 20;
-            txtPatientGuardianLandlineNumber.MaxLength = 20;
-
-            cbPatientGender.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbPatientGender.Items.AddRange(new object[] { "Male", "Female", "Other" });
-
-            cbPatientSearchby.DropDownStyle = ComboBoxStyle.DropDownList;
-            cbPatientSearchby.Items.AddRange(new object[]
-            {
-                "Patient ID No.", "First Name", "Middle Name", "Last Name", "Complete Name"
-            });
             cbPatientSearchby.SelectedIndex = 0;
-
-            dateTimePickerPatientDateOfBirth.MaxDate = DateTime.Today;
-
-            dataGridViewPatientList.ReadOnly = true;
-            dataGridViewPatientList.AllowUserToAddRows = false;
-            dataGridViewPatientList.AllowUserToDeleteRows = false;
-            dataGridViewPatientList.MultiSelect = false;
-            dataGridViewPatientList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewPatientList.AutoGenerateColumns = false; // columns are made in the Designer (DataPropertyName)
+            dataGridViewPatientList.AutoGenerateColumns = false;
         }
 
         private void ucPatients_Load(object? sender, EventArgs e)
@@ -247,7 +215,7 @@ namespace ClinicManagementSystem
         {
             selectedPatientId = null;
 
-            txtboxPatientIDNo.Text = "(auto-generated)";
+            txtboxPatientIDNo.Text = "-auto-generated-";
             txtPatientFirstName.Clear();
             txtPatientMiddleName.Clear();
             txtPatientLastName.Clear();

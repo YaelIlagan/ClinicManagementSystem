@@ -28,9 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle11 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle12 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle10 = new DataGridViewCellStyle();
             cbMedicalRecordSearchby = new ComboBox();
             txtMedicalRecordSearchKeyword = new TextBox();
             label26 = new Label();
@@ -44,9 +45,26 @@
             label2 = new Label();
             txtMedicalRecordPatientIDNo = new TextBox();
             panel2 = new Panel();
+            dataGridViewMedicalRecordList = new DataGridView();
+            colPatientNo = new DataGridViewTextBoxColumn();
+            colPatientName = new DataGridViewTextBoxColumn();
+            colDoctorNo = new DataGridViewTextBoxColumn();
+            colDoctorName = new DataGridViewTextBoxColumn();
+            colRecordDate = new DataGridViewTextBoxColumn();
+            colAppointment = new DataGridViewTextBoxColumn();
+            colDiagnosis = new DataGridViewTextBoxColumn();
+            colTreatment = new DataGridViewTextBoxColumn();
+            colPrescriptions = new DataGridViewTextBoxColumn();
+            label30 = new Label();
+            btnDeleteMedicalRecord = new Button();
             panel1 = new Panel();
+            txtMedicalRecordAppointment = new TextBox();
+            btnSelectAppointment = new Button();
+            btnClearMedicalRecord = new Button();
             label10 = new Label();
-            cbMedicalRecordsAppointment = new ComboBox();
+            btnUpdateMedicalRecord = new Button();
+            btnSaveMedicalRecord = new Button();
+            label20 = new Label();
             label9 = new Label();
             txtMedicalRecordPrescription = new TextBox();
             label8 = new Label();
@@ -60,21 +78,10 @@
             btnSearchClear = new Button();
             label12 = new Label();
             label13 = new Label();
-            btnDeleteMedicalRecord = new Button();
-            label30 = new Label();
-            dataGridViewMedicalRecordList = new DataGridView();
-            Username = new DataGridViewTextBoxColumn();
-            FullName = new DataGridViewTextBoxColumn();
-            Role = new DataGridViewTextBoxColumn();
-            Status = new DataGridViewTextBoxColumn();
-            btnClearMedicalRecord = new Button();
-            btnUpdateMedicalRecord = new Button();
-            btnSaveMedicalRecord = new Button();
-            label20 = new Label();
             panel2.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewMedicalRecordList).BeginInit();
             panel1.SuspendLayout();
             pnlSearch.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewMedicalRecordList).BeginInit();
             SuspendLayout();
             // 
             // cbMedicalRecordSearchby
@@ -85,6 +92,7 @@
             cbMedicalRecordSearchby.Name = "cbMedicalRecordSearchby";
             cbMedicalRecordSearchby.Size = new Size(224, 28);
             cbMedicalRecordSearchby.TabIndex = 30;
+            cbMedicalRecordSearchby.SelectedIndexChanged += cbMedicalRecordSearchby_SelectedIndexChanged;
             // 
             // txtMedicalRecordSearchKeyword
             // 
@@ -93,6 +101,7 @@
             txtMedicalRecordSearchKeyword.Name = "txtMedicalRecordSearchKeyword";
             txtMedicalRecordSearchKeyword.Size = new Size(458, 27);
             txtMedicalRecordSearchKeyword.TabIndex = 32;
+            txtMedicalRecordSearchKeyword.TextChanged += txtMedicalRecordSearchKeyword_TextChanged;
             // 
             // label26
             // 
@@ -138,6 +147,7 @@
             txtMedicalRecordDoctorIDNo.Font = new Font("Segoe UI", 11.25F);
             txtMedicalRecordDoctorIDNo.Location = new Point(8, 91);
             txtMedicalRecordDoctorIDNo.Name = "txtMedicalRecordDoctorIDNo";
+            txtMedicalRecordDoctorIDNo.ReadOnly = true;
             txtMedicalRecordDoctorIDNo.Size = new Size(255, 27);
             txtMedicalRecordDoctorIDNo.TabIndex = 7;
             // 
@@ -185,6 +195,7 @@
             txtMedicalRecordPatientIDNo.Font = new Font("Segoe UI", 11.25F);
             txtMedicalRecordPatientIDNo.Location = new Point(8, 37);
             txtMedicalRecordPatientIDNo.Name = "txtMedicalRecordPatientIDNo";
+            txtMedicalRecordPatientIDNo.ReadOnly = true;
             txtMedicalRecordPatientIDNo.Size = new Size(255, 27);
             txtMedicalRecordPatientIDNo.TabIndex = 2;
             // 
@@ -202,16 +213,147 @@
             panel2.Size = new Size(815, 219);
             panel2.TabIndex = 5;
             // 
+            // dataGridViewMedicalRecordList
+            // 
+            dataGridViewMedicalRecordList.BackgroundColor = Color.FromArgb(247, 251, 248);
+            dataGridViewMedicalRecordList.BorderStyle = BorderStyle.None;
+            dataGridViewMedicalRecordList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle9.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle9.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = DataGridViewTriState.True;
+            dataGridViewMedicalRecordList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewMedicalRecordList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewMedicalRecordList.Columns.AddRange(new DataGridViewColumn[] { colPatientNo, colPatientName, colDoctorNo, colDoctorName, colRecordDate, colAppointment, colDiagnosis, colTreatment, colPrescriptions });
+            dataGridViewCellStyle11.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = Color.White;
+            dataGridViewCellStyle11.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle11.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle11.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle11.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = DataGridViewTriState.False;
+            dataGridViewMedicalRecordList.DefaultCellStyle = dataGridViewCellStyle11;
+            dataGridViewMedicalRecordList.EnableHeadersVisualStyles = false;
+            dataGridViewMedicalRecordList.GridColor = Color.Silver;
+            dataGridViewMedicalRecordList.Location = new Point(8, 38);
+            dataGridViewMedicalRecordList.Name = "dataGridViewMedicalRecordList";
+            dataGridViewMedicalRecordList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle12.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle12.BackColor = Color.White;
+            dataGridViewCellStyle12.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle12.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle12.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle12.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewMedicalRecordList.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
+            dataGridViewMedicalRecordList.RowHeadersVisible = false;
+            dataGridViewMedicalRecordList.Size = new Size(797, 171);
+            dataGridViewMedicalRecordList.TabIndex = 37;
+            dataGridViewMedicalRecordList.CellClick += dataGridViewMedicalRecordList_CellClick;
+            // 
+            // colPatientNo
+            // 
+            colPatientNo.DataPropertyName = "patient_no";
+            colPatientNo.HeaderText = "Patient ID No.";
+            colPatientNo.Name = "colPatientNo";
+            colPatientNo.ReadOnly = true;
+            // 
+            // colPatientName
+            // 
+            colPatientName.DataPropertyName = "patient_name";
+            colPatientName.HeaderText = "Patient Name";
+            colPatientName.Name = "colPatientName";
+            colPatientName.ReadOnly = true;
+            // 
+            // colDoctorNo
+            // 
+            colDoctorNo.DataPropertyName = "doctor_no";
+            colDoctorNo.HeaderText = "Doctor ID No.";
+            colDoctorNo.Name = "colDoctorNo";
+            colDoctorNo.ReadOnly = true;
+            // 
+            // colDoctorName
+            // 
+            colDoctorName.DataPropertyName = "doctor_name";
+            colDoctorName.HeaderText = "Doctor Name";
+            colDoctorName.Name = "colDoctorName";
+            colDoctorName.ReadOnly = true;
+            // 
+            // colRecordDate
+            // 
+            colRecordDate.DataPropertyName = "record_date";
+            dataGridViewCellStyle10.Format = "yyyy-MM-dd";
+            colRecordDate.DefaultCellStyle = dataGridViewCellStyle10;
+            colRecordDate.HeaderText = "Date of Treatment";
+            colRecordDate.Name = "colRecordDate";
+            colRecordDate.ReadOnly = true;
+            // 
+            // colAppointment
+            // 
+            colAppointment.DataPropertyName = "appointment_text";
+            colAppointment.HeaderText = "Appointment";
+            colAppointment.Name = "colAppointment";
+            colAppointment.ReadOnly = true;
+            // 
+            // colDiagnosis
+            // 
+            colDiagnosis.DataPropertyName = "diagnosis";
+            colDiagnosis.HeaderText = "Diagnosis";
+            colDiagnosis.Name = "colDiagnosis";
+            colDiagnosis.ReadOnly = true;
+            // 
+            // colTreatment
+            // 
+            colTreatment.DataPropertyName = "treatment";
+            colTreatment.HeaderText = "Treatment";
+            colTreatment.Name = "colTreatment";
+            colTreatment.ReadOnly = true;
+            // 
+            // colPrescriptions
+            // 
+            colPrescriptions.DataPropertyName = "prescriptions";
+            colPrescriptions.HeaderText = "Prescriptions";
+            colPrescriptions.Name = "colPrescriptions";
+            colPrescriptions.ReadOnly = true;
+            // 
+            // label30
+            // 
+            label30.BackColor = Color.Green;
+            label30.Location = new Point(15, 19);
+            label30.Name = "label30";
+            label30.Size = new Size(680, 1);
+            label30.TabIndex = 41;
+            // 
+            // btnDeleteMedicalRecord
+            // 
+            btnDeleteMedicalRecord.BackColor = Color.FromArgb(201, 60, 60);
+            btnDeleteMedicalRecord.FlatAppearance.BorderColor = Color.FromArgb(176, 40, 40);
+            btnDeleteMedicalRecord.FlatAppearance.MouseDownBackColor = Color.FromArgb(145, 30, 30);
+            btnDeleteMedicalRecord.FlatAppearance.MouseOverBackColor = Color.FromArgb(176, 40, 40);
+            btnDeleteMedicalRecord.FlatStyle = FlatStyle.Flat;
+            btnDeleteMedicalRecord.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnDeleteMedicalRecord.ForeColor = Color.White;
+            btnDeleteMedicalRecord.Location = new Point(703, 5);
+            btnDeleteMedicalRecord.Name = "btnDeleteMedicalRecord";
+            btnDeleteMedicalRecord.Size = new Size(102, 27);
+            btnDeleteMedicalRecord.TabIndex = 40;
+            btnDeleteMedicalRecord.Text = "Delete";
+            btnDeleteMedicalRecord.UseVisualStyleBackColor = false;
+            btnDeleteMedicalRecord.Click += btnDeleteMedicalRecord_Click;
+            // 
             // panel1
             // 
             panel1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             panel1.BackColor = Color.FromArgb(247, 249, 247);
             panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(txtMedicalRecordAppointment);
+            panel1.Controls.Add(btnSelectAppointment);
             panel1.Controls.Add(btnClearMedicalRecord);
             panel1.Controls.Add(label10);
             panel1.Controls.Add(btnUpdateMedicalRecord);
             panel1.Controls.Add(btnSaveMedicalRecord);
-            panel1.Controls.Add(cbMedicalRecordsAppointment);
             panel1.Controls.Add(label20);
             panel1.Controls.Add(label9);
             panel1.Controls.Add(txtMedicalRecordPrescription);
@@ -235,6 +377,49 @@
             panel1.Size = new Size(815, 437);
             panel1.TabIndex = 4;
             // 
+            // txtMedicalRecordAppointment
+            // 
+            txtMedicalRecordAppointment.Font = new Font("Segoe UI", 11.25F);
+            txtMedicalRecordAppointment.Location = new Point(8, 148);
+            txtMedicalRecordAppointment.Name = "txtMedicalRecordAppointment";
+            txtMedicalRecordAppointment.ReadOnly = true;
+            txtMedicalRecordAppointment.Size = new Size(559, 27);
+            txtMedicalRecordAppointment.TabIndex = 66;
+            // 
+            // btnSelectAppointment
+            // 
+            btnSelectAppointment.BackColor = Color.FromArgb(37, 99, 200);
+            btnSelectAppointment.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
+            btnSelectAppointment.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 62, 136);
+            btnSelectAppointment.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 80, 168);
+            btnSelectAppointment.FlatStyle = FlatStyle.Flat;
+            btnSelectAppointment.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSelectAppointment.ForeColor = Color.White;
+            btnSelectAppointment.Location = new Point(574, 148);
+            btnSelectAppointment.Name = "btnSelectAppointment";
+            btnSelectAppointment.Size = new Size(180, 27);
+            btnSelectAppointment.TabIndex = 65;
+            btnSelectAppointment.Text = "Select Appointment";
+            btnSelectAppointment.UseVisualStyleBackColor = false;
+            btnSelectAppointment.Click += btnSelectAppointment_Click;
+            // 
+            // btnClearMedicalRecord
+            // 
+            btnClearMedicalRecord.BackColor = Color.WhiteSmoke;
+            btnClearMedicalRecord.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
+            btnClearMedicalRecord.FlatAppearance.MouseDownBackColor = Color.FromArgb(214, 236, 220);
+            btnClearMedicalRecord.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 247, 239);
+            btnClearMedicalRecord.FlatStyle = FlatStyle.Flat;
+            btnClearMedicalRecord.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnClearMedicalRecord.ForeColor = Color.Black;
+            btnClearMedicalRecord.Location = new Point(8, 392);
+            btnClearMedicalRecord.Name = "btnClearMedicalRecord";
+            btnClearMedicalRecord.Size = new Size(130, 35);
+            btnClearMedicalRecord.TabIndex = 59;
+            btnClearMedicalRecord.Text = "Clear";
+            btnClearMedicalRecord.UseVisualStyleBackColor = false;
+            btnClearMedicalRecord.Click += btnClearMedicalRecord_Click;
+            // 
             // label10
             // 
             label10.AutoSize = true;
@@ -245,14 +430,47 @@
             label10.TabIndex = 43;
             label10.Text = "Appointment";
             // 
-            // cbMedicalRecordsAppointment
+            // btnUpdateMedicalRecord
             // 
-            cbMedicalRecordsAppointment.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            cbMedicalRecordsAppointment.FormattingEnabled = true;
-            cbMedicalRecordsAppointment.Location = new Point(8, 148);
-            cbMedicalRecordsAppointment.Name = "cbMedicalRecordsAppointment";
-            cbMedicalRecordsAppointment.Size = new Size(559, 28);
-            cbMedicalRecordsAppointment.TabIndex = 42;
+            btnUpdateMedicalRecord.BackColor = Color.FromArgb(37, 99, 200);
+            btnUpdateMedicalRecord.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
+            btnUpdateMedicalRecord.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 62, 136);
+            btnUpdateMedicalRecord.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 80, 168);
+            btnUpdateMedicalRecord.FlatStyle = FlatStyle.Flat;
+            btnUpdateMedicalRecord.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnUpdateMedicalRecord.ForeColor = Color.White;
+            btnUpdateMedicalRecord.Location = new Point(539, 392);
+            btnUpdateMedicalRecord.Name = "btnUpdateMedicalRecord";
+            btnUpdateMedicalRecord.Size = new Size(130, 35);
+            btnUpdateMedicalRecord.TabIndex = 58;
+            btnUpdateMedicalRecord.Text = "Update";
+            btnUpdateMedicalRecord.UseVisualStyleBackColor = false;
+            btnUpdateMedicalRecord.Click += btnUpdateMedicalRecord_Click;
+            // 
+            // btnSaveMedicalRecord
+            // 
+            btnSaveMedicalRecord.BackColor = Color.FromArgb(27, 122, 68);
+            btnSaveMedicalRecord.FlatAppearance.BorderColor = Color.FromArgb(22, 101, 52);
+            btnSaveMedicalRecord.FlatAppearance.MouseDownBackColor = Color.FromArgb(17, 79, 41);
+            btnSaveMedicalRecord.FlatAppearance.MouseOverBackColor = Color.FromArgb(22, 101, 52);
+            btnSaveMedicalRecord.FlatStyle = FlatStyle.Flat;
+            btnSaveMedicalRecord.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSaveMedicalRecord.ForeColor = Color.White;
+            btnSaveMedicalRecord.Location = new Point(675, 392);
+            btnSaveMedicalRecord.Name = "btnSaveMedicalRecord";
+            btnSaveMedicalRecord.Size = new Size(130, 35);
+            btnSaveMedicalRecord.TabIndex = 57;
+            btnSaveMedicalRecord.Text = "Save";
+            btnSaveMedicalRecord.UseVisualStyleBackColor = false;
+            btnSaveMedicalRecord.Click += btnSaveMedicalRecord_Click;
+            // 
+            // label20
+            // 
+            label20.BackColor = Color.Gainsboro;
+            label20.Location = new Point(16, 378);
+            label20.Name = "label20";
+            label20.Size = new Size(780, 2);
+            label20.TabIndex = 56;
             // 
             // label9
             // 
@@ -373,6 +591,7 @@
             btnSearchClear.TabIndex = 42;
             btnSearchClear.Text = "Clear";
             btnSearchClear.UseVisualStyleBackColor = false;
+            btnSearchClear.Click += btnSearchClear_Click;
             // 
             // label12
             // 
@@ -394,149 +613,6 @@
             label13.TabIndex = 31;
             label13.Text = "Search by";
             // 
-            // btnDeleteMedicalRecord
-            // 
-            btnDeleteMedicalRecord.BackColor = Color.FromArgb(201, 60, 60);
-            btnDeleteMedicalRecord.FlatAppearance.BorderColor = Color.FromArgb(176, 40, 40);
-            btnDeleteMedicalRecord.FlatAppearance.MouseDownBackColor = Color.FromArgb(145, 30, 30);
-            btnDeleteMedicalRecord.FlatAppearance.MouseOverBackColor = Color.FromArgb(176, 40, 40);
-            btnDeleteMedicalRecord.FlatStyle = FlatStyle.Flat;
-            btnDeleteMedicalRecord.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDeleteMedicalRecord.ForeColor = Color.White;
-            btnDeleteMedicalRecord.Location = new Point(703, 5);
-            btnDeleteMedicalRecord.Name = "btnDeleteMedicalRecord";
-            btnDeleteMedicalRecord.Size = new Size(102, 27);
-            btnDeleteMedicalRecord.TabIndex = 40;
-            btnDeleteMedicalRecord.Text = "Delete";
-            btnDeleteMedicalRecord.UseVisualStyleBackColor = false;
-            // 
-            // label30
-            // 
-            label30.BackColor = Color.Green;
-            label30.Location = new Point(15, 19);
-            label30.Name = "label30";
-            label30.Size = new Size(680, 1);
-            label30.TabIndex = 41;
-            // 
-            // dataGridViewMedicalRecordList
-            // 
-            dataGridViewMedicalRecordList.BackgroundColor = Color.FromArgb(247, 251, 248);
-            dataGridViewMedicalRecordList.BorderStyle = BorderStyle.None;
-            dataGridViewMedicalRecordList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
-            dataGridViewMedicalRecordList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewMedicalRecordList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewMedicalRecordList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridViewMedicalRecordList.DefaultCellStyle = dataGridViewCellStyle2;
-            dataGridViewMedicalRecordList.EnableHeadersVisualStyles = false;
-            dataGridViewMedicalRecordList.GridColor = Color.Silver;
-            dataGridViewMedicalRecordList.Location = new Point(8, 38);
-            dataGridViewMedicalRecordList.Name = "dataGridViewMedicalRecordList";
-            dataGridViewMedicalRecordList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewMedicalRecordList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            dataGridViewMedicalRecordList.RowHeadersVisible = false;
-            dataGridViewMedicalRecordList.Size = new Size(797, 171);
-            dataGridViewMedicalRecordList.TabIndex = 37;
-            // 
-            // Username
-            // 
-            Username.HeaderText = "Username";
-            Username.Name = "Username";
-            Username.Width = 120;
-            // 
-            // FullName
-            // 
-            FullName.HeaderText = "Full Name";
-            FullName.Name = "FullName";
-            FullName.Width = 300;
-            // 
-            // Role
-            // 
-            Role.HeaderText = "Role";
-            Role.Name = "Role";
-            Role.Width = 150;
-            // 
-            // Status
-            // 
-            Status.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Status.HeaderText = "Status";
-            Status.Name = "Status";
-            // 
-            // btnClearMedicalRecord
-            // 
-            btnClearMedicalRecord.BackColor = Color.WhiteSmoke;
-            btnClearMedicalRecord.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
-            btnClearMedicalRecord.FlatAppearance.MouseDownBackColor = Color.FromArgb(214, 236, 220);
-            btnClearMedicalRecord.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 247, 239);
-            btnClearMedicalRecord.FlatStyle = FlatStyle.Flat;
-            btnClearMedicalRecord.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnClearMedicalRecord.ForeColor = Color.Black;
-            btnClearMedicalRecord.Location = new Point(8, 392);
-            btnClearMedicalRecord.Name = "btnClearMedicalRecord";
-            btnClearMedicalRecord.Size = new Size(130, 35);
-            btnClearMedicalRecord.TabIndex = 59;
-            btnClearMedicalRecord.Text = "Clear";
-            btnClearMedicalRecord.UseVisualStyleBackColor = false;
-            // 
-            // btnUpdateMedicalRecord
-            // 
-            btnUpdateMedicalRecord.BackColor = Color.FromArgb(37, 99, 200);
-            btnUpdateMedicalRecord.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
-            btnUpdateMedicalRecord.FlatAppearance.MouseDownBackColor = Color.FromArgb(22, 62, 136);
-            btnUpdateMedicalRecord.FlatAppearance.MouseOverBackColor = Color.FromArgb(29, 80, 168);
-            btnUpdateMedicalRecord.FlatStyle = FlatStyle.Flat;
-            btnUpdateMedicalRecord.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnUpdateMedicalRecord.ForeColor = Color.White;
-            btnUpdateMedicalRecord.Location = new Point(539, 392);
-            btnUpdateMedicalRecord.Name = "btnUpdateMedicalRecord";
-            btnUpdateMedicalRecord.Size = new Size(130, 35);
-            btnUpdateMedicalRecord.TabIndex = 58;
-            btnUpdateMedicalRecord.Text = "Update";
-            btnUpdateMedicalRecord.UseVisualStyleBackColor = false;
-            // 
-            // btnSaveMedicalRecord
-            // 
-            btnSaveMedicalRecord.BackColor = Color.FromArgb(27, 122, 68);
-            btnSaveMedicalRecord.FlatAppearance.BorderColor = Color.FromArgb(22, 101, 52);
-            btnSaveMedicalRecord.FlatAppearance.MouseDownBackColor = Color.FromArgb(17, 79, 41);
-            btnSaveMedicalRecord.FlatAppearance.MouseOverBackColor = Color.FromArgb(22, 101, 52);
-            btnSaveMedicalRecord.FlatStyle = FlatStyle.Flat;
-            btnSaveMedicalRecord.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSaveMedicalRecord.ForeColor = Color.White;
-            btnSaveMedicalRecord.Location = new Point(675, 392);
-            btnSaveMedicalRecord.Name = "btnSaveMedicalRecord";
-            btnSaveMedicalRecord.Size = new Size(130, 35);
-            btnSaveMedicalRecord.TabIndex = 57;
-            btnSaveMedicalRecord.Text = "Save";
-            btnSaveMedicalRecord.UseVisualStyleBackColor = false;
-            // 
-            // label20
-            // 
-            label20.BackColor = Color.Gainsboro;
-            label20.Location = new Point(16, 378);
-            label20.Name = "label20";
-            label20.Size = new Size(780, 2);
-            label20.TabIndex = 56;
-            // 
             // ucMedicalRecords
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -554,11 +630,11 @@
             Padding = new Padding(5);
             Size = new Size(831, 860);
             panel2.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)dataGridViewMedicalRecordList).EndInit();
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
             pnlSearch.ResumeLayout(false);
             pnlSearch.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dataGridViewMedicalRecordList).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -587,7 +663,6 @@
         private Label label7;
         private TextBox txtMedicalRecordDiagnosis;
         private Label label10;
-        private ComboBox cbMedicalRecordsAppointment;
         private Label label11;
         private Panel pnlSearch;
         private Button btnSearchClear;
@@ -596,13 +671,20 @@
         private Button btnDeleteMedicalRecord;
         private Label label30;
         private DataGridView dataGridViewMedicalRecordList;
-        private DataGridViewTextBoxColumn Username;
-        private DataGridViewTextBoxColumn FullName;
-        private DataGridViewTextBoxColumn Role;
-        private DataGridViewTextBoxColumn Status;
         private Button btnClearMedicalRecord;
         private Button btnUpdateMedicalRecord;
         private Button btnSaveMedicalRecord;
         private Label label20;
+        private Button btnSelectAppointment;
+        private TextBox txtMedicalRecordAppointment;
+        private DataGridViewTextBoxColumn colPatientNo;
+        private DataGridViewTextBoxColumn colPatientName;
+        private DataGridViewTextBoxColumn colDoctorNo;
+        private DataGridViewTextBoxColumn colDoctorName;
+        private DataGridViewTextBoxColumn colRecordDate;
+        private DataGridViewTextBoxColumn colAppointment;
+        private DataGridViewTextBoxColumn colDiagnosis;
+        private DataGridViewTextBoxColumn colTreatment;
+        private DataGridViewTextBoxColumn colPrescriptions;
     }
 }
