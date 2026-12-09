@@ -9,18 +9,18 @@ namespace ClinicManagementSystem.Queries
     {
         private const string ListSelect = @"
 SELECT d.doctor_id,
-       d.doctor_no        AS [Doctor ID No.],
-       d.first_name       AS [First Name],
-       d.middle_name      AS [Middle Name],
-       d.last_name        AS [Last Name],
-       d.gender           AS [Gender],
-       d.date_of_birth    AS [Date of Birth],
-       d.license_number   AS [License No.],
-       d.specialization   AS [Specialization],
-       d.mobile_number    AS [Mobile No.],
-       d.landline_number  AS [Landline No.],
-       d.email            AS [Email],
-       CONCAT_WS(', ', d.house_no_street, d.municipality, d.city_province, d.zip_code) AS [Address]
+       d.doctor_no,
+       d.first_name,
+       d.middle_name,
+       d.last_name,
+       d.gender,
+       d.date_of_birth,
+       d.license_number,
+       d.specialization,
+       d.mobile_number,
+       d.landline_number,
+       d.email,
+       CONCAT_WS(', ', d.house_no_street, d.municipality, d.city_province, d.zip_code) AS address
 FROM Doctors d
 ";
 

@@ -47,7 +47,7 @@
             txtDoctorSpecialization = new TextBox();
             label21 = new Label();
             pnlSearch = new Panel();
-            btnDoctorClear = new Button();
+            btnSearchClear = new Button();
             cbDoctorSearchby = new ComboBox();
             label22 = new Label();
             txtDoctorSearchKeyword = new TextBox();
@@ -55,10 +55,6 @@
             label25 = new Label();
             pnlDoctorList = new Panel();
             dataGridViewDoctorList = new DataGridView();
-            Username = new DataGridViewTextBoxColumn();
-            FullName = new DataGridViewTextBoxColumn();
-            Role = new DataGridViewTextBoxColumn();
-            Status = new DataGridViewTextBoxColumn();
             btnDeleteDoctor = new Button();
             label30 = new Label();
             label26 = new Label();
@@ -89,6 +85,18 @@
             txtboxDoctorIDNo = new TextBox();
             label51 = new Label();
             label52 = new Label();
+            colDoctorNo = new DataGridViewTextBoxColumn();
+            colFirstName = new DataGridViewTextBoxColumn();
+            colMiddleName = new DataGridViewTextBoxColumn();
+            colLastName = new DataGridViewTextBoxColumn();
+            colGender = new DataGridViewTextBoxColumn();
+            colDateOfBirth = new DataGridViewTextBoxColumn();
+            colLicenseNo = new DataGridViewTextBoxColumn();
+            colSpecialization = new DataGridViewTextBoxColumn();
+            colMobile = new DataGridViewTextBoxColumn();
+            colLandline = new DataGridViewTextBoxColumn();
+            colEmail = new DataGridViewTextBoxColumn();
+            colAddress = new DataGridViewTextBoxColumn();
             pnlSearch.SuspendLayout();
             pnlDoctorList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewDoctorList).BeginInit();
@@ -226,7 +234,7 @@
             pnlSearch.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlSearch.BackColor = Color.FromArgb(247, 251, 248);
             pnlSearch.BorderStyle = BorderStyle.FixedSingle;
-            pnlSearch.Controls.Add(btnDoctorClear);
+            pnlSearch.Controls.Add(btnSearchClear);
             pnlSearch.Controls.Add(cbDoctorSearchby);
             pnlSearch.Controls.Add(label22);
             pnlSearch.Controls.Add(txtDoctorSearchKeyword);
@@ -237,21 +245,22 @@
             pnlSearch.Size = new Size(815, 79);
             pnlSearch.TabIndex = 35;
             // 
-            // btnDoctorClear
+            // btnSearchClear
             // 
-            btnDoctorClear.BackColor = Color.WhiteSmoke;
-            btnDoctorClear.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
-            btnDoctorClear.FlatAppearance.MouseDownBackColor = Color.FromArgb(214, 236, 220);
-            btnDoctorClear.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 247, 239);
-            btnDoctorClear.FlatStyle = FlatStyle.Flat;
-            btnDoctorClear.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnDoctorClear.ForeColor = Color.Black;
-            btnDoctorClear.Location = new Point(706, 36);
-            btnDoctorClear.Name = "btnDoctorClear";
-            btnDoctorClear.Size = new Size(102, 27);
-            btnDoctorClear.TabIndex = 42;
-            btnDoctorClear.Text = "Clear";
-            btnDoctorClear.UseVisualStyleBackColor = false;
+            btnSearchClear.BackColor = Color.WhiteSmoke;
+            btnSearchClear.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
+            btnSearchClear.FlatAppearance.MouseDownBackColor = Color.FromArgb(214, 236, 220);
+            btnSearchClear.FlatAppearance.MouseOverBackColor = Color.FromArgb(236, 247, 239);
+            btnSearchClear.FlatStyle = FlatStyle.Flat;
+            btnSearchClear.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSearchClear.ForeColor = Color.Black;
+            btnSearchClear.Location = new Point(706, 36);
+            btnSearchClear.Name = "btnSearchClear";
+            btnSearchClear.Size = new Size(102, 27);
+            btnSearchClear.TabIndex = 42;
+            btnSearchClear.Text = "Clear";
+            btnSearchClear.UseVisualStyleBackColor = false;
+            btnSearchClear.Click += btnSearchClear_Click;
             // 
             // cbDoctorSearchby
             // 
@@ -261,6 +270,7 @@
             cbDoctorSearchby.Name = "cbDoctorSearchby";
             cbDoctorSearchby.Size = new Size(217, 28);
             cbDoctorSearchby.TabIndex = 30;
+            cbDoctorSearchby.SelectedIndexChanged += cbDoctorSearchby_SelectedIndexChanged;
             // 
             // label22
             // 
@@ -279,6 +289,7 @@
             txtDoctorSearchKeyword.Name = "txtDoctorSearchKeyword";
             txtDoctorSearchKeyword.Size = new Size(466, 27);
             txtDoctorSearchKeyword.TabIndex = 32;
+            txtDoctorSearchKeyword.TextChanged += txtDoctorSearchKeyword_TextChanged;
             // 
             // label23
             // 
@@ -328,7 +339,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dataGridViewDoctorList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewDoctorList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewDoctorList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
+            dataGridViewDoctorList.Columns.AddRange(new DataGridViewColumn[] { colDoctorNo, colFirstName, colMiddleName, colLastName, colGender, colDateOfBirth, colLicenseNo, colSpecialization, colMobile, colLandline, colEmail, colAddress });
             dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = Color.White;
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
@@ -352,30 +363,7 @@
             dataGridViewDoctorList.RowHeadersVisible = false;
             dataGridViewDoctorList.Size = new Size(800, 171);
             dataGridViewDoctorList.TabIndex = 35;
-            // 
-            // Username
-            // 
-            Username.HeaderText = "Username";
-            Username.Name = "Username";
-            Username.Width = 120;
-            // 
-            // FullName
-            // 
-            FullName.HeaderText = "Full Name";
-            FullName.Name = "FullName";
-            FullName.Width = 300;
-            // 
-            // Role
-            // 
-            Role.HeaderText = "Role";
-            Role.Name = "Role";
-            Role.Width = 150;
-            // 
-            // Status
-            // 
-            Status.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Status.HeaderText = "Status";
-            Status.Name = "Status";
+            dataGridViewDoctorList.CellClick += dataGridViewDoctorList_CellClick;
             // 
             // btnDeleteDoctor
             // 
@@ -392,6 +380,7 @@
             btnDeleteDoctor.TabIndex = 37;
             btnDeleteDoctor.Text = "Delete";
             btnDeleteDoctor.UseVisualStyleBackColor = false;
+            btnDeleteDoctor.Click += btnDeleteDoctor_Click;
             // 
             // label30
             // 
@@ -497,6 +486,7 @@
             btnClearDoctor.TabIndex = 55;
             btnClearDoctor.Text = "Clear";
             btnClearDoctor.UseVisualStyleBackColor = false;
+            btnClearDoctor.Click += btnClearDoctor_Click;
             // 
             // btnUpdateDoctor
             // 
@@ -513,6 +503,7 @@
             btnUpdateDoctor.TabIndex = 52;
             btnUpdateDoctor.Text = "Update";
             btnUpdateDoctor.UseVisualStyleBackColor = false;
+            btnUpdateDoctor.Click += btnUpdateDoctor_Click;
             // 
             // btnSaveDoctor
             // 
@@ -529,6 +520,7 @@
             btnSaveDoctor.TabIndex = 51;
             btnSaveDoctor.Text = "Save";
             btnSaveDoctor.UseVisualStyleBackColor = false;
+            btnSaveDoctor.Click += btnSaveDoctor_Click;
             // 
             // label27
             // 
@@ -731,6 +723,101 @@
             label52.Size = new Size(785, 2);
             label52.TabIndex = 48;
             // 
+            // colDoctorNo
+            // 
+            colDoctorNo.DataPropertyName = "doctor_no";
+            colDoctorNo.HeaderText = "Doctor ID No.";
+            colDoctorNo.Name = "colDoctorNo";
+            colDoctorNo.ReadOnly = true;
+            colDoctorNo.Width = 105;
+            // 
+            // colFirstName
+            // 
+            colFirstName.DataPropertyName = "first_name";
+            colFirstName.HeaderText = "First Name";
+            colFirstName.Name = "colFirstName";
+            colFirstName.ReadOnly = true;
+            colFirstName.Width = 110;
+            // 
+            // colMiddleName
+            // 
+            colMiddleName.DataPropertyName = "middle_name";
+            colMiddleName.HeaderText = "Middle Name";
+            colMiddleName.Name = "colMiddleName";
+            colMiddleName.ReadOnly = true;
+            colMiddleName.Width = 110;
+            // 
+            // colLastName
+            // 
+            colLastName.DataPropertyName = "last_name";
+            colLastName.HeaderText = "Last Name";
+            colLastName.Name = "colLastName";
+            colLastName.ReadOnly = true;
+            colLastName.Width = 110;
+            // 
+            // colGender
+            // 
+            colGender.DataPropertyName = "gender";
+            colGender.HeaderText = "Gender";
+            colGender.Name = "colGender";
+            colGender.ReadOnly = true;
+            colGender.Width = 70;
+            // 
+            // colDateOfBirth
+            // 
+            colDateOfBirth.DataPropertyName = "date_of_birth";
+            colDateOfBirth.HeaderText = "Date of Birth";
+            colDateOfBirth.Name = "colDateOfBirth";
+            colDateOfBirth.ReadOnly = true;
+            // 
+            // colLicenseNo
+            // 
+            colLicenseNo.DataPropertyName = "license_number";
+            colLicenseNo.HeaderText = "Liscence No.";
+            colLicenseNo.Name = "colLicenseNo";
+            colLicenseNo.ReadOnly = true;
+            colLicenseNo.Width = 120;
+            // 
+            // colSpecialization
+            // 
+            colSpecialization.DataPropertyName = "specialization";
+            colSpecialization.HeaderText = "Specialization";
+            colSpecialization.Name = "colSpecialization";
+            colSpecialization.ReadOnly = true;
+            colSpecialization.Width = 140;
+            // 
+            // colMobile
+            // 
+            colMobile.DataPropertyName = "mobile_number";
+            colMobile.HeaderText = "Mobile No.";
+            colMobile.Name = "colMobile";
+            colMobile.ReadOnly = true;
+            colMobile.Width = 110;
+            // 
+            // colLandline
+            // 
+            colLandline.DataPropertyName = "landline_number";
+            colLandline.HeaderText = "Landline No.";
+            colLandline.Name = "colLandline";
+            colLandline.ReadOnly = true;
+            colLandline.Width = 110;
+            // 
+            // colEmail
+            // 
+            colEmail.DataPropertyName = "email";
+            colEmail.HeaderText = "Email";
+            colEmail.Name = "colEmail";
+            colEmail.ReadOnly = true;
+            colEmail.Width = 170;
+            // 
+            // colAddress
+            // 
+            colAddress.DataPropertyName = "address";
+            colAddress.HeaderText = "Address";
+            colAddress.Name = "colAddress";
+            colAddress.ReadOnly = true;
+            colAddress.Width = 260;
+            // 
             // ucDoctors
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -775,7 +862,7 @@
         private TextBox txtDoctorSpecialization;
         private Label label21;
         private Panel pnlSearch;
-        private Button btnDoctorClear;
+        private Button btnSearchClear;
         private ComboBox cbDoctorSearchby;
         private Label label22;
         private TextBox txtDoctorSearchKeyword;
@@ -783,10 +870,6 @@
         private Label label25;
         private Panel pnlDoctorList;
         private DataGridView dataGridViewDoctorList;
-        private DataGridViewTextBoxColumn Username;
-        private DataGridViewTextBoxColumn FullName;
-        private DataGridViewTextBoxColumn Role;
-        private DataGridViewTextBoxColumn Status;
         private Button btnDeleteDoctor;
         private Label label30;
         private Label label26;
@@ -817,5 +900,17 @@
         private Label label52;
         private Label label55;
         private Label label54;
+        private DataGridViewTextBoxColumn colDoctorNo;
+        private DataGridViewTextBoxColumn colFirstName;
+        private DataGridViewTextBoxColumn colMiddleName;
+        private DataGridViewTextBoxColumn colLastName;
+        private DataGridViewTextBoxColumn colGender;
+        private DataGridViewTextBoxColumn colDateOfBirth;
+        private DataGridViewTextBoxColumn colLicenseNo;
+        private DataGridViewTextBoxColumn colSpecialization;
+        private DataGridViewTextBoxColumn colMobile;
+        private DataGridViewTextBoxColumn colLandline;
+        private DataGridViewTextBoxColumn colEmail;
+        private DataGridViewTextBoxColumn colAddress;
     }
 }

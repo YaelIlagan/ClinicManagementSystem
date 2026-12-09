@@ -55,7 +55,7 @@ namespace ClinicManagementSystem
             dataGridViewDoctorList.AllowUserToDeleteRows = false;
             dataGridViewDoctorList.MultiSelect = false;
             dataGridViewDoctorList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewDoctorList.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
+            dataGridViewDoctorList.AutoGenerateColumns = false; // columns are made in the Designer (DataPropertyName)
         }
 
         private void ucDoctors_Load(object? sender, EventArgs e)
@@ -79,14 +79,8 @@ namespace ClinicManagementSystem
 
         private void ShowInGrid(DataTable table)
         {
+            dataGridViewDoctorList.AutoGenerateColumns = false;
             dataGridViewDoctorList.DataSource = table;
-
-            if (dataGridViewDoctorList.Columns.Contains("doctor_id"))
-                dataGridViewDoctorList.Columns["doctor_id"].Visible = false;
-
-            if (dataGridViewDoctorList.Columns.Contains("Date of Birth"))
-                dataGridViewDoctorList.Columns["Date of Birth"].DefaultCellStyle.Format = "yyyy-MM-dd";
-
             dataGridViewDoctorList.ClearSelection();
         }
 
@@ -95,13 +89,13 @@ namespace ClinicManagementSystem
             if (e.RowIndex < 0)
                 return;
 
-            object? idValue = dataGridViewDoctorList.Rows[e.RowIndex].Cells["doctor_id"].Value;
-            if (idValue == null || idValue == DBNull.Value)
+            // doctor_id comes from the data row, so it does not need a grid column.
+            if (dataGridViewDoctorList.Rows[e.RowIndex].DataBoundItem is not DataRowView row)
                 return;
 
             try
             {
-                Doctor? doctor = DoctorsQuery.GetDoctorById(Convert.ToInt32(idValue));
+                Doctor? doctor = DoctorsQuery.GetDoctorById(Convert.ToInt32(row["doctor_id"]));
                 if (doctor == null)
                 {
                     MessageBox.Show("This doctor no longer exists. The list will be refreshed.", "Doctors");
@@ -224,15 +218,6 @@ namespace ClinicManagementSystem
             SearchDoctors();
         }
 
-        private void txtDoctorSearchKeyword_KeyDown(object? sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                e.SuppressKeyPress = true;
-                SearchDoctors();
-            }
-        }
-
         private void SearchDoctors()
         {
             try
@@ -245,7 +230,7 @@ namespace ClinicManagementSystem
             }
         }
 
-        private void btnDoctorClear_Click(object? sender, EventArgs e)
+        private void btnSearchClear_Click(object? sender, EventArgs e)
         {
             txtDoctorSearchKeyword.Clear();
             cbDoctorSearchby.SelectedIndex = 0;

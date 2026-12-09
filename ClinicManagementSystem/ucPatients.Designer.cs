@@ -29,8 +29,9 @@
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             pnlPatientDetails = new Panel();
             btnClearPatient = new Button();
             btnUpdatePatient = new Button();
@@ -81,11 +82,8 @@
             label1 = new Label();
             pnlPatientList = new Panel();
             dataGridViewPatientList = new DataGridView();
-            Username = new DataGridViewTextBoxColumn();
-            FullName = new DataGridViewTextBoxColumn();
-            Role = new DataGridViewTextBoxColumn();
-            Status = new DataGridViewTextBoxColumn();
             btnDeletePatient = new Button();
+            label30 = new Label();
             label26 = new Label();
             pnlSearch = new Panel();
             btnSearchClear = new Button();
@@ -94,7 +92,17 @@
             txtPatientSearchKeyword = new TextBox();
             label28 = new Label();
             label29 = new Label();
-            label30 = new Label();
+            colPatientNo = new DataGridViewTextBoxColumn();
+            colFirstName = new DataGridViewTextBoxColumn();
+            colMiddleName = new DataGridViewTextBoxColumn();
+            colLastName = new DataGridViewTextBoxColumn();
+            colGender = new DataGridViewTextBoxColumn();
+            colDateOfBirth = new DataGridViewTextBoxColumn();
+            colMobile = new DataGridViewTextBoxColumn();
+            colLandline = new DataGridViewTextBoxColumn();
+            colEmail = new DataGridViewTextBoxColumn();
+            colAddress = new DataGridViewTextBoxColumn();
+            colGuardian = new DataGridViewTextBoxColumn();
             pnlPatientDetails.SuspendLayout();
             pnlPatientList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPatientList).BeginInit();
@@ -173,6 +181,7 @@
             btnClearPatient.TabIndex = 55;
             btnClearPatient.Text = "Clear";
             btnClearPatient.UseVisualStyleBackColor = false;
+            btnClearPatient.Click += btnClearPatient_Click;
             // 
             // btnUpdatePatient
             // 
@@ -189,6 +198,7 @@
             btnUpdatePatient.TabIndex = 52;
             btnUpdatePatient.Text = "Update";
             btnUpdatePatient.UseVisualStyleBackColor = false;
+            btnUpdatePatient.Click += btnUpdatePatient_Click;
             // 
             // btnSavePatient
             // 
@@ -205,6 +215,7 @@
             btnSavePatient.TabIndex = 51;
             btnSavePatient.Text = "Save";
             btnSavePatient.UseVisualStyleBackColor = false;
+            btnSavePatient.Click += btnSavePatient_Click;
             // 
             // label20
             // 
@@ -635,54 +646,33 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dataGridViewPatientList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewPatientList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewPatientList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridViewPatientList.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewPatientList.Columns.AddRange(new DataGridViewColumn[] { colPatientNo, colFirstName, colMiddleName, colLastName, colGender, colDateOfBirth, colMobile, colLandline, colEmail, colAddress, colGuardian });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.Format = "d";
+            dataGridViewCellStyle3.NullValue = null;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dataGridViewPatientList.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridViewPatientList.EnableHeadersVisualStyles = false;
             dataGridViewPatientList.GridColor = Color.Silver;
             dataGridViewPatientList.Location = new Point(8, 38);
             dataGridViewPatientList.Name = "dataGridViewPatientList";
             dataGridViewPatientList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewPatientList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewPatientList.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dataGridViewPatientList.RowHeadersVisible = false;
             dataGridViewPatientList.Size = new Size(814, 171);
             dataGridViewPatientList.TabIndex = 35;
-            // 
-            // Username
-            // 
-            Username.HeaderText = "Username";
-            Username.Name = "Username";
-            Username.Width = 120;
-            // 
-            // FullName
-            // 
-            FullName.HeaderText = "Full Name";
-            FullName.Name = "FullName";
-            FullName.Width = 300;
-            // 
-            // Role
-            // 
-            Role.HeaderText = "Role";
-            Role.Name = "Role";
-            Role.Width = 150;
-            // 
-            // Status
-            // 
-            Status.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Status.HeaderText = "Status";
-            Status.Name = "Status";
+            dataGridViewPatientList.CellClick += dataGridViewPatientList_CellClick;
             // 
             // btnDeletePatient
             // 
@@ -699,6 +689,15 @@
             btnDeletePatient.TabIndex = 37;
             btnDeletePatient.Text = "Delete";
             btnDeletePatient.UseVisualStyleBackColor = false;
+            btnDeletePatient.Click += btnDeletePatient_Click;
+            // 
+            // label30
+            // 
+            label30.BackColor = Color.Green;
+            label30.Location = new Point(15, 19);
+            label30.Name = "label30";
+            label30.Size = new Size(690, 1);
+            label30.TabIndex = 38;
             // 
             // label26
             // 
@@ -741,6 +740,7 @@
             btnSearchClear.TabIndex = 42;
             btnSearchClear.Text = "Clear";
             btnSearchClear.UseVisualStyleBackColor = false;
+            btnSearchClear.Click += btnSearchClear_Click;
             // 
             // cbPatientSearchby
             // 
@@ -770,7 +770,6 @@
             txtPatientSearchKeyword.Size = new Size(480, 27);
             txtPatientSearchKeyword.TabIndex = 32;
             txtPatientSearchKeyword.TextChanged += txtPatientSearchKeyword_TextChanged;
-            txtPatientSearchKeyword.KeyDown += txtPatientSearchKeyword_KeyDown;
             // 
             // label28
             // 
@@ -792,13 +791,95 @@
             label29.TabIndex = 34;
             label29.Text = "SEARCH";
             // 
-            // label30
+            // colPatientNo
             // 
-            label30.BackColor = Color.Green;
-            label30.Location = new Point(15, 19);
-            label30.Name = "label30";
-            label30.Size = new Size(690, 1);
-            label30.TabIndex = 38;
+            colPatientNo.DataPropertyName = "patient_no";
+            colPatientNo.HeaderText = "Patient ID No.";
+            colPatientNo.Name = "colPatientNo";
+            colPatientNo.ReadOnly = true;
+            colPatientNo.Width = 105;
+            // 
+            // colFirstName
+            // 
+            colFirstName.DataPropertyName = "first_name";
+            colFirstName.HeaderText = "First Name";
+            colFirstName.Name = "colFirstName";
+            colFirstName.ReadOnly = true;
+            colFirstName.Width = 110;
+            // 
+            // colMiddleName
+            // 
+            colMiddleName.DataPropertyName = "middle_name";
+            colMiddleName.HeaderText = "Middle Name";
+            colMiddleName.Name = "colMiddleName";
+            colMiddleName.ReadOnly = true;
+            colMiddleName.Width = 110;
+            // 
+            // colLastName
+            // 
+            colLastName.DataPropertyName = "last_name";
+            colLastName.HeaderText = "Last Name";
+            colLastName.Name = "colLastName";
+            colLastName.ReadOnly = true;
+            colLastName.Width = 110;
+            // 
+            // colGender
+            // 
+            colGender.DataPropertyName = "gender";
+            colGender.HeaderText = "Gender";
+            colGender.Name = "colGender";
+            colGender.ReadOnly = true;
+            colGender.Width = 70;
+            // 
+            // colDateOfBirth
+            // 
+            colDateOfBirth.DataPropertyName = "date_of_birth";
+            dataGridViewCellStyle2.Format = "yyyy-MM-dd";
+            dataGridViewCellStyle2.NullValue = null;
+            colDateOfBirth.DefaultCellStyle = dataGridViewCellStyle2;
+            colDateOfBirth.HeaderText = "Date of Birth";
+            colDateOfBirth.Name = "colDateOfBirth";
+            colDateOfBirth.ReadOnly = true;
+            // 
+            // colMobile
+            // 
+            colMobile.DataPropertyName = "mobile_number";
+            colMobile.HeaderText = "Mobile No.";
+            colMobile.Name = "colMobile";
+            colMobile.ReadOnly = true;
+            colMobile.Width = 110;
+            // 
+            // colLandline
+            // 
+            colLandline.DataPropertyName = "landline_number";
+            colLandline.HeaderText = "Landline No.";
+            colLandline.Name = "colLandline";
+            colLandline.ReadOnly = true;
+            colLandline.Width = 110;
+            // 
+            // colEmail
+            // 
+            colEmail.DataPropertyName = "email";
+            colEmail.HeaderText = "Email";
+            colEmail.Name = "colEmail";
+            colEmail.ReadOnly = true;
+            colEmail.Width = 170;
+            // 
+            // colAddress
+            // 
+            colAddress.DataPropertyName = "address";
+            colAddress.HeaderText = "Address";
+            colAddress.Name = "colAddress";
+            colAddress.ReadOnly = true;
+            colAddress.Width = 260;
+            // 
+            // colGuardian
+            // 
+            colGuardian.DataPropertyName = "guardian_name";
+            colGuardian.HeaderText = "Guardian";
+            colGuardian.Name = "colGuardian";
+            colGuardian.ReadOnly = true;
+            colGuardian.Width = 250;
             // 
             // ucPatients
             // 
@@ -878,10 +959,6 @@
         private Label label28;
         private Button btnDeletePatient;
         private DataGridView dataGridViewPatientList;
-        private DataGridViewTextBoxColumn Username;
-        private DataGridViewTextBoxColumn FullName;
-        private DataGridViewTextBoxColumn Role;
-        private DataGridViewTextBoxColumn Status;
         private Label label31;
         private Label label6;
         private Label label7;
@@ -893,5 +970,16 @@
         private Button btnSearchClear;
         private Button btnClearPatient;
         private Label label30;
+        private DataGridViewTextBoxColumn colPatientNo;
+        private DataGridViewTextBoxColumn colFirstName;
+        private DataGridViewTextBoxColumn colMiddleName;
+        private DataGridViewTextBoxColumn colLastName;
+        private DataGridViewTextBoxColumn colGender;
+        private DataGridViewTextBoxColumn colDateOfBirth;
+        private DataGridViewTextBoxColumn colMobile;
+        private DataGridViewTextBoxColumn colLandline;
+        private DataGridViewTextBoxColumn colEmail;
+        private DataGridViewTextBoxColumn colAddress;
+        private DataGridViewTextBoxColumn colGuardian;
     }
 }

@@ -56,7 +56,7 @@ namespace ClinicManagementSystem
             dataGridViewPatientList.AllowUserToDeleteRows = false;
             dataGridViewPatientList.MultiSelect = false;
             dataGridViewPatientList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dataGridViewPatientList.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
+            dataGridViewPatientList.AutoGenerateColumns = false; // columns are made in the Designer (DataPropertyName)
         }
 
         private void ucPatients_Load(object? sender, EventArgs e)
@@ -81,14 +81,8 @@ namespace ClinicManagementSystem
 
         private void ShowInGrid(DataTable table)
         {
+            dataGridViewPatientList.AutoGenerateColumns = false;
             dataGridViewPatientList.DataSource = table;
-
-            if (dataGridViewPatientList.Columns.Contains("patient_id"))
-                dataGridViewPatientList.Columns["patient_id"].Visible = false;
-
-            if (dataGridViewPatientList.Columns.Contains("Date of Birth"))
-                dataGridViewPatientList.Columns["Date of Birth"].DefaultCellStyle.Format = "yyyy-MM-dd";
-
             dataGridViewPatientList.ClearSelection();
         }
 
@@ -97,13 +91,13 @@ namespace ClinicManagementSystem
             if (e.RowIndex < 0)
                 return;
 
-            object? idValue = dataGridViewPatientList.Rows[e.RowIndex].Cells["patient_id"].Value;
-            if (idValue == null || idValue == DBNull.Value)
+            // patient_id comes from the data row, so it does not need a grid column.
+            if (dataGridViewPatientList.Rows[e.RowIndex].DataBoundItem is not DataRowView row)
                 return;
 
             try
             {
-                Patient? patient = PatientsQuery.GetPatientById(Convert.ToInt32(idValue));
+                Patient? patient = PatientsQuery.GetPatientById(Convert.ToInt32(row["patient_id"]));
                 if (patient == null)
                 {
                     MessageBox.Show("This patient no longer exists. The list will be refreshed.", "Patients");
@@ -226,15 +220,6 @@ namespace ClinicManagementSystem
             SearchPatients();
         }
 
-        private void txtPatientSearchKeyword_KeyDown(object? sender, KeyEventArgs e)
-        {
-            if (e.KeyCode == Keys.Enter)
-            {
-                e.SuppressKeyPress = true;
-                SearchPatients();
-            }
-        }
-
         private void SearchPatients()
         {
             try
@@ -250,7 +235,7 @@ namespace ClinicManagementSystem
             }
         }
 
-        private void btnPatientClear_Click(object? sender, EventArgs e)
+        private void btnSearchClear_Click(object? sender, EventArgs e)
         {
             txtPatientSearchKeyword.Clear();
             cbPatientSearchby.SelectedIndex = 0;

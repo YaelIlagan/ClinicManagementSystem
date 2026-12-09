@@ -9,17 +9,17 @@ namespace ClinicManagementSystem.Queries
     {
         private const string ListSelect = @"
 SELECT p.patient_id,
-       p.patient_no       AS [Patient ID No.],
-       p.first_name       AS [First Name],
-       p.middle_name      AS [Middle Name],
-       p.last_name        AS [Last Name],
-       p.gender           AS [Gender],
-       p.date_of_birth    AS [Date of Birth],
-       p.mobile_number    AS [Mobile No.],
-       p.landline_number  AS [Landline No.],
-       p.email            AS [Email],
-       CONCAT_WS(', ', p.house_no_street, p.municipality, p.city_province, p.zip_code) AS [Address],
-       g.full_name        AS [Guardian]
+       p.patient_no,
+       p.first_name,
+       p.middle_name,
+       p.last_name,
+       p.gender,
+       p.date_of_birth,
+       p.mobile_number,
+       p.landline_number,
+       p.email,
+       CONCAT_WS(', ', p.house_no_street, p.municipality, p.city_province, p.zip_code) AS address,
+       g.full_name AS guardian_name
 FROM Patients p
 LEFT JOIN Guardians g ON g.guardian_id = p.guardian_id
 ";
