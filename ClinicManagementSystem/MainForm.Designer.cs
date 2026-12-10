@@ -49,9 +49,9 @@
             label3 = new Label();
             panel7 = new Panel();
             label15 = new Label();
-            label8 = new Label();
-            label7 = new Label();
-            pictureBox1 = new PictureBox();
+            lblUserName = new Label();
+            lblUserRole = new Label();
+            picUser = new PictureBox();
             btnLogOut = new Button();
             label6 = new Label();
             label5 = new Label();
@@ -61,7 +61,7 @@
             label13 = new Label();
             pnlSidebar.SuspendLayout();
             panel7.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)picUser).BeginInit();
             SuspendLayout();
             // 
             // pnlTopbar
@@ -330,9 +330,9 @@
             // 
             panel7.BackColor = Color.White;
             panel7.Controls.Add(label15);
-            panel7.Controls.Add(label8);
-            panel7.Controls.Add(label7);
-            panel7.Controls.Add(pictureBox1);
+            panel7.Controls.Add(lblUserName);
+            panel7.Controls.Add(lblUserRole);
+            panel7.Controls.Add(picUser);
             panel7.Location = new Point(5, 617);
             panel7.Name = "panel7";
             panel7.Padding = new Padding(3, 5, 3, 5);
@@ -348,35 +348,36 @@
             label15.Size = new Size(1, 40);
             label15.TabIndex = 27;
             // 
-            // label8
+            // lblUserName
             // 
-            label8.AutoSize = true;
-            label8.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(57, 7);
-            label8.Name = "label8";
-            label8.Size = new Size(120, 25);
-            label8.TabIndex = 26;
-            label8.Text = "Rodd Rigue";
+            lblUserName.AutoEllipsis = true;
+            lblUserName.AutoSize = false;
+            lblUserName.Font = new Font("Segoe UI Black", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblUserName.Location = new Point(57, 7);
+            lblUserName.Name = "lblUserName";
+            lblUserName.Size = new Size(178, 22);
+            lblUserName.TabIndex = 26;
+            lblUserName.Text = "Rodd Rigue";
             // 
-            // label7
+            // lblUserRole
             // 
-            label7.AutoSize = true;
-            label7.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            label7.Location = new Point(60, 30);
-            label7.Name = "label7";
-            label7.Size = new Size(34, 17);
-            label7.TabIndex = 25;
-            label7.Text = "Staff";
+            lblUserRole.AutoSize = true;
+            lblUserRole.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            lblUserRole.Location = new Point(60, 30);
+            lblUserRole.Name = "lblUserRole";
+            lblUserRole.Size = new Size(34, 17);
+            lblUserRole.TabIndex = 25;
+            lblUserRole.Text = "Staff";
             // 
-            // pictureBox1
+            // picUser
             // 
-            pictureBox1.BackgroundImage = (Image)resources.GetObject("pictureBox1.BackgroundImage");
-            pictureBox1.BackgroundImageLayout = ImageLayout.Stretch;
-            pictureBox1.Location = new Point(7, 7);
-            pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(40, 40);
-            pictureBox1.TabIndex = 10;
-            pictureBox1.TabStop = false;
+            picUser.BackgroundImage = (Image)resources.GetObject("picUser.BackgroundImage");
+            picUser.BackgroundImageLayout = ImageLayout.Stretch;
+            picUser.Location = new Point(7, 7);
+            picUser.Name = "picUser";
+            picUser.Size = new Size(40, 40);
+            picUser.TabIndex = 10;
+            picUser.TabStop = false;
             // 
             // btnLogOut
             // 
@@ -392,6 +393,7 @@
             btnLogOut.TabIndex = 10;
             btnLogOut.Text = "Log Out";
             btnLogOut.UseVisualStyleBackColor = false;
+            btnLogOut.Click += btnLogOut_Click;
             // 
             // label6
             // 
@@ -470,7 +472,7 @@
             pnlSidebar.PerformLayout();
             panel7.ResumeLayout(false);
             panel7.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)picUser).EndInit();
             ResumeLayout(false);
         }
 
@@ -484,9 +486,9 @@
         private Panel panel7;
         private Button btnLogOut;
         private Label label6;
-        private PictureBox pictureBox1;
-        private Label label8;
-        private Label label7;
+        private PictureBox picUser;
+        private Label lblUserName;
+        private Label lblUserRole;
         
         private RadioButton rbtnActivityLogs;
         private RadioButton rbtnUserManagement;

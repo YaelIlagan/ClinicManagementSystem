@@ -28,9 +28,10 @@
         /// </summary>
         private void InitializeComponent()
         {
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             pnlSearch = new Panel();
             btnActivityLogsRefresh = new Button();
             btnActivityLogsViewDetails = new Button();
@@ -49,10 +50,11 @@
             label29 = new Label();
             label26 = new Label();
             dataGridViewActivityLogsList = new DataGridView();
-            Username = new DataGridViewTextBoxColumn();
-            FullName = new DataGridViewTextBoxColumn();
-            Role = new DataGridViewTextBoxColumn();
-            Status = new DataGridViewTextBoxColumn();
+            colDateTime = new DataGridViewTextBoxColumn();
+            colUsername = new DataGridViewTextBoxColumn();
+            colModule = new DataGridViewTextBoxColumn();
+            colAction = new DataGridViewTextBoxColumn();
+            colDescription = new DataGridViewTextBoxColumn();
             pnlLogs = new Panel();
             pnlSearch.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewActivityLogsList).BeginInit();
@@ -97,6 +99,7 @@
             btnActivityLogsRefresh.TabIndex = 48;
             btnActivityLogsRefresh.Text = "Refresh";
             btnActivityLogsRefresh.UseVisualStyleBackColor = false;
+            btnActivityLogsRefresh.Click += btnActivityLogsRefresh_Click;
             // 
             // btnActivityLogsViewDetails
             // 
@@ -111,6 +114,7 @@
             btnActivityLogsViewDetails.TabIndex = 47;
             btnActivityLogsViewDetails.Text = "View Details";
             btnActivityLogsViewDetails.UseVisualStyleBackColor = false;
+            btnActivityLogsViewDetails.Click += btnActivityLogsViewDetails_Click;
             // 
             // label5
             // 
@@ -161,6 +165,7 @@
             dateTimePickerDateTo.Name = "dateTimePickerDateTo";
             dateTimePickerDateTo.Size = new Size(130, 27);
             dateTimePickerDateTo.TabIndex = 42;
+            dateTimePickerDateTo.ValueChanged += FilterChanged;
             // 
             // label1
             // 
@@ -181,6 +186,7 @@
             dateTimePickerDateFrom.Name = "dateTimePickerDateFrom";
             dateTimePickerDateFrom.Size = new Size(130, 27);
             dateTimePickerDateFrom.TabIndex = 40;
+            dateTimePickerDateFrom.ValueChanged += FilterChanged;
             // 
             // cbActivityLogsAction
             // 
@@ -190,6 +196,7 @@
             cbActivityLogsAction.Name = "cbActivityLogsAction";
             cbActivityLogsAction.Size = new Size(144, 28);
             cbActivityLogsAction.TabIndex = 39;
+            cbActivityLogsAction.SelectedIndexChanged += FilterChanged;
             // 
             // cbActivityLogsModule
             // 
@@ -199,6 +206,7 @@
             cbActivityLogsModule.Name = "cbActivityLogsModule";
             cbActivityLogsModule.Size = new Size(173, 28);
             cbActivityLogsModule.TabIndex = 38;
+            cbActivityLogsModule.SelectedIndexChanged += FilterChanged;
             // 
             // cbActivityLogsUsername
             // 
@@ -208,6 +216,7 @@
             cbActivityLogsUsername.Name = "cbActivityLogsUsername";
             cbActivityLogsUsername.Size = new Size(173, 28);
             cbActivityLogsUsername.TabIndex = 30;
+            cbActivityLogsUsername.SelectedIndexChanged += FilterChanged;
             // 
             // label27
             // 
@@ -226,6 +235,7 @@
             txtActivityLogsSearch.Name = "txtActivityLogsSearch";
             txtActivityLogsSearch.Size = new Size(326, 27);
             txtActivityLogsSearch.TabIndex = 32;
+            txtActivityLogsSearch.TextChanged += FilterChanged;
             // 
             // label29
             // 
@@ -252,63 +262,82 @@
             dataGridViewActivityLogsList.BackgroundColor = Color.FromArgb(247, 251, 248);
             dataGridViewActivityLogsList.BorderStyle = BorderStyle.None;
             dataGridViewActivityLogsList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            dataGridViewActivityLogsList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridViewActivityLogsList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewActivityLogsList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewActivityLogsList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.White;
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
-            dataGridViewActivityLogsList.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewActivityLogsList.Columns.AddRange(new DataGridViewColumn[] { colDateTime, colUsername, colModule, colAction, colDescription });
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
+            dataGridViewActivityLogsList.DefaultCellStyle = dataGridViewCellStyle3;
             dataGridViewActivityLogsList.EnableHeadersVisualStyles = false;
             dataGridViewActivityLogsList.GridColor = Color.Silver;
             dataGridViewActivityLogsList.Location = new Point(8, 17);
             dataGridViewActivityLogsList.Name = "dataGridViewActivityLogsList";
             dataGridViewActivityLogsList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle6.BackColor = Color.White;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewActivityLogsList.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.BackColor = Color.White;
+            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewActivityLogsList.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
             dataGridViewActivityLogsList.RowHeadersVisible = false;
             dataGridViewActivityLogsList.Size = new Size(834, 444);
             dataGridViewActivityLogsList.TabIndex = 3;
+            dataGridViewActivityLogsList.CellDoubleClick += dataGridViewActivityLogsList_CellDoubleClick;
             // 
-            // Username
+            // colDateTime
             // 
-            Username.HeaderText = "Username";
-            Username.Name = "Username";
-            Username.Width = 120;
+            colDateTime.DataPropertyName = "created_at";
+            dataGridViewCellStyle2.Format = "yyyy-MM-dd";
+            colDateTime.DefaultCellStyle = dataGridViewCellStyle2;
+            colDateTime.HeaderText = "Date and Time";
+            colDateTime.Name = "colDateTime";
+            colDateTime.ReadOnly = true;
+            colDateTime.Width = 170;
             // 
-            // FullName
+            // colUsername
             // 
-            FullName.HeaderText = "Full Name";
-            FullName.Name = "FullName";
-            FullName.Width = 300;
+            colUsername.DataPropertyName = "username";
+            colUsername.HeaderText = "Username";
+            colUsername.Name = "colUsername";
+            colUsername.ReadOnly = true;
+            colUsername.Width = 130;
             // 
-            // Role
+            // colModule
             // 
-            Role.HeaderText = "Role";
-            Role.Name = "Role";
-            Role.Width = 150;
+            colModule.DataPropertyName = "module";
+            colModule.HeaderText = "Module";
+            colModule.Name = "colModule";
+            colModule.ReadOnly = true;
+            colModule.Width = 140;
             // 
-            // Status
+            // colAction
             // 
-            Status.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Status.HeaderText = "Status";
-            Status.Name = "Status";
+            colAction.DataPropertyName = "action";
+            colAction.HeaderText = "Action";
+            colAction.Name = "colAction";
+            colAction.ReadOnly = true;
+            colAction.Width = 110;
+            // 
+            // colDescription
+            // 
+            colDescription.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colDescription.DataPropertyName = "description";
+            colDescription.HeaderText = "Description";
+            colDescription.Name = "colDescription";
+            colDescription.ReadOnly = true;
             // 
             // pnlLogs
             // 
@@ -334,6 +363,7 @@
             Name = "ucActivityLogs";
             Padding = new Padding(5);
             Size = new Size(868, 663);
+            Load += ucActivityLogs_Load;
             pnlSearch.ResumeLayout(false);
             pnlSearch.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewActivityLogsList).EndInit();
@@ -362,10 +392,11 @@
         private Button btnActivityLogsViewDetails;
         private Label label26;
         private DataGridView dataGridViewActivityLogsList;
-        private DataGridViewTextBoxColumn Username;
-        private DataGridViewTextBoxColumn FullName;
-        private DataGridViewTextBoxColumn Role;
-        private DataGridViewTextBoxColumn Status;
         private Panel pnlLogs;
+        private DataGridViewTextBoxColumn colDateTime;
+        private DataGridViewTextBoxColumn colUsername;
+        private DataGridViewTextBoxColumn colModule;
+        private DataGridViewTextBoxColumn colAction;
+        private DataGridViewTextBoxColumn colDescription;
     }
 }

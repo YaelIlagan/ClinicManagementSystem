@@ -25,6 +25,11 @@ namespace ClinicManagementSystem
         {
             cbDoctorSearchby.SelectedIndex = 0;
 
+
+            PhoneInput.Attach(txtDoctorPersonalMobileNumber);
+
+            cbDoctorSpecialization.SelectedIndex = 0;
+
             dataGridViewDoctorList.AutoGenerateColumns = false;
         }
 
@@ -218,7 +223,7 @@ namespace ClinicManagementSystem
             cbDoctorGender.SelectedIndex = -1;
             dateTimePickerDoctorDateOfBirth.Value = DateTime.Today;
             txtDoctorLicenseNumber.Clear();
-            txtDoctorSpecialization.Clear();
+            cbDoctorSpecialization.SelectedIndex = -1;
             txtDoctorPersonalMobileNumber.Clear();
             txtDoctorPersonalLandlineNumber.Clear();
             txtDoctorEmailAddress.Clear();
@@ -246,14 +251,33 @@ namespace ClinicManagementSystem
             dateTimePickerDoctorDateOfBirth.Value = dob;
 
             txtDoctorLicenseNumber.Text = d.LicenseNumber ?? "";
-            txtDoctorSpecialization.Text = d.Specialization ?? "";
-            txtDoctorPersonalMobileNumber.Text = d.MobileNumber ?? "";
+            SelectSpecialization(d.Specialization);
+            PhoneInput.SetText(txtDoctorPersonalMobileNumber, d.MobileNumber);
             txtDoctorPersonalLandlineNumber.Text = d.LandlineNumber ?? "";
             txtDoctorEmailAddress.Text = d.Email ?? "";
             txtDoctorHouseNo.Text = d.HouseNoStreet ?? "";
             txtDoctorMunicipality.Text = d.Municipality ?? "";
             txtDoctorCityProvince.Text = d.CityProvince ?? "";
             txtDoctorZipCode.Text = d.ZipCode ?? "";
+        }
+
+        // Picks the doctor's specialization in the drop-down.
+        // Older records may have a name that is not in the list (typed by hand before),
+        // so it is added to the list for now; otherwise saving would wipe it out.
+        private void SelectSpecialization(string? specialization)
+        {
+            string value = (specialization ?? "").Trim();
+            if (value == "")
+            {
+                cbDoctorSpecialization.SelectedIndex = -1;
+                return;
+            }
+
+            int index = cbDoctorSpecialization.FindStringExact(value);
+            if (index < 0)
+                index = cbDoctorSpecialization.Items.Add(value);
+
+            cbDoctorSpecialization.SelectedIndex = index;
         }
 
         private Doctor ReadForm()
@@ -266,9 +290,9 @@ namespace ClinicManagementSystem
                 Gender = cbDoctorGender.SelectedItem?.ToString(),
                 DateOfBirth = dateTimePickerDoctorDateOfBirth.Value.Date,
                 LicenseNumber = txtDoctorLicenseNumber.Text.Trim(),
-                Specialization = txtDoctorSpecialization.Text.Trim(),
+                Specialization = cbDoctorSpecialization.SelectedItem?.ToString(),
                 Email = txtDoctorEmailAddress.Text.Trim(),
-                MobileNumber = txtDoctorPersonalMobileNumber.Text.Trim(),
+                MobileNumber = PhoneInput.Format(txtDoctorPersonalMobileNumber.Text),
                 LandlineNumber = txtDoctorPersonalLandlineNumber.Text.Trim(),
                 HouseNoStreet = txtDoctorHouseNo.Text.Trim(),
                 Municipality = txtDoctorMunicipality.Text.Trim(),
@@ -290,8 +314,8 @@ namespace ClinicManagementSystem
             if (dateTimePickerDoctorDateOfBirth.Value.Date >= DateTime.Today)
                 return Invalid("Please set the doctor's date of birth.", dateTimePickerDoctorDateOfBirth);
 
-            if (string.IsNullOrWhiteSpace(txtDoctorSpecialization.Text))
-                return Invalid("Specialization is required.", txtDoctorSpecialization);
+            if (cbDoctorSpecialization.SelectedIndex < 0)
+                return Invalid("Please select a specialization.", cbDoctorSpecialization);
 
             if (string.IsNullOrWhiteSpace(txtDoctorLicenseNumber.Text))
                 return Invalid("License number is required.", txtDoctorLicenseNumber);
@@ -300,8 +324,8 @@ namespace ClinicManagementSystem
             if (email != "" && !Validator.IsValidEmail(email))
                 return Invalid("Please enter a valid email address.", txtDoctorEmailAddress);
 
-            if (!Validator.IsValidPhone(txtDoctorPersonalMobileNumber.Text))
-                return Invalid("Mobile number can only contain digits, spaces, + - ( ).", txtDoctorPersonalMobileNumber);
+            if (!PhoneInput.IsValid(txtDoctorPersonalMobileNumber.Text))
+                return Invalid("Mobile number must be 11 digits (example: 0912-360-9802).", txtDoctorPersonalMobileNumber);
 
             if (!Validator.IsValidPhone(txtDoctorPersonalLandlineNumber.Text))
                 return Invalid("Landline number can only contain digits, spaces, + - ( ).", txtDoctorPersonalLandlineNumber);

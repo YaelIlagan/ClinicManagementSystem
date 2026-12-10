@@ -147,7 +147,7 @@ ORDER BY a.appointment_date DESC, a.appointment_time DESC";
         // The patient and doctor are taken from the chosen appointment, so they always match it.
         // Throws InvalidOperationException with a clear message if the appointment cannot be used.
         // Returns the new record_id.
-        public static int InsertMedicalRecord(MedicalRecord m)
+        private static int InsertMedicalRecordCore(MedicalRecord m)
         {
             return DatabaseHelper.RunInTransaction<int>((conn, tran) =>
             {
@@ -171,7 +171,7 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
         // Returns false if the record no longer exists.
         // If the appointment was changed, patient and doctor follow the new appointment.
-        public static bool UpdateMedicalRecord(MedicalRecord m)
+        private static bool UpdateMedicalRecordCore(MedicalRecord m)
         {
             return DatabaseHelper.RunInTransaction<bool>((conn, tran) =>
             {
@@ -213,7 +213,7 @@ WHERE record_id = @RecordId AND deleted_at IS NULL";
 
         // ---------- DELETE (soft delete: the row stays in SQL Server) ----------
 
-        public static bool DeleteMedicalRecord(int recordId)
+        private static bool DeleteMedicalRecordCore(int recordId)
         {
             string sql = @"
 UPDATE Medical_Records
@@ -270,6 +270,34 @@ WHERE a.appointment_id = @Id AND a.deleted_at IS NULL";
 
             m.PatientId = Convert.ToInt32(a["patient_id"]);
             m.DoctorId = Convert.ToInt32(a["doctor_id"]);
+        }
+
+        // ---------- Public methods (these also write the activity log) ----------
+
+        public static int InsertMedicalRecord(MedicalRecord m)
+        {
+            int id = InsertMedicalRecordCore(m);
+            ActivityLogQuery.Write(ActivityLogQuery.ModuleMedicalRecords, ActivityLogQuery.ActionAdd,
+                "Added medical record #" + id);
+            return id;
+        }
+
+        public static bool UpdateMedicalRecord(MedicalRecord m)
+        {
+            bool updated = UpdateMedicalRecordCore(m);
+            if (updated)
+                ActivityLogQuery.Write(ActivityLogQuery.ModuleMedicalRecords, ActivityLogQuery.ActionUpdate,
+                    "Updated medical record #" + m.RecordId);
+            return updated;
+        }
+
+        public static bool DeleteMedicalRecord(int recordId)
+        {
+            bool deleted = DeleteMedicalRecordCore(recordId);
+            if (deleted)
+                ActivityLogQuery.Write(ActivityLogQuery.ModuleMedicalRecords, ActivityLogQuery.ActionDelete,
+                    "Deleted medical record #" + recordId);
+            return deleted;
         }
     }
 }

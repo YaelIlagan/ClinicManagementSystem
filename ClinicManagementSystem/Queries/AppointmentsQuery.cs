@@ -124,7 +124,7 @@ WHERE a.appointment_id = @AppointmentId AND a.deleted_at IS NULL";
         }
 
         // Insert--
-        public static int InsertAppointment(Appointment a)
+        private static int InsertAppointmentCore(Appointment a)
         {
             string status = CleanStatus(a.Status);
 
@@ -157,7 +157,7 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);";
         }
 
         // Update--
-        public static bool UpdateAppointment(Appointment a)
+        private static bool UpdateAppointmentCore(Appointment a)
         {
             string status = CleanStatus(a.Status);
 
@@ -209,7 +209,7 @@ WHERE appointment_id = @Id AND deleted_at IS NULL";
             }, IsolationLevel.Serializable);
         }
 
-        public static bool RescheduleAppointment(int appointmentId, DateTime newDate, TimeSpan newTime)
+        private static bool RescheduleAppointmentCore(int appointmentId, DateTime newDate, TimeSpan newTime)
         {
             return DatabaseHelper.RunInTransaction<bool>((conn, tran) =>
             {
@@ -243,7 +243,7 @@ WHERE appointment_id = @Id AND deleted_at IS NULL";
             }, IsolationLevel.Serializable);
         }
 
-        public static bool CancelAppointment(int appointmentId)
+        private static bool CancelAppointmentCore(int appointmentId)
         {
             string sql = @"
 UPDATE Appointments
@@ -255,7 +255,7 @@ WHERE appointment_id = @AppointmentId AND deleted_at IS NULL AND status = 'Sched
         }
 
         // Soft-delete--
-        public static bool DeleteAppointment(int appointmentId)
+        private static bool DeleteAppointmentCore(int appointmentId)
         {
             string sql = @"
 UPDATE Appointments
@@ -346,6 +346,59 @@ WHERE " + idColumn + @" = @Id
                 DatabaseHelper.Param("@ExcludeId", SqlDbType.Int, 0, excludeAppointmentId));
 
             return Convert.ToInt32(count);
+        }
+
+        // ---------- Public methods (these also write the activity log) ----------
+
+        public static int InsertAppointment(Appointment a)
+        {
+            int id = InsertAppointmentCore(a);
+            ActivityLogQuery.Write(ActivityLogQuery.ModuleAppointments, ActivityLogQuery.ActionAdd,
+                "Scheduled appointment #" + id + " on " + DescribeSlot(a.AppointmentDate, a.AppointmentTime));
+            return id;
+        }
+
+        public static bool UpdateAppointment(Appointment a)
+        {
+            bool updated = UpdateAppointmentCore(a);
+            if (updated)
+                ActivityLogQuery.Write(ActivityLogQuery.ModuleAppointments, ActivityLogQuery.ActionUpdate,
+                    "Updated appointment #" + a.AppointmentId + " (" + a.Status + ", " + DescribeSlot(a.AppointmentDate, a.AppointmentTime) + ")");
+            return updated;
+        }
+
+        public static bool RescheduleAppointment(int appointmentId, DateTime newDate, TimeSpan newTime)
+        {
+            bool done = RescheduleAppointmentCore(appointmentId, newDate, newTime);
+            if (done)
+                ActivityLogQuery.Write(ActivityLogQuery.ModuleAppointments, ActivityLogQuery.ActionReschedule,
+                    "Rescheduled appointment #" + appointmentId + " to " + DescribeSlot(newDate, newTime));
+            return done;
+        }
+
+        public static bool CancelAppointment(int appointmentId)
+        {
+            bool done = CancelAppointmentCore(appointmentId);
+            if (done)
+                ActivityLogQuery.Write(ActivityLogQuery.ModuleAppointments, ActivityLogQuery.ActionCancel,
+                    "Cancelled appointment #" + appointmentId);
+            return done;
+        }
+
+        public static bool DeleteAppointment(int appointmentId)
+        {
+            bool done = DeleteAppointmentCore(appointmentId);
+            if (done)
+                ActivityLogQuery.Write(ActivityLogQuery.ModuleAppointments, ActivityLogQuery.ActionDelete,
+                    "Deleted appointment #" + appointmentId);
+            return done;
+        }
+
+        // "2026-12-04 at 9:30 AM"
+        private static string DescribeSlot(DateTime date, TimeSpan time)
+        {
+            return date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+                 + " at " + DateTime.Today.Add(time).ToString("h:mm tt", CultureInfo.InvariantCulture);
         }
     }
 }

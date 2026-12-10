@@ -111,12 +111,11 @@ ORDER BY event_time DESC";
         // ---------- Chart data ----------
 
         // Bar graph: how many different patients each active doctor has
-        // (patients with a non-cancelled appointment with that doctor). Top 10, most patients first.
+        // (patients with a non-cancelled appointment with that doctor). Every active doctor is listed, most patients first.
         public static DataTable GetPatientsPerDoctor()
         {
             string sql = @"
-SELECT TOP 10
-       d.doctor_id,
+SELECT d.doctor_id,
        CONCAT_WS(' ', d.first_name, d.last_name) AS doctor_name,
        COUNT(DISTINCT a.patient_id) AS total
 FROM Doctors d

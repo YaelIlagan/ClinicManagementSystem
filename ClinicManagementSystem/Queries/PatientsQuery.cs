@@ -113,7 +113,7 @@ SELECT p.*,
         }
 
         //Insert
-        public static int InsertPatient(Patient p)
+        private static int InsertPatientCore(Patient p)
         {
             return DatabaseHelper.RunInTransaction<int>((conn, tran) =>
             {
@@ -146,7 +146,7 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);";
         }
 
         //update
-        public static bool UpdatePatient(Patient p)
+        private static bool UpdatePatientCore(Patient p)
         {
             return DatabaseHelper.RunInTransaction<bool>((conn, tran) =>
             {
@@ -201,7 +201,7 @@ WHERE patient_id = @PatientId AND deleted_at IS NULL";
             });
         }
 
-        public static bool DeletePatient(int patientId)
+        private static bool DeletePatientCore(int patientId)
         {
             string sql = @"
 UPDATE Patients
@@ -293,6 +293,44 @@ WHERE patient_no LIKE 'PAT-[0-9][0-9][0-9][0-9][0-9][0-9]'";
             object? max = DatabaseHelper.ExecuteScalar(sql, conn, tran);
             int next = Convert.ToInt32(max) + 1;
             return "PAT-" + next.ToString("D6");
+        }
+
+        // ---------- Public methods (these also write the activity log) ----------
+
+        public static int InsertPatient(Patient p)
+        {
+            int id = InsertPatientCore(p);
+            ActivityLogQuery.Write(ActivityLogQuery.ModulePatients, ActivityLogQuery.ActionAdd,
+                "Added patient " + p.PatientNo + " - " + p.FirstName + " " + p.LastName);
+            return id;
+        }
+
+        public static bool UpdatePatient(Patient p)
+        {
+            bool updated = UpdatePatientCore(p);
+            if (updated)
+                ActivityLogQuery.Write(ActivityLogQuery.ModulePatients, ActivityLogQuery.ActionUpdate,
+                    "Updated patient " + p.FirstName + " " + p.LastName);
+            return updated;
+        }
+
+        public static bool DeletePatient(int patientId)
+        {
+            string label = GetPatientLabel(patientId);
+            bool deleted = DeletePatientCore(patientId);
+            if (deleted)
+                ActivityLogQuery.Write(ActivityLogQuery.ModulePatients, ActivityLogQuery.ActionDelete,
+                    "Deleted patient " + label);
+            return deleted;
+        }
+
+        // "PAT-000001 - Maria Santos" (for the log text)
+        private static string GetPatientLabel(int patientId)
+        {
+            object? label = DatabaseHelper.ExecuteScalar(
+                "SELECT patient_no + ' - ' + first_name + ' ' + last_name FROM Patients WHERE patient_id = @Id",
+                DatabaseHelper.Param("@Id", SqlDbType.Int, 0, patientId));
+            return label?.ToString() ?? ("ID " + patientId);
         }
     }
 }

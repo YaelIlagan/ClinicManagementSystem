@@ -18,7 +18,9 @@ namespace ClinicManagementSystem
 
             dataGridViewDashboardActivityList.AutoGenerateColumns = false;
         }
-            
+
+        private Panel? barGraphHost;
+
         private void ucDashboard_Load(object? sender, EventArgs e)
         {
             LoadDashboard();
@@ -77,6 +79,7 @@ namespace ClinicManagementSystem
             series.Points.Clear();
             series.IsValueShownAsLabel = true;
             series.LegendText = "Patients";
+            series.IsXValueIndexed = true;
 
             // A bar chart draws the first point at the bottom,
             // so add them backwards to get the doctor with the most patients on top.
@@ -84,8 +87,23 @@ namespace ClinicManagementSystem
             for (int i = table.Rows.Count - 1; i >= 0; i--)
             {
                 int total = Convert.ToInt32(table.Rows[i]["total"]);
-                series.Points.AddXY(table.Rows[i]["doctor_name"].ToString(), total);
+
+                // Give every bar its own number (1, 2, 3...) as its position,
+                // then show the doctor's name as the label. Without a position of
+                // its own, every bar is drawn on top of the others.
+                int index = series.Points.AddXY(series.Points.Count + 1, total);
+                series.Points[index].AxisLabel = table.Rows[i]["doctor_name"].ToString();
+
                 if (total > max) max = total;
+            }
+
+            // Give every doctor about 28 pixels; scroll if they do not all fit.
+            if (barGraphHost != null)
+            {
+                int needed = table.Rows.Count * 28 + 90; // + title, legend, axis
+                bool scrolls = needed > barGraphHost.Height;
+                int width = barGraphHost.Width - (scrolls ? SystemInformation.VerticalScrollBarWidth : 0);
+                ucDashboardBarGraph.Size = new Size(width, Math.Max(barGraphHost.Height, needed));
             }
 
             ChartArea area = ucDashboardBarGraph.ChartAreas[0];

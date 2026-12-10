@@ -62,8 +62,9 @@
             label9 = new Label();
             label26 = new Label();
             ucDashboardPieChart = new System.Windows.Forms.DataVisualization.Charting.Chart();
-            ucDashboardBarGraph = new System.Windows.Forms.DataVisualization.Charting.Chart();
             panel2 = new Panel();
+            panel3 = new Panel();
+            ucDashboardBarGraph = new System.Windows.Forms.DataVisualization.Charting.Chart();
             panel1.SuspendLayout();
             panel9.SuspendLayout();
             panel10.SuspendLayout();
@@ -72,8 +73,9 @@
             panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardActivityList).BeginInit();
             ((System.ComponentModel.ISupportInitialize)ucDashboardPieChart).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)ucDashboardBarGraph).BeginInit();
             panel2.SuspendLayout();
+            panel3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)ucDashboardBarGraph).BeginInit();
             SuspendLayout();
             // 
             // panel1
@@ -376,15 +378,36 @@
             ucDashboardPieChart.TabIndex = 3;
             ucDashboardPieChart.Text = "PIE CHART";
             // 
+            // panel2
+            // 
+            panel2.BackColor = Color.FromArgb(234, 249, 235);
+            panel2.Controls.Add(panel3);
+            panel2.Controls.Add(ucDashboardPieChart);
+            panel2.Location = new Point(8, 284);
+            panel2.Name = "panel2";
+            panel2.Padding = new Padding(5);
+            panel2.Size = new Size(835, 320);
+            panel2.TabIndex = 5;
+            // 
+            // panel3
+            // 
+            panel3.AutoScroll = true;
+            panel3.Controls.Add(ucDashboardBarGraph);
+            panel3.Location = new Point(8, 8);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(405, 304);
+            panel3.TabIndex = 4;
+            // 
             // ucDashboardBarGraph
             // 
             ucDashboardBarGraph.BorderlineColor = Color.Silver;
             ucDashboardBarGraph.BorderlineDashStyle = System.Windows.Forms.DataVisualization.Charting.ChartDashStyle.Solid;
+            chartArea2.AxisX.Enabled = System.Windows.Forms.DataVisualization.Charting.AxisEnabled.True;
             chartArea2.Name = "ChartArea1";
             ucDashboardBarGraph.ChartAreas.Add(chartArea2);
             legend2.Name = "Legend1";
             ucDashboardBarGraph.Legends.Add(legend2);
-            ucDashboardBarGraph.Location = new Point(8, 8);
+            ucDashboardBarGraph.Location = new Point(0, 0);
             ucDashboardBarGraph.Name = "ucDashboardBarGraph";
             ucDashboardBarGraph.Palette = System.Windows.Forms.DataVisualization.Charting.ChartColorPalette.SeaGreen;
             series2.ChartArea = "ChartArea1";
@@ -393,19 +416,8 @@
             series2.Name = "Patient";
             ucDashboardBarGraph.Series.Add(series2);
             ucDashboardBarGraph.Size = new Size(405, 304);
-            ucDashboardBarGraph.TabIndex = 4;
+            ucDashboardBarGraph.TabIndex = 5;
             ucDashboardBarGraph.Text = "BAR GRAPH";
-            // 
-            // panel2
-            // 
-            panel2.BackColor = Color.FromArgb(234, 249, 235);
-            panel2.Controls.Add(ucDashboardPieChart);
-            panel2.Controls.Add(ucDashboardBarGraph);
-            panel2.Location = new Point(8, 284);
-            panel2.Name = "panel2";
-            panel2.Padding = new Padding(5);
-            panel2.Size = new Size(835, 320);
-            panel2.TabIndex = 5;
             // 
             // ucDashboard
             // 
@@ -435,8 +447,9 @@
             panel6.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewDashboardActivityList).EndInit();
             ((System.ComponentModel.ISupportInitialize)ucDashboardPieChart).EndInit();
-            ((System.ComponentModel.ISupportInitialize)ucDashboardBarGraph).EndInit();
             panel2.ResumeLayout(false);
+            panel3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)ucDashboardBarGraph).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -463,12 +476,13 @@
         private Label label5;
         private Label label7;
         private System.Windows.Forms.DataVisualization.Charting.Chart ucDashboardPieChart;
-        private System.Windows.Forms.DataVisualization.Charting.Chart ucDashboardBarGraph;
         private Panel panel2;
         private Label label9;
         private DataGridView dataGridViewDashboardActivityList;
         private DataGridViewTextBoxColumn colActivity;
         private DataGridViewTextBoxColumn colSubject;
         private DataGridViewTextBoxColumn colWhen;
+        private Panel panel3;
+        private System.Windows.Forms.DataVisualization.Charting.Chart ucDashboardBarGraph;
     }
 }

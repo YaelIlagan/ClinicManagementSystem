@@ -25,6 +25,9 @@ namespace ClinicManagementSystem
         {
             cbPatientSearchby.SelectedIndex = 0;
             dataGridViewPatientList.AutoGenerateColumns = false;
+
+            PhoneInput.Attach(txtPatientPersonalMobileNumber);
+            PhoneInput.Attach(txtPatientGuardianMobileNumber);
         }
 
         private void ucPatients_Load(object? sender, EventArgs e)
@@ -251,7 +254,7 @@ namespace ClinicManagementSystem
             if (dob < dateTimePickerPatientDateOfBirth.MinDate) dob = dateTimePickerPatientDateOfBirth.MinDate;
             dateTimePickerPatientDateOfBirth.Value = dob;
 
-            txtPatientPersonalMobileNumber.Text = p.MobileNumber ?? "";
+            PhoneInput.SetText(txtPatientPersonalMobileNumber, p.MobileNumber);
             txtPatientPersonalLandlineNumber.Text = p.LandlineNumber ?? "";
             txtPatientEmail.Text = p.Email ?? "";
             txtPatientHouseNo.Text = p.HouseNoStreet ?? "";
@@ -261,7 +264,7 @@ namespace ClinicManagementSystem
 
             txtPatientGuardianName.Text = p.Guardian.FullName ?? "";
             txtPatientGuardianCompleteAddress.Text = p.Guardian.CompleteAddress ?? "";
-            txtPatientGuardianMobileNumber.Text = p.Guardian.MobileNumber ?? "";
+            PhoneInput.SetText(txtPatientGuardianMobileNumber, p.Guardian.MobileNumber);
             txtPatientGuardianLandlineNumber.Text = p.Guardian.LandlineNumber ?? "";
         }
 
@@ -275,7 +278,7 @@ namespace ClinicManagementSystem
                 Gender = cbPatientGender.SelectedItem?.ToString(),
                 DateOfBirth = dateTimePickerPatientDateOfBirth.Value.Date,
                 Email = txtPatientEmail.Text.Trim(),
-                MobileNumber = txtPatientPersonalMobileNumber.Text.Trim(),
+                MobileNumber = PhoneInput.Format(txtPatientPersonalMobileNumber.Text),
                 LandlineNumber = txtPatientPersonalLandlineNumber.Text.Trim(),
                 HouseNoStreet = txtPatientHouseNo.Text.Trim(),
                 Municipality = txtPatientMunicipality.Text.Trim(),
@@ -285,7 +288,7 @@ namespace ClinicManagementSystem
 
             p.Guardian.FullName = txtPatientGuardianName.Text.Trim();
             p.Guardian.CompleteAddress = txtPatientGuardianCompleteAddress.Text.Trim();
-            p.Guardian.MobileNumber = txtPatientGuardianMobileNumber.Text.Trim();
+            p.Guardian.MobileNumber = PhoneInput.Format(txtPatientGuardianMobileNumber.Text);
             p.Guardian.LandlineNumber = txtPatientGuardianLandlineNumber.Text.Trim();
             return p;
         }
@@ -304,14 +307,14 @@ namespace ClinicManagementSystem
             if (email != "" && !Validator.IsValidEmail(email))
                 return Invalid("Please enter a valid email address.", txtPatientEmail);
 
-            if (!Validator.IsValidPhone(txtPatientPersonalMobileNumber.Text))
-                return Invalid("Mobile number can only contain digits, spaces, + - ( ).", txtPatientPersonalMobileNumber);
+            if (!PhoneInput.IsValid(txtPatientPersonalMobileNumber.Text))
+                return Invalid("Mobile number must be 11 digits (example: 0912-360-9802).", txtPatientPersonalMobileNumber);
 
             if (!Validator.IsValidPhone(txtPatientPersonalLandlineNumber.Text))
                 return Invalid("Landline number can only contain digits, spaces, + - ( ).", txtPatientPersonalLandlineNumber);
 
-            if (!Validator.IsValidPhone(txtPatientGuardianMobileNumber.Text))
-                return Invalid("Guardian mobile number can only contain digits, spaces, + - ( ).", txtPatientGuardianMobileNumber);
+            if (!PhoneInput.IsValid(txtPatientGuardianMobileNumber.Text))
+                return Invalid("Guardian mobile number must be 11 digits (example: 0912-360-9802).", txtPatientGuardianMobileNumber);
 
             if (!Validator.IsValidPhone(txtPatientGuardianLandlineNumber.Text))
                 return Invalid("Guardian landline number can only contain digits, spaces, + - ( ).", txtPatientGuardianLandlineNumber);

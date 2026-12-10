@@ -28,23 +28,23 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             panel3 = new Panel();
             label26 = new Label();
             btnAddUser = new Button();
             panel6 = new Panel();
             dataGridViewUserList = new DataGridView();
-            Username = new DataGridViewTextBoxColumn();
-            FullName = new DataGridViewTextBoxColumn();
-            Role = new DataGridViewTextBoxColumn();
-            Status = new DataGridViewTextBoxColumn();
             txtUserManagementSearch = new TextBox();
             btnEditUser = new Button();
             btnDeactivateUser = new Button();
             label30 = new Label();
             label27 = new Label();
+            Username = new DataGridViewTextBoxColumn();
+            FullName = new DataGridViewTextBoxColumn();
+            Role = new DataGridViewTextBoxColumn();
+            Status = new DataGridViewTextBoxColumn();
             panel3.SuspendLayout();
             panel6.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewUserList).BeginInit();
@@ -94,6 +94,7 @@
             btnAddUser.TabIndex = 64;
             btnAddUser.Text = "Add User";
             btnAddUser.UseVisualStyleBackColor = false;
+            btnAddUser.Click += btnAddUser_Click;
             // 
             // panel6
             // 
@@ -108,67 +109,51 @@
             // 
             // dataGridViewUserList
             // 
+            dataGridViewUserList.AllowUserToAddRows = false;
+            dataGridViewUserList.AllowUserToDeleteRows = false;
+            dataGridViewUserList.AllowUserToResizeRows = false;
             dataGridViewUserList.BackgroundColor = Color.FromArgb(247, 251, 248);
             dataGridViewUserList.BorderStyle = BorderStyle.None;
             dataGridViewUserList.ColumnHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = Color.WhiteSmoke;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = DataGridViewTriState.True;
-            dataGridViewUserList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = Color.WhiteSmoke;
+            dataGridViewCellStyle1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            dataGridViewCellStyle1.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle1.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
+            dataGridViewUserList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewUserList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewUserList.Columns.AddRange(new DataGridViewColumn[] { Username, FullName, Role, Status });
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.White;
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle5.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
-            dataGridViewUserList.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.White;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
+            dataGridViewUserList.DefaultCellStyle = dataGridViewCellStyle2;
             dataGridViewUserList.EnableHeadersVisualStyles = false;
             dataGridViewUserList.GridColor = Color.Gainsboro;
             dataGridViewUserList.Location = new Point(8, 17);
+            dataGridViewUserList.MultiSelect = false;
             dataGridViewUserList.Name = "dataGridViewUserList";
+            dataGridViewUserList.ReadOnly = true;
             dataGridViewUserList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = Color.White;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
-            dataGridViewUserList.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = Color.White;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            dataGridViewUserList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dataGridViewUserList.RowHeadersVisible = false;
+            dataGridViewUserList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewUserList.Size = new Size(817, 519);
             dataGridViewUserList.TabIndex = 3;
-            // 
-            // Username
-            // 
-            Username.HeaderText = "Username";
-            Username.Name = "Username";
-            Username.Width = 120;
-            // 
-            // FullName
-            // 
-            FullName.HeaderText = "Full Name";
-            FullName.Name = "FullName";
-            FullName.Width = 300;
-            // 
-            // Role
-            // 
-            Role.HeaderText = "Role";
-            Role.Name = "Role";
-            Role.Width = 150;
-            // 
-            // Status
-            // 
-            Status.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-            Status.HeaderText = "Status";
-            Status.Name = "Status";
+            dataGridViewUserList.CellDoubleClick += dataGridViewUserList_CellDoubleClick;
+            dataGridViewUserList.SelectionChanged += dataGridViewUserList_SelectionChanged;
             // 
             // txtUserManagementSearch
             // 
@@ -177,6 +162,7 @@
             txtUserManagementSearch.Name = "txtUserManagementSearch";
             txtUserManagementSearch.Size = new Size(399, 27);
             txtUserManagementSearch.TabIndex = 32;
+            txtUserManagementSearch.TextChanged += txtUserManagementSearch_TextChanged;
             // 
             // btnEditUser
             // 
@@ -193,6 +179,7 @@
             btnEditUser.TabIndex = 63;
             btnEditUser.Text = "Edit User";
             btnEditUser.UseVisualStyleBackColor = false;
+            btnEditUser.Click += btnEditUser_Click;
             // 
             // btnDeactivateUser
             // 
@@ -209,6 +196,7 @@
             btnDeactivateUser.TabIndex = 41;
             btnDeactivateUser.Text = "Deactivate User";
             btnDeactivateUser.UseVisualStyleBackColor = false;
+            btnDeactivateUser.Click += btnDeactivateUser_Click;
             // 
             // label30
             // 
@@ -228,6 +216,38 @@
             label27.TabIndex = 33;
             label27.Text = "Search:";
             // 
+            // Username
+            // 
+            Username.DataPropertyName = "username";
+            Username.HeaderText = "Username";
+            Username.Name = "Username";
+            Username.ReadOnly = true;
+            Username.Width = 120;
+            // 
+            // FullName
+            // 
+            FullName.DataPropertyName = "full_name";
+            FullName.HeaderText = "Full Name";
+            FullName.Name = "FullName";
+            FullName.ReadOnly = true;
+            FullName.Width = 300;
+            // 
+            // Role
+            // 
+            Role.DataPropertyName = "role";
+            Role.HeaderText = "Role";
+            Role.Name = "Role";
+            Role.ReadOnly = true;
+            Role.Width = 150;
+            // 
+            // Status
+            // 
+            Status.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            Status.DataPropertyName = "status";
+            Status.HeaderText = "Status";
+            Status.Name = "Status";
+            Status.ReadOnly = true;
+            // 
             // ucUserManagement
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -237,6 +257,7 @@
             Name = "ucUserManagement";
             Padding = new Padding(5);
             Size = new Size(868, 663);
+            Load += ucUserManagement_Load;
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
             panel6.ResumeLayout(false);
@@ -256,12 +277,12 @@
         private Label label30;
         private Button btnUserManagementDeactivateUser;
         private Button btnUserManagementEditUser;
+        private Button btnDeactivateUser;
+        private Button btnEditUser;
+        private Button btnAddUser;
         private DataGridViewTextBoxColumn Username;
         private DataGridViewTextBoxColumn FullName;
         private DataGridViewTextBoxColumn Role;
         private DataGridViewTextBoxColumn Status;
-        private Button btnDeactivateUser;
-        private Button btnEditUser;
-        private Button btnAddUser;
     }
 }

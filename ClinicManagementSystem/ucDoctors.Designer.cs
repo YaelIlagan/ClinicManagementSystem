@@ -45,7 +45,6 @@
             txtDoctorMiddleName = new TextBox();
             txtDoctorFirstName = new TextBox();
             txtDoctorLicenseNumber = new TextBox();
-            txtDoctorSpecialization = new TextBox();
             label21 = new Label();
             pnlSearch = new Panel();
             btnSearchClear = new Button();
@@ -72,6 +71,7 @@
             label30 = new Label();
             label26 = new Label();
             pnlDoctorsDetails = new Panel();
+            cbDoctorSpecialization = new ComboBox();
             label55 = new Label();
             label54 = new Label();
             btnClearDoctor = new Button();
@@ -226,15 +226,6 @@
             txtDoctorLicenseNumber.Name = "txtDoctorLicenseNumber";
             txtDoctorLicenseNumber.Size = new Size(262, 27);
             txtDoctorLicenseNumber.TabIndex = 46;
-            // 
-            // txtDoctorSpecialization
-            // 
-            txtDoctorSpecialization.Font = new Font("Segoe UI", 11.25F);
-            txtDoctorSpecialization.Location = new Point(274, 286);
-            txtDoctorSpecialization.MaxLength = 100;
-            txtDoctorSpecialization.Name = "txtDoctorSpecialization";
-            txtDoctorSpecialization.Size = new Size(262, 27);
-            txtDoctorSpecialization.TabIndex = 45;
             // 
             // label21
             // 
@@ -526,10 +517,10 @@
             pnlDoctorsDetails.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             pnlDoctorsDetails.BackColor = Color.FromArgb(247, 251, 248);
             pnlDoctorsDetails.BorderStyle = BorderStyle.FixedSingle;
+            pnlDoctorsDetails.Controls.Add(cbDoctorSpecialization);
             pnlDoctorsDetails.Controls.Add(label55);
             pnlDoctorsDetails.Controls.Add(label54);
             pnlDoctorsDetails.Controls.Add(txtDoctorLicenseNumber);
-            pnlDoctorsDetails.Controls.Add(txtDoctorSpecialization);
             pnlDoctorsDetails.Controls.Add(btnClearDoctor);
             pnlDoctorsDetails.Controls.Add(txtDoctorEmailAddress);
             pnlDoctorsDetails.Controls.Add(btnUpdateDoctor);
@@ -571,6 +562,17 @@
             pnlDoctorsDetails.Padding = new Padding(5);
             pnlDoctorsDetails.Size = new Size(815, 385);
             pnlDoctorsDetails.TabIndex = 39;
+            // 
+            // cbDoctorSpecialization
+            // 
+            cbDoctorSpecialization.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbDoctorSpecialization.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cbDoctorSpecialization.FormattingEnabled = true;
+            cbDoctorSpecialization.Items.AddRange(new object[] { "General Practitioner", "Family Medicine", "Internal Medicine", "Pediatrician", "Obstetrician-Gynecologist", "Cardiologist", "Dermatologist", "ENT Specialist", "Ophthalmologist", "Orthopedic Surgeon", "Surgeon", "Neurologist", "Psychiatrist", "Endocrinologist", "Gastroenterologist", "Pulmonologist", "Urologist", "Dentist", "Radiologist", "Anesthesiologist" });
+            cbDoctorSpecialization.Location = new Point(274, 286);
+            cbDoctorSpecialization.Name = "cbDoctorSpecialization";
+            cbDoctorSpecialization.Size = new Size(262, 28);
+            cbDoctorSpecialization.TabIndex = 60;
             // 
             // label55
             // 
@@ -885,7 +887,6 @@
         private TextBox txtDoctorMiddleName;
         private TextBox txtDoctorFirstName;
         private TextBox txtDoctorLicenseNumber;
-        private TextBox txtDoctorSpecialization;
         private Label label21;
         private Panel pnlSearch;
         private Button btnSearchClear;
@@ -938,5 +939,6 @@
         private DataGridViewTextBoxColumn colLandline;
         private DataGridViewTextBoxColumn colEmail;
         private DataGridViewTextBoxColumn colAddress;
+        private ComboBox cbDoctorSpecialization;
     }
 }

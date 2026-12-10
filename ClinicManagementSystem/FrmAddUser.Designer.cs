@@ -29,6 +29,10 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
+            btnChoosePicture = new Button();
+            picProfile = new PictureBox();
+            btnCancelAddUser = new Button();
+            btnSaveAddUser = new Button();
             label9 = new Label();
             cbRole = new ComboBox();
             label7 = new Label();
@@ -46,14 +50,15 @@
             txtUsername = new TextBox();
             label27 = new Label();
             label8 = new Label();
-            btnCancelAddUser = new Button();
-            btnSaveAddUser = new Button();
             panel1.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)picProfile).BeginInit();
             SuspendLayout();
             // 
             // panel1
             // 
             panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.Controls.Add(btnChoosePicture);
+            panel1.Controls.Add(picProfile);
             panel1.Controls.Add(btnCancelAddUser);
             panel1.Controls.Add(btnSaveAddUser);
             panel1.Controls.Add(label9);
@@ -72,11 +77,67 @@
             panel1.Controls.Add(label1);
             panel1.Controls.Add(txtUsername);
             panel1.Controls.Add(label27);
-            panel1.Location = new Point(8, 20);
+            panel1.Location = new Point(8, 22);
             panel1.Name = "panel1";
             panel1.Padding = new Padding(10, 3, 10, 3);
-            panel1.Size = new Size(568, 290);
+            panel1.Size = new Size(728, 290);
             panel1.TabIndex = 0;
+            // 
+            // btnChoosePicture
+            // 
+            btnChoosePicture.BackColor = Color.FromArgb(37, 99, 200);
+            btnChoosePicture.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
+            btnChoosePicture.FlatStyle = FlatStyle.Flat;
+            btnChoosePicture.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnChoosePicture.ForeColor = Color.White;
+            btnChoosePicture.Location = new Point(586, 112);
+            btnChoosePicture.Name = "btnChoosePicture";
+            btnChoosePicture.Size = new Size(100, 29);
+            btnChoosePicture.TabIndex = 74;
+            btnChoosePicture.Text = "Choose";
+            btnChoosePicture.UseVisualStyleBackColor = false;
+            btnChoosePicture.Click += btnChoosePicture_Click;
+            // 
+            // picProfile
+            // 
+            picProfile.BackColor = Color.WhiteSmoke;
+            picProfile.BorderStyle = BorderStyle.FixedSingle;
+            picProfile.Location = new Point(586, 6);
+            picProfile.Name = "picProfile";
+            picProfile.Size = new Size(100, 100);
+            picProfile.SizeMode = PictureBoxSizeMode.Zoom;
+            picProfile.TabIndex = 73;
+            picProfile.TabStop = false;
+            // 
+            // btnCancelAddUser
+            // 
+            btnCancelAddUser.BackColor = Color.White;
+            btnCancelAddUser.DialogResult = DialogResult.Cancel;
+            btnCancelAddUser.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
+            btnCancelAddUser.FlatStyle = FlatStyle.Flat;
+            btnCancelAddUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnCancelAddUser.ForeColor = Color.Black;
+            btnCancelAddUser.Location = new Point(613, 253);
+            btnCancelAddUser.Name = "btnCancelAddUser";
+            btnCancelAddUser.Size = new Size(100, 29);
+            btnCancelAddUser.TabIndex = 72;
+            btnCancelAddUser.Text = "Cancel";
+            btnCancelAddUser.UseVisualStyleBackColor = false;
+            // 
+            // btnSaveAddUser
+            // 
+            btnSaveAddUser.BackColor = Color.FromArgb(37, 99, 200);
+            btnSaveAddUser.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
+            btnSaveAddUser.FlatStyle = FlatStyle.Flat;
+            btnSaveAddUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btnSaveAddUser.ForeColor = Color.White;
+            btnSaveAddUser.Location = new Point(507, 253);
+            btnSaveAddUser.Name = "btnSaveAddUser";
+            btnSaveAddUser.Size = new Size(100, 29);
+            btnSaveAddUser.TabIndex = 71;
+            btnSaveAddUser.Text = "Save";
+            btnSaveAddUser.UseVisualStyleBackColor = false;
+            btnSaveAddUser.Click += btnSaveAddUser_Click;
             // 
             // label9
             // 
@@ -90,8 +151,11 @@
             // 
             // cbRole
             // 
+            cbRole.DropDownStyle = ComboBoxStyle.DropDownList;
+            cbRole.Enabled = false;
             cbRole.Font = new Font("Segoe UI", 11.25F);
             cbRole.FormattingEnabled = true;
+            cbRole.Items.AddRange(new object[] { "Staff" });
             cbRole.Location = new Point(13, 251);
             cbRole.Name = "cbRole";
             cbRole.Size = new Size(267, 28);
@@ -131,6 +195,7 @@
             // 
             txtLastName.Font = new Font("Segoe UI", 11.25F);
             txtLastName.Location = new Point(377, 193);
+            txtLastName.MaxLength = 100;
             txtLastName.Name = "txtLastName";
             txtLastName.Size = new Size(176, 27);
             txtLastName.TabIndex = 44;
@@ -139,6 +204,7 @@
             // 
             txtMiddleName.Font = new Font("Segoe UI", 11.25F);
             txtMiddleName.Location = new Point(195, 193);
+            txtMiddleName.MaxLength = 100;
             txtMiddleName.Name = "txtMiddleName";
             txtMiddleName.Size = new Size(176, 27);
             txtMiddleName.TabIndex = 43;
@@ -147,6 +213,7 @@
             // 
             txtFirstName.Font = new Font("Segoe UI", 11.25F);
             txtFirstName.Location = new Point(13, 193);
+            txtFirstName.MaxLength = 100;
             txtFirstName.Name = "txtFirstName";
             txtFirstName.Size = new Size(176, 27);
             txtFirstName.TabIndex = 42;
@@ -157,7 +224,7 @@
             label4.Font = new Font("Segoe UI", 9.75F, FontStyle.Italic, GraphicsUnit.Point, 0);
             label4.Location = new Point(13, 161);
             label4.Name = "label4";
-            label4.Size = new Size(540, 1);
+            label4.Size = new Size(702, 1);
             label4.TabIndex = 41;
             // 
             // label3
@@ -185,17 +252,21 @@
             // 
             txtConfirmPassword.Font = new Font("Segoe UI", 11.25F);
             txtConfirmPassword.Location = new Point(286, 96);
+            txtConfirmPassword.MaxLength = 100;
             txtConfirmPassword.Name = "txtConfirmPassword";
             txtConfirmPassword.Size = new Size(267, 27);
             txtConfirmPassword.TabIndex = 38;
+            txtConfirmPassword.UseSystemPasswordChar = true;
             // 
             // txtPassword
             // 
             txtPassword.Font = new Font("Segoe UI", 11.25F);
             txtPassword.Location = new Point(13, 96);
+            txtPassword.MaxLength = 100;
             txtPassword.Name = "txtPassword";
             txtPassword.Size = new Size(267, 27);
             txtPassword.TabIndex = 36;
+            txtPassword.UseSystemPasswordChar = true;
             // 
             // label1
             // 
@@ -211,6 +282,7 @@
             // 
             txtUsername.Font = new Font("Segoe UI", 11.25F);
             txtUsername.Location = new Point(13, 38);
+            txtUsername.MaxLength = 50;
             txtUsername.Name = "txtUsername";
             txtUsername.Size = new Size(540, 27);
             txtUsername.TabIndex = 34;
@@ -229,55 +301,35 @@
             // 
             label8.AutoSize = true;
             label8.Font = new Font("Segoe UI Black", 14.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            label8.Location = new Point(15, 7);
+            label8.Location = new Point(15, 9);
             label8.Name = "label8";
             label8.Size = new Size(107, 25);
             label8.TabIndex = 27;
             label8.Text = "ADD USER";
             // 
-            // btnCancelAddUser
-            // 
-            btnCancelAddUser.BackColor = Color.White;
-            btnCancelAddUser.FlatAppearance.BorderColor = Color.FromArgb(120, 150, 130);
-            btnCancelAddUser.FlatStyle = FlatStyle.Flat;
-            btnCancelAddUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnCancelAddUser.ForeColor = Color.Black;
-            btnCancelAddUser.Location = new Point(453, 251);
-            btnCancelAddUser.Name = "btnCancelAddUser";
-            btnCancelAddUser.Size = new Size(100, 29);
-            btnCancelAddUser.TabIndex = 72;
-            btnCancelAddUser.Text = "Cancel";
-            btnCancelAddUser.UseVisualStyleBackColor = false;
-            // 
-            // btnSaveAddUser
-            // 
-            btnSaveAddUser.BackColor = Color.FromArgb(37, 99, 200);
-            btnSaveAddUser.FlatAppearance.BorderColor = Color.FromArgb(29, 80, 168);
-            btnSaveAddUser.FlatStyle = FlatStyle.Flat;
-            btnSaveAddUser.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            btnSaveAddUser.ForeColor = Color.White;
-            btnSaveAddUser.Location = new Point(347, 251);
-            btnSaveAddUser.Name = "btnSaveAddUser";
-            btnSaveAddUser.Size = new Size(100, 29);
-            btnSaveAddUser.TabIndex = 71;
-            btnSaveAddUser.Text = "Save";
-            btnSaveAddUser.UseVisualStyleBackColor = false;
-            // 
             // FrmAddUser
             // 
+            AcceptButton = btnSaveAddUser;
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            ClientSize = new Size(584, 318);
+            CancelButton = btnCancelAddUser;
+            ClientSize = new Size(744, 321);
             Controls.Add(label8);
             Controls.Add(panel1);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
+            MinimizeBox = false;
             Name = "FrmAddUser";
             Padding = new Padding(5);
-            StartPosition = FormStartPosition.CenterScreen;
-            Text = "FrmAddUser";
+            ShowInTaskbar = false;
+            StartPosition = FormStartPosition.CenterParent;
+            Text = "Add User";
+            FormClosed += FrmAddUser_FormClosed;
+            Load += FrmAddUser_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)picProfile).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -304,5 +356,7 @@
         private ComboBox cbRole;
         private Button btnCancelAddUser;
         private Button btnSaveAddUser;
+        private PictureBox picProfile;
+        private Button btnChoosePicture;
     }
 }

@@ -110,7 +110,7 @@ FROM Doctors d
         }
 
         // Insert
-        public static int InsertDoctor(Doctor d)
+        private static int InsertDoctorCore(Doctor d)
         {
             return DatabaseHelper.RunInTransaction<int>((conn, tran) =>
             {
@@ -141,7 +141,7 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);";
         }
 
         // UPDATE
-        public static bool UpdateDoctor(Doctor d)
+        private static bool UpdateDoctorCore(Doctor d)
         {
             return DatabaseHelper.RunInTransaction<bool>((conn, tran) =>
             {
@@ -166,7 +166,7 @@ WHERE doctor_id = @DoctorId AND deleted_at IS NULL";
 
         // soft delete
 
-        public static bool DeleteDoctor(int doctorId)
+        private static bool DeleteDoctorCore(int doctorId)
         {
             string sql = @"
 UPDATE Doctors
@@ -228,6 +228,44 @@ WHERE doctor_no LIKE 'DOC-[0-9][0-9][0-9][0-9][0-9][0-9]'";
             object? max = DatabaseHelper.ExecuteScalar(sql, conn, tran);
             int next = Convert.ToInt32(max) + 1;
             return "DOC-" + next.ToString("D6");
+        }
+
+        // ---------- Public methods (these also write the activity log) ----------
+
+        public static int InsertDoctor(Doctor d)
+        {
+            int id = InsertDoctorCore(d);
+            ActivityLogQuery.Write(ActivityLogQuery.ModuleDoctors, ActivityLogQuery.ActionAdd,
+                "Added doctor " + d.DoctorNo + " - " + d.FirstName + " " + d.LastName);
+            return id;
+        }
+
+        public static bool UpdateDoctor(Doctor d)
+        {
+            bool updated = UpdateDoctorCore(d);
+            if (updated)
+                ActivityLogQuery.Write(ActivityLogQuery.ModuleDoctors, ActivityLogQuery.ActionUpdate,
+                    "Updated doctor " + d.FirstName + " " + d.LastName);
+            return updated;
+        }
+
+        public static bool DeleteDoctor(int doctorId)
+        {
+            string label = GetDoctorLabel(doctorId);
+            bool deleted = DeleteDoctorCore(doctorId);
+            if (deleted)
+                ActivityLogQuery.Write(ActivityLogQuery.ModuleDoctors, ActivityLogQuery.ActionDelete,
+                    "Deleted doctor " + label);
+            return deleted;
+        }
+
+        // "DOC-000001 - Ana Reyes" (for the log text)
+        private static string GetDoctorLabel(int doctorId)
+        {
+            object? label = DatabaseHelper.ExecuteScalar(
+                "SELECT doctor_no + ' - ' + first_name + ' ' + last_name FROM Doctors WHERE doctor_id = @Id",
+                DatabaseHelper.Param("@Id", SqlDbType.Int, 0, doctorId));
+            return label?.ToString() ?? ("ID " + doctorId);
         }
     }
 }
