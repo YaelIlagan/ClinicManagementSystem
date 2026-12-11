@@ -58,8 +58,7 @@
             // 
             // ucDashboardTopbar
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.White;
             BackgroundImage = Properties.Resources.Frame_39__1_;
             Controls.Add(label2);

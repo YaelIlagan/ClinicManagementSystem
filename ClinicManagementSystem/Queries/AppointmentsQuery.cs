@@ -20,6 +20,7 @@ namespace ClinicManagementSystem.Queries
 
         private const string ListSelect = @"
 SELECT a.appointment_id,
+       a.appointment_no,
        p.patient_no,
        CONCAT_WS(' ', p.first_name, p.middle_name, p.last_name) AS patient_name,
        d.doctor_no,
@@ -136,14 +137,17 @@ WHERE a.appointment_id = @AppointmentId AND a.deleted_at IS NULL";
                 if (status != "Cancelled")
                     ThrowIfConflict(a.PatientId, a.DoctorId, a.AppointmentDate, a.AppointmentTime, 0, conn, tran);
 
+                string appointmentNo = GenerateNextAppointmentNo(conn, tran);
+
                 string sql = @"
 INSERT INTO Appointments
-    (patient_id, doctor_id, appointment_date, appointment_time, status, notes, created_at, updated_at)
+    (appointment_no, patient_id, doctor_id, appointment_date, appointment_time, status, notes, created_at, updated_at)
 VALUES
-    (@PatientId, @DoctorId, @Date, @Time, @Status, @Notes, GETDATE(), GETDATE());
+    (@AppointmentNo, @PatientId, @DoctorId, @Date, @Time, @Status, @Notes, GETDATE(), GETDATE());
 SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
                 object? newId = DatabaseHelper.ExecuteScalar(sql, conn, tran,
+                    DatabaseHelper.Param("@AppointmentNo", SqlDbType.VarChar, 50, appointmentNo),
                     DatabaseHelper.Param("@PatientId", SqlDbType.Int, 0, a.PatientId),
                     DatabaseHelper.Param("@DoctorId", SqlDbType.Int, 0, a.DoctorId),
                     DatabaseHelper.Param("@Date", SqlDbType.Date, 0, a.AppointmentDate.Date),
@@ -154,6 +158,19 @@ SELECT CAST(SCOPE_IDENTITY() AS INT);";
                 a.AppointmentId = Convert.ToInt32(newId);
                 return a.AppointmentId;
             }, IsolationLevel.Serializable);
+        }
+
+        // Next number in the form APT-000-001 (same style as PT-/DR- numbers).
+        private static string GenerateNextAppointmentNo(SqlConnection conn, SqlTransaction tran)
+        {
+            string sql = @"
+SELECT ISNULL(MAX(TRY_CAST(REPLACE(SUBSTRING(appointment_no, 5, 7), '-', '') AS INT)), 0)
+FROM Appointments WITH (UPDLOCK, HOLDLOCK)
+WHERE appointment_no LIKE 'APT-[0-9][0-9][0-9]-[0-9][0-9][0-9]'";
+
+            object? max = DatabaseHelper.ExecuteScalar(sql, conn, tran);
+            int next = Convert.ToInt32(max) + 1;
+            return "APT-" + (next / 1000).ToString("D3") + "-" + (next % 1000).ToString("D3");
         }
 
         // Update--

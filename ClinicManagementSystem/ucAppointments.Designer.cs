@@ -29,8 +29,14 @@
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
             panel1 = new Panel();
             txtDoctorID = new TextBox();
             txtPatientID = new TextBox();
@@ -60,15 +66,6 @@
             label1 = new Label();
             panel2 = new Panel();
             dataGridViewAppointmentList = new DataGridView();
-            colPatientNo = new DataGridViewTextBoxColumn();
-            colPatientName = new DataGridViewTextBoxColumn();
-            colDoctorNo = new DataGridViewTextBoxColumn();
-            colDoctorName = new DataGridViewTextBoxColumn();
-            colSpecialization = new DataGridViewTextBoxColumn();
-            colDate = new DataGridViewTextBoxColumn();
-            colTime = new DataGridViewTextBoxColumn();
-            colStatus = new DataGridViewTextBoxColumn();
-            colNotes = new DataGridViewTextBoxColumn();
             label11 = new Label();
             label6 = new Label();
             txtAppointmentSearchKeyword = new TextBox();
@@ -76,6 +73,12 @@
             btnAppointmentClear = new Button();
             btnDeleteAppointment = new Button();
             label26 = new Label();
+            colAppointmentId = new DataGridViewTextBoxColumn();
+            colPatientName = new DataGridViewTextBoxColumn();
+            colDoctorName = new DataGridViewTextBoxColumn();
+            colDate = new DataGridViewTextBoxColumn();
+            colTime = new DataGridViewTextBoxColumn();
+            colStatus = new DataGridViewTextBoxColumn();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewAppointmentList).BeginInit();
@@ -247,7 +250,7 @@
             dateTimePickerAppointmentTime.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerAppointmentTime.Format = DateTimePickerFormat.Custom;
             dateTimePickerAppointmentTime.Location = new Point(572, 94);
-            dateTimePickerAppointmentTime.MinDate = new DateTime(2026, 12, 9, 0, 0, 0, 0);
+            dateTimePickerAppointmentTime.MinDate = new DateTime(2026, 12, 12, 0, 0, 0, 0);
             dateTimePickerAppointmentTime.Name = "dateTimePickerAppointmentTime";
             dateTimePickerAppointmentTime.ShowUpDown = true;
             dateTimePickerAppointmentTime.Size = new Size(270, 27);
@@ -336,7 +339,7 @@
             dateTimePickerAppointment.CalendarFont = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerAppointment.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerAppointment.Location = new Point(572, 38);
-            dateTimePickerAppointment.MinDate = new DateTime(2026, 12, 9, 0, 0, 0, 0);
+            dateTimePickerAppointment.MinDate = new DateTime(2026, 12, 12, 0, 0, 0, 0);
             dateTimePickerAppointment.Name = "dateTimePickerAppointment";
             dateTimePickerAppointment.Size = new Size(270, 27);
             dateTimePickerAppointment.TabIndex = 45;
@@ -468,15 +471,15 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dataGridViewAppointmentList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewAppointmentList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewAppointmentList.Columns.AddRange(new DataGridViewColumn[] { colPatientNo, colPatientName, colDoctorNo, colDoctorName, colSpecialization, colDate, colTime, colStatus, colNotes });
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.White;
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
-            dataGridViewAppointmentList.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewAppointmentList.Columns.AddRange(new DataGridViewColumn[] { colAppointmentId, colPatientName, colDoctorName, colDate, colTime, colStatus });
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = Color.White;
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle8.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle8.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+            dataGridViewAppointmentList.DefaultCellStyle = dataGridViewCellStyle8;
             dataGridViewAppointmentList.EnableHeadersVisualStyles = false;
             dataGridViewAppointmentList.GridColor = Color.Silver;
             dataGridViewAppointmentList.Location = new Point(8, 69);
@@ -484,81 +487,18 @@
             dataGridViewAppointmentList.Name = "dataGridViewAppointmentList";
             dataGridViewAppointmentList.ReadOnly = true;
             dataGridViewAppointmentList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewAppointmentList.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle9.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewAppointmentList.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
             dataGridViewAppointmentList.RowHeadersVisible = false;
             dataGridViewAppointmentList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewAppointmentList.Size = new Size(834, 206);
             dataGridViewAppointmentList.TabIndex = 55;
             dataGridViewAppointmentList.CellClick += dataGridViewAppointmentList_CellClick;
-            // 
-            // colPatientNo
-            // 
-            colPatientNo.DataPropertyName = "patient_no";
-            colPatientNo.HeaderText = "Patient ID No.";
-            colPatientNo.Name = "colPatientNo";
-            colPatientNo.ReadOnly = true;
-            // 
-            // colPatientName
-            // 
-            colPatientName.DataPropertyName = "patient_name";
-            colPatientName.HeaderText = "Patient Name";
-            colPatientName.Name = "colPatientName";
-            colPatientName.ReadOnly = true;
-            // 
-            // colDoctorNo
-            // 
-            colDoctorNo.DataPropertyName = "doctor_no";
-            colDoctorNo.HeaderText = "Doctor ID No.";
-            colDoctorNo.Name = "colDoctorNo";
-            colDoctorNo.ReadOnly = true;
-            // 
-            // colDoctorName
-            // 
-            colDoctorName.DataPropertyName = "doctor_name";
-            colDoctorName.HeaderText = "Doctor Name";
-            colDoctorName.Name = "colDoctorName";
-            colDoctorName.ReadOnly = true;
-            // 
-            // colSpecialization
-            // 
-            colSpecialization.DataPropertyName = "specialization";
-            colSpecialization.HeaderText = "Specialization";
-            colSpecialization.Name = "colSpecialization";
-            colSpecialization.ReadOnly = true;
-            // 
-            // colDate
-            // 
-            colDate.DataPropertyName = "appointment_date";
-            colDate.HeaderText = "Date";
-            colDate.Name = "colDate";
-            colDate.ReadOnly = true;
-            // 
-            // colTime
-            // 
-            colTime.DataPropertyName = "appointment_time";
-            colTime.HeaderText = "Time";
-            colTime.Name = "colTime";
-            colTime.ReadOnly = true;
-            // 
-            // colStatus
-            // 
-            colStatus.DataPropertyName = "status";
-            colStatus.HeaderText = "Status";
-            colStatus.Name = "colStatus";
-            colStatus.ReadOnly = true;
-            // 
-            // colNotes
-            // 
-            colNotes.DataPropertyName = "notes";
-            colNotes.HeaderText = "Notes";
-            colNotes.Name = "colNotes";
-            colNotes.ReadOnly = true;
             // 
             // label11
             // 
@@ -646,6 +586,65 @@
             label26.TabIndex = 2;
             label26.Text = "APPOINTMENTS";
             // 
+            // colAppointmentId
+            // 
+            colAppointmentId.DataPropertyName = "appointment_no";
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colAppointmentId.DefaultCellStyle = dataGridViewCellStyle2;
+            colAppointmentId.HeaderText = "Appointment ID";
+            colAppointmentId.Name = "colAppointmentId";
+            colAppointmentId.ReadOnly = true;
+            colAppointmentId.Width = 130;
+            // 
+            // colPatientName
+            // 
+            colPatientName.DataPropertyName = "patient_name";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colPatientName.DefaultCellStyle = dataGridViewCellStyle3;
+            colPatientName.HeaderText = "Patient Name";
+            colPatientName.Name = "colPatientName";
+            colPatientName.ReadOnly = true;
+            colPatientName.Width = 170;
+            // 
+            // colDoctorName
+            // 
+            colDoctorName.DataPropertyName = "doctor_name";
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colDoctorName.DefaultCellStyle = dataGridViewCellStyle4;
+            colDoctorName.HeaderText = "Doctor Name";
+            colDoctorName.Name = "colDoctorName";
+            colDoctorName.ReadOnly = true;
+            colDoctorName.Width = 170;
+            // 
+            // colDate
+            // 
+            colDate.DataPropertyName = "appointment_date";
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colDate.DefaultCellStyle = dataGridViewCellStyle5;
+            colDate.HeaderText = "Date";
+            colDate.Name = "colDate";
+            colDate.ReadOnly = true;
+            colDate.Width = 110;
+            // 
+            // colTime
+            // 
+            colTime.DataPropertyName = "appointment_time";
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colTime.DefaultCellStyle = dataGridViewCellStyle6;
+            colTime.HeaderText = "Time";
+            colTime.Name = "colTime";
+            colTime.ReadOnly = true;
+            // 
+            // colStatus
+            // 
+            colStatus.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colStatus.DataPropertyName = "status";
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colStatus.DefaultCellStyle = dataGridViewCellStyle7;
+            colStatus.HeaderText = "Status";
+            colStatus.Name = "colStatus";
+            colStatus.ReadOnly = true;
+            // 
             // ucAppointments
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -705,14 +704,11 @@
         private Button btnSelectPatient;
         private TextBox txtDoctorID;
         private TextBox txtPatientID;
-        private DataGridViewTextBoxColumn colPatientNo;
+        private DataGridViewTextBoxColumn colAppointmentId;
         private DataGridViewTextBoxColumn colPatientName;
-        private DataGridViewTextBoxColumn colDoctorNo;
         private DataGridViewTextBoxColumn colDoctorName;
-        private DataGridViewTextBoxColumn colSpecialization;
         private DataGridViewTextBoxColumn colDate;
         private DataGridViewTextBoxColumn colTime;
         private DataGridViewTextBoxColumn colStatus;
-        private DataGridViewTextBoxColumn colNotes;
     }
 }

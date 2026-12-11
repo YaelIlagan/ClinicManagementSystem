@@ -1,4 +1,4 @@
-﻿using ClinicManagementSystem.Data;
+using ClinicManagementSystem.Data;
 using ClinicManagementSystem.Models;
 using Microsoft.Data.SqlClient;
 using System.Data;
@@ -12,6 +12,7 @@ namespace ClinicManagementSystem.Queries
         // so old records still show names even if the patient/doctor was archived.
         private const string ListSelect = @"
 SELECT mr.record_id,
+       mr.record_no,
        p.patient_no,
        CONCAT_WS(' ', p.first_name, p.middle_name, p.last_name) AS patient_name,
        d.doctor_no,
@@ -153,18 +154,36 @@ ORDER BY a.appointment_date DESC, a.appointment_time DESC";
             {
                 ApplyAppointment(m, conn, tran);
 
+                string recordNo = GenerateNextRecordNo(conn, tran);
+
                 string sql = @"
 INSERT INTO Medical_Records
-    (patient_id, doctor_id, appointment_id, record_date, diagnosis, treatment, prescriptions, created_at, updated_at)
+    (record_no, patient_id, doctor_id, appointment_id, record_date, diagnosis, treatment, prescriptions, created_at, updated_at)
 VALUES
-    (@PatientId, @DoctorId, @AppointmentId, @RecordDate, @Diagnosis, @Treatment, @Prescriptions, GETDATE(), GETDATE());
+    (@RecordNo, @PatientId, @DoctorId, @AppointmentId, @RecordDate, @Diagnosis, @Treatment, @Prescriptions, GETDATE(), GETDATE());
 SELECT CAST(SCOPE_IDENTITY() AS INT);";
 
-                object? newId = DatabaseHelper.ExecuteScalar(sql, conn, tran, GetRecordParameters(m).ToArray());
+                var parameters = GetRecordParameters(m).ToList();
+                parameters.Add(DatabaseHelper.Param("@RecordNo", SqlDbType.VarChar, 50, recordNo));
+
+                object? newId = DatabaseHelper.ExecuteScalar(sql, conn, tran, parameters.ToArray());
 
                 m.RecordId = Convert.ToInt32(newId);
                 return m.RecordId;
-            });
+            }, IsolationLevel.Serializable);
+        }
+
+        // Next number in the form REC-000-001 (same style as PT-/DR- numbers).
+        private static string GenerateNextRecordNo(SqlConnection conn, SqlTransaction tran)
+        {
+            string sql = @"
+SELECT ISNULL(MAX(TRY_CAST(REPLACE(SUBSTRING(record_no, 5, 7), '-', '') AS INT)), 0)
+FROM Medical_Records WITH (UPDLOCK, HOLDLOCK)
+WHERE record_no LIKE 'REC-[0-9][0-9][0-9]-[0-9][0-9][0-9]'";
+
+            object? max = DatabaseHelper.ExecuteScalar(sql, conn, tran);
+            int next = Convert.ToInt32(max) + 1;
+            return "REC-" + (next / 1000).ToString("D3") + "-" + (next % 1000).ToString("D3");
         }
 
         // ---------- UPDATE ----------

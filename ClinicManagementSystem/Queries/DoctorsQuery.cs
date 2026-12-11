@@ -13,6 +13,7 @@ SELECT d.doctor_id,
        d.first_name,
        d.middle_name,
        d.last_name,
+       CONCAT_WS(' ', d.first_name, d.middle_name, d.last_name) AS full_name,
        d.gender,
        d.date_of_birth,
        d.license_number,
@@ -221,13 +222,13 @@ WHERE license_number = @License AND deleted_at IS NULL AND doctor_id <> @Exclude
         private static string GenerateNextDoctorNo(SqlConnection conn, SqlTransaction tran)
         {
             string sql = @"
-SELECT ISNULL(MAX(TRY_CAST(SUBSTRING(doctor_no, 5, 6) AS INT)), 0)
+SELECT ISNULL(MAX(TRY_CAST(REPLACE(SUBSTRING(doctor_no, 4, 7), '-', '') AS INT)), 0)
 FROM Doctors WITH (UPDLOCK, HOLDLOCK)
-WHERE doctor_no LIKE 'DOC-[0-9][0-9][0-9][0-9][0-9][0-9]'";
+WHERE doctor_no LIKE 'DR-[0-9][0-9][0-9]-[0-9][0-9][0-9]'";
 
             object? max = DatabaseHelper.ExecuteScalar(sql, conn, tran);
             int next = Convert.ToInt32(max) + 1;
-            return "DOC-" + next.ToString("D6");
+            return "DR-" + (next / 1000).ToString("D3") + "-" + (next % 1000).ToString("D3");
         }
 
         // ---------- Public methods (these also write the activity log) ----------

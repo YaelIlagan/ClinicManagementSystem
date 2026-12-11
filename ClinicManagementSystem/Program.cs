@@ -12,7 +12,6 @@ namespace ClinicManagementSystem
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
-            // Log in first. After "Log Out" the Log In screen comes back; closing it exits the program.
             while (true)
             {
                 using (FrmLogIn login = new FrmLogIn())

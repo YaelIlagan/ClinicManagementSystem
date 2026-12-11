@@ -3,6 +3,7 @@ namespace ClinicManagementSystem.Models
     public class MedicalRecord
     {
         public int RecordId { get; set; }
+        public string? RecordNo { get; set; }   // REC-000-001
         public int PatientId { get; set; }
         public int DoctorId { get; set; }
         public int AppointmentId { get; set; }
@@ -16,6 +17,7 @@ namespace ClinicManagementSystem.Models
         public string? PatientName { get; set; }
         public string? DoctorNo { get; set; }
         public string? DoctorName { get; set; }
+        public string? AppointmentNo { get; set; }
         public DateTime? AppointmentDate { get; set; }
         public TimeSpan? AppointmentTime { get; set; }
     }

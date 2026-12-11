@@ -268,15 +268,12 @@
         #endregion
 
         private Panel panel3;
-        private Button btnUserManagementAddUser;
         private Label label27;
         private TextBox txtUserManagementSearch;
         private Label label26;
         private Panel panel6;
         private DataGridView dataGridViewUserList;
         private Label label30;
-        private Button btnUserManagementDeactivateUser;
-        private Button btnUserManagementEditUser;
         private Button btnDeactivateUser;
         private Button btnEditUser;
         private Button btnAddUser;

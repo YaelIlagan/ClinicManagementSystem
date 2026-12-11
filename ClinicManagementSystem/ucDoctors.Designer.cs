@@ -29,9 +29,14 @@
         private void InitializeComponent()
         {
             DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle8 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle9 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle7 = new DataGridViewCellStyle();
             txtDoctorEmailAddress = new TextBox();
             cbDoctorGender = new ComboBox();
             dateTimePickerDoctorDateOfBirth = new DateTimePicker();
@@ -55,18 +60,6 @@
             label25 = new Label();
             pnlDoctorList = new Panel();
             dataGridViewDoctorList = new DataGridView();
-            colDoctorNo = new DataGridViewTextBoxColumn();
-            colFirstName = new DataGridViewTextBoxColumn();
-            colMiddleName = new DataGridViewTextBoxColumn();
-            colLastName = new DataGridViewTextBoxColumn();
-            colGender = new DataGridViewTextBoxColumn();
-            colDateOfBirth = new DataGridViewTextBoxColumn();
-            colLicenseNo = new DataGridViewTextBoxColumn();
-            colSpecialization = new DataGridViewTextBoxColumn();
-            colMobile = new DataGridViewTextBoxColumn();
-            colLandline = new DataGridViewTextBoxColumn();
-            colEmail = new DataGridViewTextBoxColumn();
-            colAddress = new DataGridViewTextBoxColumn();
             btnDeleteDoctor = new Button();
             label30 = new Label();
             label26 = new Label();
@@ -98,6 +91,12 @@
             txtboxDoctorIDNo = new TextBox();
             label51 = new Label();
             label52 = new Label();
+            colDoctorNo = new DataGridViewTextBoxColumn();
+            colFullName = new DataGridViewTextBoxColumn();
+            colGender = new DataGridViewTextBoxColumn();
+            colDateOfBirth = new DataGridViewTextBoxColumn();
+            colLicenseNo = new DataGridViewTextBoxColumn();
+            colSpecialization = new DataGridViewTextBoxColumn();
             pnlSearch.SuspendLayout();
             pnlDoctorList.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewDoctorList).BeginInit();
@@ -130,7 +129,7 @@
             dateTimePickerDoctorDateOfBirth.Font = new Font("Segoe UI Semilight", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             dateTimePickerDoctorDateOfBirth.Format = DateTimePickerFormat.Short;
             dateTimePickerDoctorDateOfBirth.Location = new Point(8, 229);
-            dateTimePickerDoctorDateOfBirth.MaxDate = new DateTime(2026, 12, 10, 2, 34, 52, 0);
+            dateTimePickerDoctorDateOfBirth.MaxDate = new DateTime(2026, 12, 12, 0, 0, 0, 0);
             dateTimePickerDoctorDateOfBirth.MinDate = new DateTime(1900, 1, 1, 0, 0, 0, 0);
             dateTimePickerDoctorDateOfBirth.Name = "dateTimePickerDoctorDateOfBirth";
             dateTimePickerDoctorDateOfBirth.Size = new Size(198, 29);
@@ -351,15 +350,15 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dataGridViewDoctorList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewDoctorList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewDoctorList.Columns.AddRange(new DataGridViewColumn[] { colDoctorNo, colFirstName, colMiddleName, colLastName, colGender, colDateOfBirth, colLicenseNo, colSpecialization, colMobile, colLandline, colEmail, colAddress });
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dataGridViewDoctorList.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewDoctorList.Columns.AddRange(new DataGridViewColumn[] { colDoctorNo, colFullName, colGender, colDateOfBirth, colLicenseNo, colSpecialization });
+            dataGridViewCellStyle8.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = Color.White;
+            dataGridViewCellStyle8.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle8.ForeColor = SystemColors.ControlText;
+            dataGridViewCellStyle8.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle8.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = DataGridViewTriState.False;
+            dataGridViewDoctorList.DefaultCellStyle = dataGridViewCellStyle8;
             dataGridViewDoctorList.EnableHeadersVisualStyles = false;
             dataGridViewDoctorList.GridColor = Color.Silver;
             dataGridViewDoctorList.Location = new Point(8, 38);
@@ -367,115 +366,18 @@
             dataGridViewDoctorList.Name = "dataGridViewDoctorList";
             dataGridViewDoctorList.ReadOnly = true;
             dataGridViewDoctorList.RowHeadersBorderStyle = DataGridViewHeaderBorderStyle.Single;
-            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle4.BackColor = Color.White;
-            dataGridViewCellStyle4.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle4.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle4.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewDoctorList.RowHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle9.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle9.BackColor = Color.White;
+            dataGridViewCellStyle9.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle9.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle9.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle9.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewDoctorList.RowHeadersDefaultCellStyle = dataGridViewCellStyle9;
             dataGridViewDoctorList.RowHeadersVisible = false;
             dataGridViewDoctorList.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
             dataGridViewDoctorList.Size = new Size(800, 171);
             dataGridViewDoctorList.TabIndex = 35;
             dataGridViewDoctorList.CellClick += dataGridViewDoctorList_CellClick;
-            // 
-            // colDoctorNo
-            // 
-            colDoctorNo.DataPropertyName = "doctor_no";
-            colDoctorNo.HeaderText = "Doctor ID No.";
-            colDoctorNo.Name = "colDoctorNo";
-            colDoctorNo.ReadOnly = true;
-            colDoctorNo.Width = 105;
-            // 
-            // colFirstName
-            // 
-            colFirstName.DataPropertyName = "first_name";
-            colFirstName.HeaderText = "First Name";
-            colFirstName.Name = "colFirstName";
-            colFirstName.ReadOnly = true;
-            colFirstName.Width = 110;
-            // 
-            // colMiddleName
-            // 
-            colMiddleName.DataPropertyName = "middle_name";
-            colMiddleName.HeaderText = "Middle Name";
-            colMiddleName.Name = "colMiddleName";
-            colMiddleName.ReadOnly = true;
-            colMiddleName.Width = 110;
-            // 
-            // colLastName
-            // 
-            colLastName.DataPropertyName = "last_name";
-            colLastName.HeaderText = "Last Name";
-            colLastName.Name = "colLastName";
-            colLastName.ReadOnly = true;
-            colLastName.Width = 110;
-            // 
-            // colGender
-            // 
-            colGender.DataPropertyName = "gender";
-            colGender.HeaderText = "Gender";
-            colGender.Name = "colGender";
-            colGender.ReadOnly = true;
-            colGender.Width = 70;
-            // 
-            // colDateOfBirth
-            // 
-            colDateOfBirth.DataPropertyName = "date_of_birth";
-            dataGridViewCellStyle2.Format = "yyyy-MM-dd";
-            colDateOfBirth.DefaultCellStyle = dataGridViewCellStyle2;
-            colDateOfBirth.HeaderText = "Date of Birth";
-            colDateOfBirth.Name = "colDateOfBirth";
-            colDateOfBirth.ReadOnly = true;
-            // 
-            // colLicenseNo
-            // 
-            colLicenseNo.DataPropertyName = "license_number";
-            colLicenseNo.HeaderText = "License No.";
-            colLicenseNo.Name = "colLicenseNo";
-            colLicenseNo.ReadOnly = true;
-            colLicenseNo.Width = 120;
-            // 
-            // colSpecialization
-            // 
-            colSpecialization.DataPropertyName = "specialization";
-            colSpecialization.HeaderText = "Specialization";
-            colSpecialization.Name = "colSpecialization";
-            colSpecialization.ReadOnly = true;
-            colSpecialization.Width = 140;
-            // 
-            // colMobile
-            // 
-            colMobile.DataPropertyName = "mobile_number";
-            colMobile.HeaderText = "Mobile No.";
-            colMobile.Name = "colMobile";
-            colMobile.ReadOnly = true;
-            colMobile.Width = 110;
-            // 
-            // colLandline
-            // 
-            colLandline.DataPropertyName = "landline_number";
-            colLandline.HeaderText = "Landline No.";
-            colLandline.Name = "colLandline";
-            colLandline.ReadOnly = true;
-            colLandline.Width = 110;
-            // 
-            // colEmail
-            // 
-            colEmail.DataPropertyName = "email";
-            colEmail.HeaderText = "Email";
-            colEmail.Name = "colEmail";
-            colEmail.ReadOnly = true;
-            colEmail.Width = 170;
-            // 
-            // colAddress
-            // 
-            colAddress.DataPropertyName = "address";
-            colAddress.HeaderText = "Address";
-            colAddress.Name = "colAddress";
-            colAddress.ReadOnly = true;
-            colAddress.Width = 260;
             // 
             // btnDeleteDoctor
             // 
@@ -846,6 +748,67 @@
             label52.Size = new Size(785, 2);
             label52.TabIndex = 48;
             // 
+            // colDoctorNo
+            // 
+            colDoctorNo.DataPropertyName = "doctor_no";
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colDoctorNo.DefaultCellStyle = dataGridViewCellStyle2;
+            colDoctorNo.HeaderText = "Doctor ID";
+            colDoctorNo.Name = "colDoctorNo";
+            colDoctorNo.ReadOnly = true;
+            colDoctorNo.Width = 110;
+            // 
+            // colFullName
+            // 
+            colFullName.DataPropertyName = "full_name";
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colFullName.DefaultCellStyle = dataGridViewCellStyle3;
+            colFullName.HeaderText = "Full Name";
+            colFullName.Name = "colFullName";
+            colFullName.ReadOnly = true;
+            colFullName.Width = 180;
+            // 
+            // colGender
+            // 
+            colGender.DataPropertyName = "gender";
+            dataGridViewCellStyle4.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colGender.DefaultCellStyle = dataGridViewCellStyle4;
+            colGender.HeaderText = "Gender";
+            colGender.Name = "colGender";
+            colGender.ReadOnly = true;
+            colGender.Width = 70;
+            // 
+            // colDateOfBirth
+            // 
+            colDateOfBirth.DataPropertyName = "date_of_birth";
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.Format = "yyyy-MM-dd";
+            colDateOfBirth.DefaultCellStyle = dataGridViewCellStyle5;
+            colDateOfBirth.HeaderText = "Date of Birth";
+            colDateOfBirth.Name = "colDateOfBirth";
+            colDateOfBirth.ReadOnly = true;
+            colDateOfBirth.Width = 130;
+            // 
+            // colLicenseNo
+            // 
+            colLicenseNo.DataPropertyName = "license_number";
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colLicenseNo.DefaultCellStyle = dataGridViewCellStyle6;
+            colLicenseNo.HeaderText = "License No.";
+            colLicenseNo.Name = "colLicenseNo";
+            colLicenseNo.ReadOnly = true;
+            colLicenseNo.Width = 130;
+            // 
+            // colSpecialization
+            // 
+            colSpecialization.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colSpecialization.DataPropertyName = "specialization";
+            dataGridViewCellStyle7.Alignment = DataGridViewContentAlignment.MiddleCenter;
+            colSpecialization.DefaultCellStyle = dataGridViewCellStyle7;
+            colSpecialization.HeaderText = "Specialization";
+            colSpecialization.Name = "colSpecialization";
+            colSpecialization.ReadOnly = true;
+            // 
             // ucDoctors
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -927,18 +890,12 @@
         private Label label52;
         private Label label55;
         private Label label54;
+        private ComboBox cbDoctorSpecialization;
         private DataGridViewTextBoxColumn colDoctorNo;
-        private DataGridViewTextBoxColumn colFirstName;
-        private DataGridViewTextBoxColumn colMiddleName;
-        private DataGridViewTextBoxColumn colLastName;
+        private DataGridViewTextBoxColumn colFullName;
         private DataGridViewTextBoxColumn colGender;
         private DataGridViewTextBoxColumn colDateOfBirth;
         private DataGridViewTextBoxColumn colLicenseNo;
         private DataGridViewTextBoxColumn colSpecialization;
-        private DataGridViewTextBoxColumn colMobile;
-        private DataGridViewTextBoxColumn colLandline;
-        private DataGridViewTextBoxColumn colEmail;
-        private DataGridViewTextBoxColumn colAddress;
-        private ComboBox cbDoctorSpecialization;
     }
 }

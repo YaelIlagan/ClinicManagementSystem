@@ -1,4 +1,4 @@
-﻿using ClinicManagementSystem.Models;
+using ClinicManagementSystem.Models;
 using ClinicManagementSystem.Queries;
 using System.Data;
 
@@ -61,6 +61,7 @@ namespace ClinicManagementSystem
             SelectedAppointment = new Appointment
             {
                 AppointmentId = Convert.ToInt32(row["appointment_id"]),
+                AppointmentNo = row["appointment_no"].ToString(),
                 PatientId = Convert.ToInt32(row["patient_id"]),
                 DoctorId = Convert.ToInt32(row["doctor_id"]),
                 AppointmentDate = Convert.ToDateTime(row["appointment_date"]),

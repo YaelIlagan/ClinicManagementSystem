@@ -46,15 +46,6 @@
             txtMedicalRecordPatientIDNo = new TextBox();
             panel2 = new Panel();
             dataGridViewMedicalRecordList = new DataGridView();
-            colPatientNo = new DataGridViewTextBoxColumn();
-            colPatientName = new DataGridViewTextBoxColumn();
-            colDoctorNo = new DataGridViewTextBoxColumn();
-            colDoctorName = new DataGridViewTextBoxColumn();
-            colRecordDate = new DataGridViewTextBoxColumn();
-            colAppointment = new DataGridViewTextBoxColumn();
-            colDiagnosis = new DataGridViewTextBoxColumn();
-            colTreatment = new DataGridViewTextBoxColumn();
-            colPrescriptions = new DataGridViewTextBoxColumn();
             label30 = new Label();
             btnDeleteMedicalRecord = new Button();
             panel1 = new Panel();
@@ -78,6 +69,11 @@
             btnSearchClear = new Button();
             label12 = new Label();
             label13 = new Label();
+            colRecordId = new DataGridViewTextBoxColumn();
+            colPatientName = new DataGridViewTextBoxColumn();
+            colDoctorName = new DataGridViewTextBoxColumn();
+            colRecordDate = new DataGridViewTextBoxColumn();
+            colAppointment = new DataGridViewTextBoxColumn();
             panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridViewMedicalRecordList).BeginInit();
             panel1.SuspendLayout();
@@ -227,7 +223,7 @@
             dataGridViewCellStyle1.WrapMode = DataGridViewTriState.True;
             dataGridViewMedicalRecordList.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             dataGridViewMedicalRecordList.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewMedicalRecordList.Columns.AddRange(new DataGridViewColumn[] { colPatientNo, colPatientName, colDoctorNo, colDoctorName, colRecordDate, colAppointment, colDiagnosis, colTreatment, colPrescriptions });
+            dataGridViewMedicalRecordList.Columns.AddRange(new DataGridViewColumn[] { colRecordId, colPatientName, colDoctorName, colRecordDate, colAppointment });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = Color.White;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
@@ -252,71 +248,6 @@
             dataGridViewMedicalRecordList.Size = new Size(797, 171);
             dataGridViewMedicalRecordList.TabIndex = 37;
             dataGridViewMedicalRecordList.CellClick += dataGridViewMedicalRecordList_CellClick;
-            // 
-            // colPatientNo
-            // 
-            colPatientNo.DataPropertyName = "patient_no";
-            colPatientNo.HeaderText = "Patient ID No.";
-            colPatientNo.Name = "colPatientNo";
-            colPatientNo.ReadOnly = true;
-            // 
-            // colPatientName
-            // 
-            colPatientName.DataPropertyName = "patient_name";
-            colPatientName.HeaderText = "Patient Name";
-            colPatientName.Name = "colPatientName";
-            colPatientName.ReadOnly = true;
-            // 
-            // colDoctorNo
-            // 
-            colDoctorNo.DataPropertyName = "doctor_no";
-            colDoctorNo.HeaderText = "Doctor ID No.";
-            colDoctorNo.Name = "colDoctorNo";
-            colDoctorNo.ReadOnly = true;
-            // 
-            // colDoctorName
-            // 
-            colDoctorName.DataPropertyName = "doctor_name";
-            colDoctorName.HeaderText = "Doctor Name";
-            colDoctorName.Name = "colDoctorName";
-            colDoctorName.ReadOnly = true;
-            // 
-            // colRecordDate
-            // 
-            colRecordDate.DataPropertyName = "record_date";
-            dataGridViewCellStyle2.Format = "yyyy-MM-dd";
-            colRecordDate.DefaultCellStyle = dataGridViewCellStyle2;
-            colRecordDate.HeaderText = "Date of Treatment";
-            colRecordDate.Name = "colRecordDate";
-            colRecordDate.ReadOnly = true;
-            // 
-            // colAppointment
-            // 
-            colAppointment.DataPropertyName = "appointment_text";
-            colAppointment.HeaderText = "Appointment";
-            colAppointment.Name = "colAppointment";
-            colAppointment.ReadOnly = true;
-            // 
-            // colDiagnosis
-            // 
-            colDiagnosis.DataPropertyName = "diagnosis";
-            colDiagnosis.HeaderText = "Diagnosis";
-            colDiagnosis.Name = "colDiagnosis";
-            colDiagnosis.ReadOnly = true;
-            // 
-            // colTreatment
-            // 
-            colTreatment.DataPropertyName = "treatment";
-            colTreatment.HeaderText = "Treatment";
-            colTreatment.Name = "colTreatment";
-            colTreatment.ReadOnly = true;
-            // 
-            // colPrescriptions
-            // 
-            colPrescriptions.DataPropertyName = "prescriptions";
-            colPrescriptions.HeaderText = "Prescriptions";
-            colPrescriptions.Name = "colPrescriptions";
-            colPrescriptions.ReadOnly = true;
             // 
             // label30
             // 
@@ -614,6 +545,47 @@
             label13.TabIndex = 31;
             label13.Text = "Search by";
             // 
+            // colRecordId
+            // 
+            colRecordId.DataPropertyName = "record_no";
+            colRecordId.HeaderText = "Record ID";
+            colRecordId.Name = "colRecordId";
+            colRecordId.ReadOnly = true;
+            // 
+            // colPatientName
+            // 
+            colPatientName.DataPropertyName = "patient_name";
+            colPatientName.HeaderText = "Patient Name";
+            colPatientName.Name = "colPatientName";
+            colPatientName.ReadOnly = true;
+            colPatientName.Width = 170;
+            // 
+            // colDoctorName
+            // 
+            colDoctorName.DataPropertyName = "doctor_name";
+            colDoctorName.HeaderText = "Doctor Name";
+            colDoctorName.Name = "colDoctorName";
+            colDoctorName.ReadOnly = true;
+            colDoctorName.Width = 170;
+            // 
+            // colRecordDate
+            // 
+            colRecordDate.DataPropertyName = "record_date";
+            dataGridViewCellStyle2.Format = "yyyy-MM-dd";
+            colRecordDate.DefaultCellStyle = dataGridViewCellStyle2;
+            colRecordDate.HeaderText = "Date of Treatment";
+            colRecordDate.Name = "colRecordDate";
+            colRecordDate.ReadOnly = true;
+            colRecordDate.Width = 150;
+            // 
+            // colAppointment
+            // 
+            colAppointment.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
+            colAppointment.DataPropertyName = "appointment_text";
+            colAppointment.HeaderText = "Appointment";
+            colAppointment.Name = "colAppointment";
+            colAppointment.ReadOnly = true;
+            // 
             // ucMedicalRecords
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -678,14 +650,10 @@
         private Label label20;
         private Button btnSelectAppointment;
         private TextBox txtMedicalRecordAppointment;
-        private DataGridViewTextBoxColumn colPatientNo;
+        private DataGridViewTextBoxColumn colRecordId;
         private DataGridViewTextBoxColumn colPatientName;
-        private DataGridViewTextBoxColumn colDoctorNo;
         private DataGridViewTextBoxColumn colDoctorName;
         private DataGridViewTextBoxColumn colRecordDate;
         private DataGridViewTextBoxColumn colAppointment;
-        private DataGridViewTextBoxColumn colDiagnosis;
-        private DataGridViewTextBoxColumn colTreatment;
-        private DataGridViewTextBoxColumn colPrescriptions;
     }
 }

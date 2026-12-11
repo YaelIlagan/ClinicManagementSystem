@@ -336,14 +336,13 @@
             // FrmEditUser
             // 
             AcceptButton = btnSaveEditUser;
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.White;
             CancelButton = btnCancelEditUser;
             ClientSize = new Size(744, 321);
             Controls.Add(label8);
             Controls.Add(panel1);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FrmEditUser";
@@ -363,8 +362,6 @@
         #endregion
 
         private Label label8;
-        private Button button1;
-        private Button btnMedicalRecordSearch;
         private Label label9;
         private ComboBox cbRole;
         private Label label7;
@@ -373,14 +370,11 @@
         private TextBox txtLastname;
         private TextBox txtMiddleName;
         private TextBox txtFirstName;
-        private TextBox textBox3;
         private Label label4;
         private Label label3;
         private Label label2;
         private TextBox txtConfirmPassword;
         private TextBox txtPassword;
-        private TextBox textBox2;
-        private TextBox textBox1;
         private Label label1;
         private Label label27;
         private Panel panel1;

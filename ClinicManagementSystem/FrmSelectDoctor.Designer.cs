@@ -170,6 +170,7 @@
             ClientSize = new Size(884, 361);
             Controls.Add(label8);
             Controls.Add(panel1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "FrmSelectDoctor";
             Text = "FrmSelectDoctor";
             ((System.ComponentModel.ISupportInitialize)dataGridViewSelectDoctor).EndInit();

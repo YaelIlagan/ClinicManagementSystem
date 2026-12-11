@@ -1,4 +1,4 @@
-﻿using ClinicManagementSystem.Models;
+using ClinicManagementSystem.Models;
 using ClinicManagementSystem.Queries;
 using System;
 using System.Collections.Generic;
@@ -117,7 +117,7 @@ namespace ClinicManagementSystem
                 Appointment a = picker.SelectedAppointment;
 
                 appointmentId = a.AppointmentId;
-                txtMedicalRecordAppointment.Text = FormatAppointment(a.AppointmentId, a.AppointmentDate, a.AppointmentTime);
+                txtMedicalRecordAppointment.Text = FormatAppointment(a.AppointmentNo, a.AppointmentDate, a.AppointmentTime);
 
                 txtMedicalRecordPatientIDNo.Text = a.PatientNo ?? "";
                 txtMedicalRecordPatientName.Text = a.PatientName ?? "";
@@ -288,7 +288,7 @@ namespace ClinicManagementSystem
             txtMedicalRecordDoctorName.Text = r.DoctorName ?? "";
 
             if (appointmentId != null && r.AppointmentDate != null && r.AppointmentTime != null)
-                txtMedicalRecordAppointment.Text = FormatAppointment(appointmentId.Value, r.AppointmentDate.Value, r.AppointmentTime.Value);
+                txtMedicalRecordAppointment.Text = FormatAppointment(r.AppointmentNo, r.AppointmentDate.Value, r.AppointmentTime.Value);
             else
                 txtMedicalRecordAppointment.Text = "";
 
@@ -328,10 +328,10 @@ namespace ClinicManagementSystem
             return true;
         }
 
-        // "#12  2026-11-30  9:30 AM"
-        private static string FormatAppointment(int id, DateTime date, TimeSpan time)
+        // "APT-000-012  2026-11-30  9:30 AM"
+        private static string FormatAppointment(string? appointmentNo, DateTime date, TimeSpan time)
         {
-            return "#" + id + "  " + date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
+            return (appointmentNo ?? "") + "  " + date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture)
                  + "  " + DateTime.Today.Add(time).ToString("h:mm tt", CultureInfo.InvariantCulture);
         }
 

@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             dataGridViewSelectPatient = new DataGridView();
             colPatientNo = new DataGridViewTextBoxColumn();
             colFirstName = new DataGridViewTextBoxColumn();
@@ -99,8 +99,8 @@
             // colDateOfBirth
             // 
             colDateOfBirth.DataPropertyName = "date_of_birth";
-            dataGridViewCellStyle2.Format = "yyyy-MM-dd";
-            colDateOfBirth.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle1.Format = "yyyy-MM-dd";
+            colDateOfBirth.DefaultCellStyle = dataGridViewCellStyle1;
             colDateOfBirth.HeaderText = "Date of Birth";
             colDateOfBirth.Name = "colDateOfBirth";
             colDateOfBirth.ReadOnly = true;
@@ -172,6 +172,7 @@
             ClientSize = new Size(884, 361);
             Controls.Add(label8);
             Controls.Add(panel1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "FrmSelectPatient";
             Text = "FrmSelectPatient";
             ((System.ComponentModel.ISupportInitialize)dataGridViewSelectPatient).EndInit();

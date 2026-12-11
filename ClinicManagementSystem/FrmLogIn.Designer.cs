@@ -172,8 +172,7 @@
             // 
             // FrmLogIn
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(247, 251, 248);
             ClientSize = new Size(684, 361);
             Controls.Add(panel3);

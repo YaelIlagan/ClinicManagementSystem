@@ -28,7 +28,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             pnlTopbar = new Panel();
             pnlMain = new Panel();
             rbtnReports = new RadioButton();
@@ -351,7 +350,6 @@
             // lblUserName
             // 
             lblUserName.AutoEllipsis = true;
-            lblUserName.AutoSize = false;
             lblUserName.Font = new Font("Segoe UI Black", 11.25F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblUserName.Location = new Point(57, 7);
             lblUserName.Name = "lblUserName";
@@ -371,7 +369,6 @@
             // 
             // picUser
             // 
-            picUser.BackgroundImage = (Image)resources.GetObject("picUser.BackgroundImage");
             picUser.BackgroundImageLayout = ImageLayout.Stretch;
             picUser.Location = new Point(7, 7);
             picUser.Name = "picUser";
@@ -454,8 +451,7 @@
             // 
             // MainForm
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.FromArgb(38, 154, 36);
             ClientSize = new Size(1134, 729);
             Controls.Add(pnlMain);

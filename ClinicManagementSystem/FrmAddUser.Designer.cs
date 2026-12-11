@@ -310,14 +310,13 @@
             // FrmAddUser
             // 
             AcceptButton = btnSaveAddUser;
-            AutoScaleDimensions = new SizeF(7F, 15F);
-            AutoScaleMode = AutoScaleMode.Font;
+            AutoScaleMode = AutoScaleMode.None;
             BackColor = Color.White;
             CancelButton = btnCancelAddUser;
             ClientSize = new Size(744, 321);
             Controls.Add(label8);
             Controls.Add(panel1);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FrmAddUser";

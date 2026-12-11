@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
             label8 = new Label();
             panel1 = new Panel();
             dataGridViewSelectAppointment = new DataGridView();
@@ -119,8 +119,8 @@
             // colDate
             // 
             colDate.DataPropertyName = "appointment_date";
-            dataGridViewCellStyle3.Format = "yyyy-MM-dd";
-            colDate.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle1.Format = "yyyy-MM-dd";
+            colDate.DefaultCellStyle = dataGridViewCellStyle1;
             colDate.HeaderText = "Date";
             colDate.Name = "colDate";
             colDate.ReadOnly = true;
@@ -177,7 +177,7 @@
             ClientSize = new Size(884, 361);
             Controls.Add(label8);
             Controls.Add(panel1);
-            FormBorderStyle = FormBorderStyle.FixedDialog;
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             MaximizeBox = false;
             MinimizeBox = false;
             Name = "FrmSelectAppointment";

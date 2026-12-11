@@ -13,6 +13,7 @@ SELECT p.patient_id,
        p.first_name,
        p.middle_name,
        p.last_name,
+       CONCAT_WS(' ', p.first_name, p.middle_name, p.last_name) AS full_name,
        p.gender,
        p.date_of_birth,
        p.mobile_number,
@@ -286,13 +287,13 @@ WHERE guardian_id = @GuardianId AND deleted_at IS NULL
         private static string GenerateNextPatientNo(SqlConnection conn, SqlTransaction tran)
         {
             string sql = @"
-SELECT ISNULL(MAX(TRY_CAST(SUBSTRING(patient_no, 5, 6) AS INT)), 0)
+SELECT ISNULL(MAX(TRY_CAST(REPLACE(SUBSTRING(patient_no, 4, 7), '-', '') AS INT)), 0)
 FROM Patients WITH (UPDLOCK, HOLDLOCK)
-WHERE patient_no LIKE 'PAT-[0-9][0-9][0-9][0-9][0-9][0-9]'";
+WHERE patient_no LIKE 'PT-[0-9][0-9][0-9]-[0-9][0-9][0-9]'";
 
             object? max = DatabaseHelper.ExecuteScalar(sql, conn, tran);
             int next = Convert.ToInt32(max) + 1;
-            return "PAT-" + next.ToString("D6");
+            return "PT-" + (next / 1000).ToString("D3") + "-" + (next % 1000).ToString("D3");
         }
 
         // ---------- Public methods (these also write the activity log) ----------
