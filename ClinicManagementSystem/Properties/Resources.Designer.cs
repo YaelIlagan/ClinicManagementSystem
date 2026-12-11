@@ -83,6 +83,16 @@ namespace ClinicManagementSystem.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap DASHBOARD_DESIGN_stretch {
+            get {
+                object obj = ResourceManager.GetObject("DASHBOARD DESIGN stretch", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Frame_36 {
             get {
                 object obj = ResourceManager.GetObject("Frame 36", resourceCulture);
@@ -123,9 +133,29 @@ namespace ClinicManagementSystem.Properties {
         /// <summary>
         ///   Looks up a localized resource of type System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap login_image {
+            get {
+                object obj = ResourceManager.GetObject("login image", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap LOGO_CLINIC {
             get {
                 object obj = ResourceManager.GetObject("LOGO CLINIC", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized resource of type System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap sidebar_logo {
+            get {
+                object obj = ResourceManager.GetObject("sidebar logo", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

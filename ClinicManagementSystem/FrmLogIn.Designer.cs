@@ -102,7 +102,6 @@
             btnLogIn.Size = new Size(252, 32);
             btnLogIn.TabIndex = 20;
             btnLogIn.Text = "Log In";
-            btnLogIn.TextAlign = ContentAlignment.MiddleCenter;
             btnLogIn.UseVisualStyleBackColor = false;
             btnLogIn.Click += btnLogIn_Click;
             // 
@@ -127,7 +126,7 @@
             lblLoginError.ForeColor = Color.Red;
             lblLoginError.Location = new Point(45, 131);
             lblLoginError.Name = "lblLoginError";
-            lblLoginError.Size = new Size(220, 17);
+            lblLoginError.Size = new Size(199, 17);
             lblLoginError.TabIndex = 6;
             lblLoginError.Text = "Incorrect username or password.";
             lblLoginError.Visible = false;
@@ -139,8 +138,8 @@
             txtPassword.Location = new Point(13, 101);
             txtPassword.Name = "txtPassword";
             txtPassword.Size = new Size(282, 27);
-            txtPassword.UseSystemPasswordChar = true;
             txtPassword.TabIndex = 4;
+            txtPassword.UseSystemPasswordChar = true;
             // 
             // label3
             // 
@@ -165,6 +164,7 @@
             // panel3
             // 
             panel3.BackgroundImage = Properties.Resources.Frame_42__1_;
+            panel3.BackgroundImageLayout = ImageLayout.Stretch;
             panel3.Location = new Point(590, 4);
             panel3.Name = "panel3";
             panel3.Size = new Size(90, 90);
@@ -176,12 +176,12 @@
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.FromArgb(247, 251, 248);
             ClientSize = new Size(684, 361);
-            FormBorderStyle = FormBorderStyle.FixedSingle;
-            MaximizeBox = false;
             Controls.Add(panel3);
             Controls.Add(label2);
             Controls.Add(panel2);
             Controls.Add(panel1);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
+            MaximizeBox = false;
             Name = "FrmLogIn";
             Padding = new Padding(1);
             StartPosition = FormStartPosition.CenterScreen;
